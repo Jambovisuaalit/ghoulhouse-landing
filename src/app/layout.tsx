@@ -23,9 +23,9 @@ const montserrat = localFont({
   display: 'swap',
 });
 
-const title = 'GhoulHouse | Social remontti- ja LVI-yrityksille Uudellamaalla';
+const title = 'Markkinointitoimisto Helsinki – GhoulHouse Oy';
 const description =
-  'Työmaakuvat sisään, valmis some ulos. 12 sisältöä Instagramiin ja Facebookiin 30 päivässä, 490 € + ALV. Verkkosivut ja SEO lisäpalveluina.';
+  'GhoulHouse on helsinkiläinen markkinointitoimisto. Somehallinta, sisällöntuotanto, strategia ja digitaalinen markkinointi yrityksille.';
 const indexable = isProductionDeployment() && isIndexingEnabled();
 
 export const metadata: Metadata = {
