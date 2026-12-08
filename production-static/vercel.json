@@ -6,6 +6,17 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ghoulhouse.fi"
+        }
+      ],
+      "destination": "https://ghoulhouse.fi/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
