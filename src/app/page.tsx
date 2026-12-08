@@ -15,9 +15,9 @@ const services = [
     index: '01',
     title: 'SOCIAL',
     kind: 'PÄÄPALVELU',
-    body: 'Lähetät työmaakuvat ja työn faktat. Suunnittelemme, kirjoitamme ja julkaisemme 12 sisältöä Instagramiin ja Facebookiin 30 päivän aikana.',
-    outputs: ['12 alkuperäistä sisältöä / 30 päivää', 'Instagram ja Facebook', 'Yksi korjauskierros ja kuukausiraportti'],
-    meta: 'SOME 12 · 490 € + ALV / 30 päivää',
+    body: 'Suunnittelemme, kirjoitamme ja julkaisemme yrityksesi sisältöä sovitun palvelulaajuuden mukaan.',
+    outputs: ['Sisältösuunnittelu', 'Instagram ja Facebook', 'Hyväksynnät ja raportointi sovitusti'],
+    meta: 'Somesisältö alk. 299 €/kk + alv',
     href: '/some-sisallontuotanto',
     link: 'Katso Social-paketti',
   },
@@ -45,9 +45,9 @@ const services = [
 
 const steps = [
   ['Lähetä kuvat', 'Toimitat omat työmaakuvat, työn faktat ja tarvittavat julkaisuluvat.'],
-  ['Sisällöt', 'Suunnittelemme ja kirjoitamme 12 sisältöä materiaaleistasi.'],
-  ['Hyväksyntä', 'Tarkistat sisällöt; palveluun kuuluu yksi koottu korjauskierros.'],
-  ['Julkaisu', 'Julkaisemme hyväksytyt sisällöt Instagramissa ja Facebookissa sekä toimitamme kevyen raportin.'],
+  ['Sisällöt', 'Suunnittelemme sisällöt sovitun julkaisusuunnitelman mukaan.'],
+  ['Hyväksyntä', 'Tarkistat sisällöt ennen julkaisua sovitun hyväksyntäprosessin mukaisesti.'],
+  ['Julkaisu', 'Julkaisemme hyväksytyt sisällöt Instagramissa ja Facebookissa sekä raportoimme sovitusti.'],
 ] as const;
 
 const editorialRoutes = [
@@ -57,7 +57,7 @@ const editorialRoutes = [
 ] as const;
 
 const guides = [
-  ['01 / HINTA', 'Mitä 12 some-sisältöä maksaa?', 'Social-paketin sisältö ja 490 € + ALV / 30 päivän hinta.', '/some-sisallontuotanto/hinta'],
+  ['01 / HINTA', 'Työmaakuvista sisältöä', 'Tutustu sisältöpalvelun toteutustapaan.', '/some-sisallontuotanto'],
   ['02 / OPAS', 'Työmaakuvat sosiaaliseen mediaan', 'Mitä kuvata, jotta omasta työstä syntyy julkaistavaa sisältöä.', '/oppaat/tyomaakuvat-sosiaaliseen-mediaan'],
 ] as const;
 
@@ -96,7 +96,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
           <nav className="ghDesktopNav" aria-label="Päänavigaatio">
             {siteNavigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <a className="ghButton ghHeaderCta" href="/?intent=photos#yhteys">Pyydä 2 sisältöesimerkkiä <span aria-hidden="true"><ArrowUpRight /></span></a>
+          <a className="ghButton ghHeaderCta" href="/#yhteys">Varaa maksuton markkinointikartoitus <span aria-hidden="true"><ArrowUpRight /></span></a>
           <MotionOverlayMenu home />
         </div>
       </header>
@@ -106,16 +106,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
           <div className="ghShell ghArtHeroLayout">
             <div className="ghArtHeroCopy">
-              <p className="ghEyebrow ghArtHeroEyebrow">REMONTTI- JA LVI-YRITYKSILLE UUDELLAMAALLA</p>
-              <h1 id="hero-title"><span>TYÖMAAKUVAT</span><span>SISÄÄN.</span><span>VALMIS SOME</span><span>ULOS.</span></h1>
+              <p className="ghEyebrow ghArtHeroEyebrow">MARKKINOINTIKUMPPANI PK-YRITYKSILLE</p>
+              <h1 id="hero-title"><span>NÄKYVYYDESTÄ</span><span>LIIKETOIMINTAA.</span></h1>
               <div className="ghArtHeroBottom">
-                <p className="ghLead">Muutamme omat työmaakuvanne valmiiksi Instagram- ja Facebook-sisällöiksi. Suunnittelu, tekstit ja julkaisu hoituvat puolestanne.</p>
-                <p className="ghHeroOffer" data-analytics-section="pricing">12 sisältöä / 30 pv / 490 € + ALV. Jatkosta sovitaan erikseen.</p>
+                <p className="ghLead">Strategia, sisältö ja digitaalinen markkinointi saman katon alta. Rakennamme yrityksellesi ammattimaisen digitaalisen läsnäolon, joka tavoittaa oikeat asiakkaat ja tukee liiketoimintasi kasvua.</p>
+                <p className="ghHeroOffer" data-analytics-section="pricing">Sisällöntuotanto, verkkosivut ja digitaalinen markkinointi yrityksesi tarpeisiin.</p>
                 <div className="ghArtHeroAction">
                   <div className="ghHeroActions">
-                    <a className="ghButton" href="/?intent=photos#yhteys">Pyydä 2 sisältöesimerkkiä <span aria-hidden="true"><ArrowUpRight /></span></a>
+                    <a className="ghButton" href="/#yhteys">Varaa maksuton markkinointikartoitus <span aria-hidden="true"><ArrowUpRight /></span></a>
                   </div>
-                  <p className="ghHeroFootnote">Maksuttomat esimerkit omista kuvistanne. Saatte toimitusohjeet vastausviestissä.</p>
+                  <p className="ghHeroFootnote">Kartoitus ei sido tilaukseen.</p>
                 </div>
               </div>
             </div>
@@ -139,8 +139,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
           <div className="ghShell">
             <div className="ghSectionIntro ghServicesIntro">
               <p className="ghEyebrow">01 / Palvelut</p>
-              <h2 id="services-title">SOME ENSIN.<br />LISÄÄ TARPEEN MUKAAN.</h2>
-              <p>Social on pääpalvelumme remontti- ja LVI-yrityksille. Verkkosivut ja SEO ovat erikseen sovittavia lisäpalveluita.</p>
+              <h2 id="services-title">MARKKINOINTI.<br />YRITYKSESI TARPEISIIN.</h2>
+              <p>Autamme yrityksiä sisällöntuotannossa, verkkosivuissa, hakunäkyvyydessä ja maksetussa mainonnassa. Sovimme toimitussisällöt kirjallisesti.</p>
             </div>
             <div className="ghServiceList">
               {services.map((service) => (
@@ -233,7 +233,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
         <section className="ghResources ghSection" id="resurssit" aria-labelledby="resources-title">
           <div className="ghShell">
-            <div className="ghSectionIntro"><p className="ghEyebrow">Resurssit / asiantuntijuus</p><h2 id="resources-title">Tietoa ennen päätöstä.</h2><p>Socialin hinta ja käytännön opas työmaakuvien hyödyntämiseen. Lisää sisältöä löytyy resurssisivulta.</p></div>
+            <div className="ghSectionIntro"><p className="ghEyebrow">Resurssit / asiantuntijuus</p><h2 id="resources-title">Tietoa ennen päätöstä.</h2><p>Sisältöpalvelu ja käytännön opas työmaakuvien hyödyntämiseen. Lisää sisältöä löytyy resurssisivulta.</p></div>
             <div className="ghGuideList">
               {guides.slice(0, 2).map(([label, title, copy, href]) => <a className="ghGuideRow" href={href} key={href}><span className="ghEyebrow">{label}</span><span><strong>{title}</strong><small>{copy}</small></span><span className="ghGuideArrow" aria-hidden="true"><ArrowUpRight /></span></a>)}
             </div>
