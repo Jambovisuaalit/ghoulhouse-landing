@@ -1,0 +1,9 @@
+{
+  "name": "ghoulhouse-home",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check contact.js && node --check analytics.js && node build.mjs",
+    "test": "node seo-qa.mjs"
+  }
+}

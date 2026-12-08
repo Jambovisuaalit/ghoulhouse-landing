@@ -1,0 +1,58 @@
+{
+  "framework": null,
+  "installCommand": "echo Static site",
+  "buildCommand": "npm test && npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ghoulhouse.fi"
+        }
+      ],
+      "destination": "https://ghoulhouse.fi/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/joulukampanja",
+      "destination": "/markkinointikumppanuus",
+      "permanent": true
+    },
+    {
+      "source": "/kampanja",
+      "destination": "/markkinointikumppanuus",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/analytics-config.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}

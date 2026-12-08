@@ -1,0 +1,3 @@
+# Production SEO recovery snapshot
+
+Public static production assets recovered from live ghoulhouse.fi on 2026-12-08. The linked Next.js main tree is deliberately unchanged. This snapshot omits the private server-side API implementation because Vercel returned truncated source; do not deploy without the exact original api/lead.js and verification. Existing production deployment dpl_EYjxnXn54kxHbBrNxHdfaefbXM8k. Original API file UID f776a52f6bb74f6194e27e3e61c19f30e2f2debc. Build: npm test && npm run build. Preview deployment uses immutable API file reference if supported. No production credentials are included.
