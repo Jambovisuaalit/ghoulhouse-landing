@@ -9,8 +9,8 @@ export const seoClusterPages: Record<string, SeoClusterPage> = {
   'rakennusyrityksille': {
     slug: 'rakennusyrityksille', title: 'Some rakennusliikkeelle ja remonttiyritykselle | GhoulHouse',
     description: 'Somehallinta rakennusalalle: työmaakuvista somejulkaisut Instagramiin ja Facebookiin. 12 sisältöä / 30 päivää, 490 € + ALV. Pyydä sisältöesimerkit.',
-    h1: 'Some rakennusliikkeelle – työmaakuvista valmista sisältöä.', eyebrow: 'RAKENNUSYRITYSTEN SOME-SISÄLLÖT',
-    intro: 'Hyvin tehty remontti ansaitsee tulla nähdyksi. GhoulHousen somesisällöntuotanto remonttiyritykselle muuttaa työmaakuvat ja työn faktat selkeiksi Instagram- ja Facebook-julkaisuiksi. Ulkoistettu somemarkkinointi rakennusalalle vapauttaa iltoja: sinä keskityt tekemiseen, me autamme näyttämään sen tuleville asiakkaille.',
+    h1: 'Rakennusalan some – työmaakuvista sisältöä.', eyebrow: 'RAKENNUSYRITYSTEN SOME-SISÄLLÖT',
+    intro: 'Some rakennusliikkeelle tai remonttiyritykselle alkaa omasta työnjäljestä. GhoulHousen somesisällöntuotanto remonttiyritykselle muuttaa työmaakuvat ja työn faktat selkeiksi Instagram- ja Facebook-julkaisuiksi. Ulkoistettu somemarkkinointi rakennusalalle vapauttaa iltoja: sinä keskityt tekemiseen, me autamme näyttämään sen tuleville asiakkaille.',
     headings: {
       challenge: 'TYÖMAAKUVAT JÄÄVÄT LIIAN USEIN ARKISTOON.',
       examples: 'SOMEJULKAISUT TYÖMAAKUVISTA.',

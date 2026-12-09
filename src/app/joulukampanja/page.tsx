@@ -22,7 +22,7 @@ export default function DecemberCampaign() {
     <main className={styles.campaign}>
       <section className={styles.hero} aria-labelledby="campaign-title">
         <p className={styles.eyebrow}>JOULUKUUN 2026 KAMPANJA · RAKENNUS- JA REMONTTIYRITYKSILLE</p>
-        <h1 id="campaign-title">Some rakennusliikkeelle. Työnjälkesi näkyviin.</h1>
+        <h1 id="campaign-title">Rakennusalan some. Työnjälki näkyviin.</h1>
         <p className={styles.lead}>Työmaakuvat jäävät helposti puhelimeen, kun päivät kuluvat remonteissa. Anna yrityksesi some Hannan hoitoon: omista kuvista julkaisut Instagramiin ja Facebookiin sekä selkeä reitti yhteydenottoon.</p>
         <p className={styles.price} data-analytics-section="pricing">750 € / kk <span>+ ALV</span></p>
         <a className={styles.cta} href="#kartoitus">Varaa maksuton kartoitus <span aria-hidden="true">↗</span></a>
