@@ -106,10 +106,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
           <div className="ghShell ghArtHeroLayout">
             <div className="ghArtHeroCopy">
-              <p className="ghEyebrow ghArtHeroEyebrow">REMONTTI- JA LVI-YRITYKSILLE UUDELLAMAALLA</p>
+              <p className="ghEyebrow ghArtHeroEyebrow">SOME RAKENNUSLIIKKEELLE, REMONTTI- JA LVI-YRITYKSELLE</p>
               <h1 id="hero-title"><span>TYÖMAAKUVAT</span><span>SISÄÄN.</span><span>VALMIS SOME</span><span>ULOS.</span></h1>
               <div className="ghArtHeroBottom">
-                <p className="ghLead">Muutamme omat työmaakuvanne valmiiksi Instagram- ja Facebook-sisällöiksi. Suunnittelu, tekstit ja julkaisu hoituvat puolestanne.</p>
+                <p className="ghLead">Sosiaalinen media remonttiyritykselle ilman iltojen julkaisurumbaa. Muutamme omat työmaakuvanne valmiiksi Instagram- ja Facebook-sisällöiksi. Suunnittelu, tekstit ja julkaisu hoituvat puolestanne.</p>
                 <p className="ghHeroOffer" data-analytics-section="pricing">12 sisältöä / 30 pv / 490 € + ALV. Jatkosta sovitaan erikseen.</p>
                 <div className="ghArtHeroAction">
                   <div className="ghHeroActions">
@@ -140,7 +140,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
             <div className="ghSectionIntro ghServicesIntro">
               <p className="ghEyebrow">01 / Palvelut</p>
               <h2 id="services-title">SOME ENSIN.<br />LISÄÄ TARPEEN MUKAAN.</h2>
-              <p>Social on pääpalvelumme remontti- ja LVI-yrityksille. Verkkosivut ja SEO ovat erikseen sovittavia lisäpalveluita.</p>
+              <p>Somepalvelu rakennusyritykselle, remonttifirmalle tai LVI-yritykselle Uudellamaalla. SOME 12 tuo työmaakuvista somejulkaisut säännölliseen rytmiin. Verkkosivut ja SEO ovat erikseen sovittavia lisäpalveluita.</p>
             </div>
             <div className="ghServiceList">
               {services.map((service) => (
@@ -150,6 +150,21 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
                   <a className={service.index === '01' ? 'ghButton ghServiceCta' : 'ghTextLink ghServiceCta'} href={service.href}>{service.link} <span aria-hidden="true"><ArrowUpRight /></span></a>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="ghResources ghSection" aria-labelledby="social-industry-title">
+          <div className="ghShell">
+            <div className="ghSectionIntro">
+              <p className="ghEyebrow">Ulkoistettu somemarkkinointi rakennusalalle</p>
+              <h2 id="social-industry-title">Hyvä työ ansaitsee näkyä.</h2>
+              <p>Työn eteneminen, viimeistellyt yksityiskohdat ja valmiit remontit kertovat osaamisestasi. Somepäivitykset remonttiyritykselle syntyvät omista kuvista ja tarkistetuista kohdetiedoista, eivät keksityistä tuloslupauksista.</p>
+            </div>
+            <div className="ghGuideList">
+              <a className="ghGuideRow" href="/rakennusyrityksille"><span className="ghEyebrow">RAKENNUSALA</span><span><strong>Some rakennusliikkeelle ja remonttiyritykselle</strong><small>Katso, miten somehallinta, hyväksynnät ja työmaakuvien julkaisuluvat toimivat käytännössä.</small></span><span className="ghGuideArrow" aria-hidden="true"><ArrowUpRight /></span></a>
+              <a className="ghGuideRow" href="/instagram-sisallontuotanto"><span className="ghEyebrow">INSTAGRAM</span><span><strong>Instagram rakennusalan yritykselle</strong><small>Näytä työn vaiheet ja lopputulos selkeinä kuvajulkaisuina ja kuvakaruselleina.</small></span><span className="ghGuideArrow" aria-hidden="true"><ArrowUpRight /></span></a>
+              <a className="ghGuideRow" href="/joulukampanja"><span className="ghEyebrow">JOULUKUUN KAMPANJA</span><span><strong>Laajempi somehallinta ja palvelun myyntisivu</strong><small>750 € / kk + ALV. Erillinen kokonaisuus: sisällöt, sovittu viestien hoito ja yhdelle palvelulle myyntisivu.</small></span><span className="ghGuideArrow" aria-hidden="true"><ArrowUpRight /></span></a>
             </div>
           </div>
         </section>

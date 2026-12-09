@@ -4,6 +4,7 @@ import { SITE_URL, shouldIndexRequest } from '@/lib/seo';
 
 const INDEXABLE_CLUSTER_SLUGS = [
   'rakennusyrityksille',
+  'joulukampanja',
   'lvi-yrityksille',
   'some-sisallontuotanto',
   'instagram-sisallontuotanto',

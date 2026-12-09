@@ -22,6 +22,9 @@ export function getInquiryCta(pathname: string | null | undefined) {
   if (path === '/verkkosivut-yritykselle' || path.startsWith('/verkkosivut/')) {
     return { href: '#yhteys', label: 'Pyydä verkkosivuarvio', note: 'Kerro nykyisestä sivustosta tai uuden toteutuksen tarpeesta.', priceHref: '/verkkosivut/hinta' };
   }
+  if (path === '/joulukampanja') {
+    return { href: '#kartoitus', label: 'Varaa maksuton kartoitus', note: 'Joulukuun kampanja rakennus- ja remonttiyrityksille.', priceHref: '#included-title' };
+  }
   if (path === '/some-12') {
     return { href: '#yhteys', label: 'Pyydä SOME 12 -aloitusta', note: '12 sisältöä Instagramiin ja Facebookiin / 30 päivää.', priceHref: '/some-sisallontuotanto/hinta' };
   }

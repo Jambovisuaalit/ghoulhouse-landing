@@ -19,17 +19,22 @@ not a promise of future release status. See [the documentation index](README.md)
 
 ## Routes
 
-19 indexable content URLs: /, /rakennusyrityksille, /lvi-yrityksille,
+20 indexable content URLs: /, /rakennusyrityksille, /lvi-yrityksille,
 /saneerausyrityksille, /some-sisallontuotanto, /instagram-sisallontuotanto,
 /some-12, /some-sisallontuotanto/hinta, /verkkosivut-yritykselle,
 /verkkosivut/hinta, /verkkosivut/rakennus, /verkkosivut/lvi, /verkkosivut/sahko,
 /referenssit, /tyot/ghoulhouse-verkkosivut, /resurssit,
 /oppaat/verkkosivut-itse-vai-ammattilaiselta, /oppaat/rakennusyrityksen-some,
-/oppaat/tyomaakuvat-sosiaaliseen-mediaan. The executable list is src/app/sitemap.ts.
+/oppaat/tyomaakuvat-sosiaaliseen-mediaan, /joulukampanja. The executable list is src/app/sitemap.ts.
 
 /tietosuoja and /kiitos are noindex support pages. Technical endpoints include
 POST /api/leads, GET /api/qa-version, GET /api/health/lead-storage,
 /brand-icons/[size], /opengraph-image, /manifest.webmanifest, /robots.txt and /sitemap.xml.
+
+The December 2026 campaign is a separate 750 € + ALV / month offer: Social,
+one service landing page and agreed message handling. Publication volume, service
+hours and contract term are confirmed in writing. It does not replace SOME 12.
+Keep its page under src/app; a root app directory shadows the entire website.
 
 ## UI and brand sources
 
