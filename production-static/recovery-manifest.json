@@ -1,0 +1,67 @@
+{
+  "productionDeployment": "dpl_3jT2wRhShatg7ExAukaw26Lpd5eP",
+  "productionProject": "ghoulhouse-home",
+  "domain": "ghoulhouse.fi",
+  "baselineBranch": "seo/production-static-20261208",
+  "status": "BLOCKED",
+  "baselineVerifiedCount": 24,
+  "baselineFileCount": 25,
+  "missing": [
+    "api/lead.js"
+  ],
+  "baselineRawSha1": {
+    "analytics.js": "6daf2771423b27db1c953d6a404685d36891a0c7",
+    "api/lead.js": "f776a52f6bb74f6194e27e3e61c19f30e2f2debc",
+    "build.mjs": "0b8eb73196584c91056e6f633652393b557ff7d7",
+    "contact.js": "b03a6733c6871cf9fc72d7a93cee49038b716d53",
+    "google-nakyvyys.html": "044516d6f6c603334b2dbd3fb2100c4a596c4642",
+    "icon.svg": "825cce1ce2a600da821ce641c463bc6a47d3036d",
+    "index.html": "1e1ccf220eb8b1c6643c8142dfa8743a2f5baac8",
+    "llms.txt": "e24ceb7dc95b90dec43390e6fbd2983012a62826",
+    "lvi-yrityksille.html": "07081eb2bab92a22c05f8eb558b0c27c4ac56686",
+    "markkinointikumppanuus.html": "863f0a01c13492ac0f8cc2e031324d73e43befba",
+    "oppaat/rakennusyrityksen-some.html": "8142b9a03a95d16e225604681342fe5b7018d44d",
+    "oppaat/tyomaakuvat-sosiaaliseen-mediaan.html": "d74112133a7c6f8eed1de024211dba9cf9d490de",
+    "package.json": "d0c6b6caab7b1961f2d805d9e2cd4aac1040c54c",
+    "rakennusalan-markkinointi.html": "8a12c8c228f87c16dc05ca9df6441e8be4e39d1c",
+    "referenssit.html": "f6e183295f3c9f3235fb5eddb7624e54df370316",
+    "robots.txt": "6f5903df75fdb14a51dd0650b0b2672f28a26eaf",
+    "saneerausyrityksille.html": "c8140b94fd8c1e8fd16e6faf847149e5d19bda3a",
+    "seo-qa.mjs": "1f9de98b19414cd4cc9286c60da3d290c8779646",
+    "sitemap.xml": "0dc18f2999066459234a9524cf94302b4ecf4396",
+    "somepalvelut.html": "c15ebe0c9a5fa74412977fa775f3406b8731cc0a",
+    "style.css": "1b12ee34a4922066ca5ee78b64db7766fead8153",
+    "tietosuoja.html": "2b4ab6601b563429127c8ba3d15b8055225ba8bc",
+    "tyot/ghoulhouse-verkkosivut.html": "6f675f68d9fe5ae7a2bcc6b776e3500e649347f6",
+    "vercel.json": "7367dbd3e463e8278917fada71d47b6d06657bc8",
+    "verkkosivut-rakennusyrityksille.html": "1578455ec77293fdce3a7488b37fc2928ca453ec"
+  },
+  "copyRevisionRawSha1": {
+    "index.html": "f823b462913d6dbe384b0c7d7beb35a504f3a416",
+    "markkinointikumppanuus.html": "197cb1a93273479feda5ea1834e51998f0f64939",
+    "somepalvelut.html": "b8d1fd37234fde8b9f3bcd6ac61b1638c113eab2",
+    "google-nakyvyys.html": "3fa34eac483e01ddd46b8956f3d10b9dde7aaeb1",
+    "verkkosivut-rakennusyrityksille.html": "7bc0f640bc2d104866d23bd37d0afd9614942aad",
+    "rakennusalan-markkinointi.html": "b9aa180ba312f54ef17592a03dec858d6441dfb9",
+    "lvi-yrityksille.html": "7b75a063bcf02153144c6fee3b49a36b2e14e0b8",
+    "saneerausyrityksille.html": "1be1c41c906425aa7d131167347d67d124331939"
+  },
+  "staticChecks": {
+    "pages": 8,
+    "checksPerPage": 6,
+    "passed": 48,
+    "failed": 0,
+    "tagScriptFormSignatureUnchanged": 8
+  },
+  "releaseChecksPending": [
+    "full API source recovery and secret review",
+    "node release-source-gate.mjs",
+    "npm test",
+    "npm run build",
+    "preview desktop/mobile",
+    "HTTP route contract",
+    "authorized test lead CRM delivery",
+    "GA4 consent and conversion event validation",
+    "staged production approval"
+  ]
+}
