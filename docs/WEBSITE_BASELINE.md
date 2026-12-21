@@ -76,3 +76,26 @@ Open performance task: the 17 October LCP report measured Preview mobile medians
 3182 ms (home) and 2808 ms (website service), three runs/URL, Lighthouse 12.8.2.
 Do not treat these as current production field data. Reproduce on a fixed SHA before
 choosing a performance change. A cleanup does not justify a redesign.
+
+## Temporary Next migration comparison (21 December 2026)
+
+PR #131 is migrating away from a separate static production site. Its base commit
+3cc44f17b6645f121f030e014609c764c9ba2c10 also builds only the campaign route, so
+neither current production nor that base provides a comparable Next website.
+For **that exact PR base only**, `scripts/lib/qa-baseline.mjs` pins the original
+PR preview at 9946fcf1ad4dbe79fc21fdc5ca91ae3c051e2d5f as a historical comparison.
+It is not a release candidate: it predates the dependency security patches.
+No test leads are submitted to the comparison deployment.
+
+Browser QA always validates the candidate website routes first. Both browser and
+Lighthouse comparisons require the baseline's exact SHA, environment and immutable
+hostname. A failed identity check does not trigger a fallback. Lighthouse retains
+five measured runs per page/version and all existing performance, accessibility,
+CLS and relative LCP gates. Results name the comparison kind and explicitly state
+that this checks subsequent dependency/QA changes, **not** regression against static
+production or the full migration. Other PR bases retain the normal production/base
+SHA comparison. Remove the temporary pin after the approved Next migration.
+
+A passing migration comparison does not approve production: the static-to-Next
+route/content transition and the real test lead's CRM record and notification
+receipt still require release review. Do not promote the historical baseline.

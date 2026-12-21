@@ -1,3 +1,4 @@
+import { selectBaseline, verifyBaseline } from './lib/qa-baseline.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { summarize, assess, traceTrial } from './lib/performance-summary.mjs';
@@ -14,9 +15,7 @@ const identity=async base=>{
   if(!/^ghoulhouse-home-[a-z0-9]+-info-32533854s-projects\.vercel\.app$/.test(value.url||''))throw Error('Unexpected deployment host');
   return value;
 };
-const live=await identity('https://ghoulhouse.fi');
-if(live.sha!==baselineSha || live.environment!=='production')throw Error('Production does not match the PR base; rebase and rerun');
-const baseline='https://'+live.url;
+const comparison=await verifyBaseline(selectBaseline(baselineSha));
 async function verify(base,sha,environment){
   const value=await identity(base);
   if(value.sha!==sha || value.environment!==environment || base!=='https://'+value.url)throw Error('Immutable deployment identity changed');
@@ -25,7 +24,7 @@ await verify(candidate,candidateSha,'preview');
 const output='qa-artifacts/performance';mkdirSync(output,{recursive:true});
 const results=[];const warmups=[];const invalidAttempts=[];
 const count=5;
-const versions={before:{base:baseline,sha:baselineSha,environment:'production'},after:{base:candidate,sha:candidateSha,environment:'preview'}};
+const versions={before:comparison,after:{base:candidate,sha:candidateSha,environment:'preview'}};
 const pages=[['home','/'],['websites','/verkkosivut-yritykselle']];
 function run(version,page,path,round,warmup=false){
   const target=versions[version];
@@ -77,8 +76,8 @@ for(let round=0;round<count;round++){
 }
 for(const target of Object.values(versions))await verify(target.base,target.sha,target.environment);
 const aggregates=summarize(results,count);const decision=assess(aggregates);
-const summary={method:'Five fresh-browser mobile simulated-throttling runs per page/version; interleaved AB/BA order, one excluded CDN warmup per page/version, immutable SHA-bound URLs; raw Lighthouse trace/devtoolslog/report retained.',
-  limitations:'Different Production and Preview deployments still have infrastructure variance, including Preview instrumentation. This is lab data, not field p75 or INP. TBT is not INP. Accessibility score is automated coverage, not WCAG certification. A safety PASS is not an LCP-target PASS.',
+const summary={comparisonKind:comparison.kind,prBaseSha:baselineSha,productionMigrationVerified:comparison.kind==='production-pr-base',method:'Five fresh-browser mobile simulated-throttling runs per page/version; interleaved AB/BA order, one excluded CDN warmup per page/version, immutable SHA-bound URLs; raw Lighthouse trace/devtoolslog/report retained.',
+  limitations:'A migration comparison uses the pinned original PR Next preview, NOT static production or the broken PR base; it measures subsequent dependency/QA changes only, not the full migration. Different deployments still have infrastructure variance. This is lab data, not field p75 or INP. TBT is not INP. Accessibility score is automated coverage, not WCAG certification. A safety PASS is not an LCP-target PASS.',
   versions,aggregates,decision,warmups,invalidAttempts,results};
 writeFileSync(output+'/summary.json',JSON.stringify(summary,null,2));
 console.log(JSON.stringify({aggregates,decision},null,2));
