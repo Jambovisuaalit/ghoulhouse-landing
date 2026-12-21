@@ -188,3 +188,17 @@ test('partnership inquiry retains explicit service and context with a generic na
   assert.equal(tooLong.status, 400, 'Context prefix must not exceed the storage limit');
   assert.equal(seen.length, 1);
 });
+
+
+test('construction assessment keeps explicit service and stored context without a package confirmation', async () => {
+  let seen;
+  const { POST } = loadTs('src/app/api/leads/route.ts', {
+    '@/lib/lead-storage': { storeLead: async lead => { seen = lead; }, LeadStorageError: class extends Error {} },
+  });
+  const payload = { intent: 'booking', service: 'social', inquiryContext: 'construction-marketing', company: 'QA', name: 'QA', contact: 'qa@example.invalid', message: 'Kohteet' };
+  const response = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', { method: 'POST', body: new URLSearchParams(payload) }));
+  assert.equal(response.status, 303);
+  assert.equal(new URL(response.headers.get('location')).searchParams.get('service'), null);
+  assert.equal(seen.service, 'social');
+  assert.equal(seen.message, 'Rakennusalan markkinointi – kartoituspyyntö\nKohteet');
+});

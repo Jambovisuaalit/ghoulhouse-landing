@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 // shadow src/app/ while Next still reports a successful production build.
 export function checkBuildRoutes(paths) {
   const required = [
-    '/page', '/tietosuoja/page', '/kiitos/page', '/joulukampanja/page', '/markkinointikumppanuus/page',
+    '/page', '/tietosuoja/page', '/kiitos/page', '/joulukampanja/page', '/markkinointikumppanuus/page', '/rakennusalan-markkinointi/page',
     '/robots.txt/route', '/sitemap.xml/route', '/api/qa-version/route',
     '/api/leads/route', '/api/health/lead-storage/route',
   ];

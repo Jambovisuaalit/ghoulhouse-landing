@@ -642,6 +642,7 @@ try {
   assert(reducedMotion.proof && reducedMotion.form, 'Reduced motion removed critical content.');
   assert(pageExceptions.length === 0, `Page exceptions: ${pageExceptions.join(' | ')}`);
 
+  const construction = await checkPartnership({ client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: BASE_URL, construction: true });
   const partnership = await checkPartnership({ client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: BASE_URL });
   // Candidate correctness is mandatory even when a comparison deployment fails.
   const websiteAfter = await checkWebsiteRoutes({client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: BASE_URL});
@@ -649,7 +650,7 @@ try {
     (process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request?.base.sha : null) ||
     process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()));
   const websiteBefore = await checkWebsiteRoutes({client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: comparison.base, baseline: true});
-  const payload = { partnership, comparison, websiteBefore, websiteAfter, chromePath, results, socialLayoutResults, interaction, reducedMotion };
+  const payload = { construction, partnership, comparison, websiteBefore, websiteAfter, chromePath, results, socialLayoutResults, interaction, reducedMotion };
   await writeFile(`${SCREENSHOT_DIR}/results.json`, JSON.stringify(payload, null, 2));
   console.log(JSON.stringify(payload, null, 2));
 } finally {

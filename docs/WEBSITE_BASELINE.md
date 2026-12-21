@@ -128,3 +128,23 @@ explain material/approval responsibilities, the eight-content scope and the
 example is hypothetical, not a reference. Helsinki identifies GhoulHouse; other
 cities are conditional examples of a customer's actual service area. Tests exclude
 only the two additive sections when comparing the retained original text.
+
+## Construction marketing landing layout
+
+The owner requested a template-based layout for the approved construction-marketing
+copy. Vercel's Finwise SaaS template was considered for its section model (hero,
+features/services, FAQ and CTA); BaseHub Marketing adds an unnecessary CMS and
+Odyssey uses a different framework. No third-party template source, assets or
+runtime dependencies were copied. The implementation is original, built within
+the existing Next app, shared chrome, local typography and consent system.
+Reference: https://vercel.com/templates/next.js/finwise-saas-landing-page
+
+`/rakennusalan-markkinointi` serves the broad construction/remontti/LVI/electrical
+marketing landing page. `/rakennusyrityksille` remains the distinct Social page.
+The layout has four service cards, four industry panels, process, honestly labelled
+own-work/example sections, FAQ and an assessment form. No unsupported ratings,
+client logos, delivery claims, campaign continuation or service-area promises.
+The three-development-points promise appears in hero and contact. Explicit service
+selection is required; allowlisted construction context reaches the stored message,
+and assessment confirmation is generic rather than a SOME 12 purchase. No real
+leads are submitted by QA. Other legacy paths are not changed by this addition.
