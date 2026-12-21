@@ -18,7 +18,8 @@ export async function checkPartnership({ client, evaluate, assert, sleep, writeF
       return {
         h1: main?.querySelectorAll('h1').length,
         canonical: document.querySelector('link[rel="canonical"]')?.href,
-        text: main?.innerText,
+        // CSS text-transform changes innerText; verify source copy independently.
+        text: main?.textContent?.replace(/\\s+/g, ' ').trim(),
         width: document.documentElement.scrollWidth,
         form: form?.getAttribute('action'),
         context: form?.querySelector('[name="inquiryContext"]')?.value,
