@@ -19,17 +19,22 @@ not a promise of future release status. See [the documentation index](README.md)
 
 ## Routes
 
-19 indexable content URLs: /, /rakennusyrityksille, /lvi-yrityksille,
+20 indexable content URLs: /, /rakennusyrityksille, /lvi-yrityksille,
 /saneerausyrityksille, /some-sisallontuotanto, /instagram-sisallontuotanto,
 /some-12, /some-sisallontuotanto/hinta, /verkkosivut-yritykselle,
 /verkkosivut/hinta, /verkkosivut/rakennus, /verkkosivut/lvi, /verkkosivut/sahko,
 /referenssit, /tyot/ghoulhouse-verkkosivut, /resurssit,
 /oppaat/verkkosivut-itse-vai-ammattilaiselta, /oppaat/rakennusyrityksen-some,
-/oppaat/tyomaakuvat-sosiaaliseen-mediaan. The executable list is src/app/sitemap.ts.
+/oppaat/tyomaakuvat-sosiaaliseen-mediaan, /joulukampanja. The executable list is src/app/sitemap.ts.
 
 /tietosuoja and /kiitos are noindex support pages. Technical endpoints include
 POST /api/leads, GET /api/qa-version, GET /api/health/lead-storage,
 /brand-icons/[size], /opengraph-image, /manifest.webmanifest, /robots.txt and /sitemap.xml.
+
+The December 2026 campaign is a separate 750 € + ALV / month offer: Social,
+one service landing page and agreed message handling. Publication volume, service
+hours and contract term are confirmed in writing. It does not replace SOME 12.
+Keep its page under src/app; a root app directory shadows the entire website.
 
 ## UI and brand sources
 
@@ -71,3 +76,75 @@ Open performance task: the 17 October LCP report measured Preview mobile medians
 3182 ms (home) and 2808 ms (website service), three runs/URL, Lighthouse 12.8.2.
 Do not treat these as current production field data. Reproduce on a fixed SHA before
 choosing a performance change. A cleanup does not justify a redesign.
+
+## Temporary Next migration comparison (21 December 2026)
+
+PR #131 is migrating away from a separate static production site. Its base commit
+3cc44f17b6645f121f030e014609c764c9ba2c10 also builds only the campaign route, so
+neither current production nor that base provides a comparable Next website.
+For **that exact PR base only**, `scripts/lib/qa-baseline.mjs` pins the original
+PR preview at 9946fcf1ad4dbe79fc21fdc5ca91ae3c051e2d5f as a historical comparison.
+It is not a release candidate: it predates the dependency security patches.
+No test leads are submitted to the comparison deployment.
+
+Browser QA always validates the candidate website routes first. Both browser and
+Lighthouse comparisons require the baseline's exact SHA, environment and immutable
+hostname. A failed identity check does not trigger a fallback. Lighthouse retains
+five measured runs per page/version and all existing performance, accessibility,
+CLS and relative LCP gates. Results name the comparison kind and explicitly state
+that this checks subsequent dependency/QA changes, **not** regression against static
+production or the full migration. Other PR bases retain the normal production/base
+SHA comparison. Remove the temporary pin after the approved Next migration.
+
+A passing migration comparison does not approve production: the static-to-Next
+route/content transition and the real test lead's CRM record and notification
+receipt still require release review. Do not promote the historical baseline.
+
+## Retained marketing partnership page
+
+`/markkinointikumppanuus` is a separate page, not a redirect to `/joulukampanja`.
+Its offer/contact copy comes from the current static deployment's original HTML
+(source UID `863f0a01c13492ac0f8cc2e031324d73e43befba`, matching the archived file
+on `seo/production-static-20261208`). Do not use the later copy-edited recovery
+branch as current-production copy. The test fixture preserves all pre-form text.
+The offer remains 750 €/month + VAT, 3 months / 2250 € + VAT, eight original
+content packages per month, and all existing scope/exclusion/non-renewal clauses.
+
+Shared Next navigation, consent and styling replace the static chrome/scripts.
+The inquiry form uses `/api/leads` rather than the unavailable legacy `/api/lead`.
+It asks for an explicit supported service priority (Social, Websites or SEO),
+never silently classifies a broad partnership request as Social, and prefixes
+the stored message with an allowlisted marketing-partnership context. Submit
+copy and confirmation stay generic, not a SOME 12 purchase or photo request.
+Legacy phone, email and WhatsApp links in the page content remain unchanged.
+This addition does not authorize redirecting other legacy URLs or publishing.
+
+### Approved content expansion
+
+The owner authorized deeper partnership copy on 21 December. The original offer,
+contact text, prices and exclusions remain; two explicitly marked content sections
+explain material/approval responsibilities, the eight-content scope and the
+90-day planning/reporting process without adding delivery promises. The construction
+example is hypothetical, not a reference. Helsinki identifies GhoulHouse; other
+cities are conditional examples of a customer's actual service area. Tests exclude
+only the two additive sections when comparing the retained original text.
+
+## Construction marketing landing layout
+
+The owner requested a template-based layout for the approved construction-marketing
+copy. Vercel's Finwise SaaS template was considered for its section model (hero,
+features/services, FAQ and CTA); BaseHub Marketing adds an unnecessary CMS and
+Odyssey uses a different framework. No third-party template source, assets or
+runtime dependencies were copied. The implementation is original, built within
+the existing Next app, shared chrome, local typography and consent system.
+Reference: https://vercel.com/templates/next.js/finwise-saas-landing-page
+
+`/rakennusalan-markkinointi` serves the broad construction/remontti/LVI/electrical
+marketing landing page. `/rakennusyrityksille` remains the distinct Social page.
+The layout has four service cards, four industry panels, process, honestly labelled
+own-work/example sections, FAQ and an assessment form. No unsupported ratings,
+client logos, delivery claims, campaign continuation or service-area promises.
+The three-development-points promise appears in hero and contact. Explicit service
+selection is required; allowlisted construction context reaches the stored message,
+and assessment confirmation is generic rather than a SOME 12 purchase. No real
+leads are submitted by QA. Other legacy paths are not changed by this addition.

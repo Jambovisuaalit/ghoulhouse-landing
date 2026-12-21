@@ -39,3 +39,10 @@ test('resource and case navigation remain scoped, unknown paths stay inactive', 
   assert.equal(isNavigationActive('/unknown', '/some-sisallontuotanto'), false);
   assert.equal(isNavigationActive(null, '/resurssit'), false);
 });
+
+test('December campaign keeps inquiry and pricing within its own offer', () => {
+  const cta = getInquiryCta('/joulukampanja');
+  assert.equal(cta.href, '#kartoitus');
+  assert.equal(cta.priceHref, '#included-title');
+  assert.doesNotMatch(cta.label, /sisältöesimerk/);
+});

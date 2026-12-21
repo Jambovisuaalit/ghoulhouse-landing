@@ -25,7 +25,7 @@ const montserrat = localFont({
 
 const title = 'GhoulHouse | Social remontti- ja LVI-yrityksille Uudellamaalla';
 const description =
-  'Työmaakuvat sisään, valmis some ulos. 12 sisältöä Instagramiin ja Facebookiin 30 päivässä, 490 € + ALV. Verkkosivut ja SEO lisäpalveluina.';
+  'Somepalvelu rakennus- ja remonttiyrityksille Uudellamaalla. Työmaakuvista 12 sisältöä Instagramiin ja Facebookiin / 30 päivää, 490 € + ALV.';
 const indexable = isProductionDeployment() && isIndexingEnabled();
 
 export const metadata: Metadata = {

@@ -7,13 +7,13 @@ export type SeoClusterPage = {
 
 export const seoClusterPages: Record<string, SeoClusterPage> = {
   'rakennusyrityksille': {
-    slug: 'rakennusyrityksille', title: 'Some-sisällöntuotanto rakennusyrityksille | GhoulHouse',
-    description: 'Rakennusyrityksen työmaakuvista valmiit Instagram- ja Facebook-sisällöt. GhoulHouse SOME 12: 12 sisältöä 30 päivässä, 490 € + ALV.',
-    h1: 'Työmaakuvista valmis some rakennusyritykselle.', eyebrow: 'RAKENNUSYRITYSTEN SOME-SISÄLLÖT',
-    intro: 'Rakennusyrityksen kuvat ja projektifaktat muuttuvat julkaisuiksi ilman uutta markkinointiprojektia. Kerromme, miten työvaihe, valmis kohde ja tekijän osaaminen saadaan esiin käytössä olevasta työmaamateriaalista.',
+    slug: 'rakennusyrityksille', title: 'Some rakennusliikkeelle ja remonttiyritykselle | GhoulHouse',
+    description: 'Somehallinta rakennusalalle: työmaakuvista somejulkaisut Instagramiin ja Facebookiin. 12 sisältöä / 30 päivää, 490 € + ALV. Pyydä sisältöesimerkit.',
+    h1: 'Rakennusalan some – työmaakuvista sisältöä.', eyebrow: 'RAKENNUSYRITYSTEN SOME-SISÄLLÖT',
+    intro: 'Some rakennusliikkeelle tai remonttiyritykselle alkaa omasta työnjäljestä. GhoulHousen somesisällöntuotanto remonttiyritykselle muuttaa työmaakuvat ja työn faktat selkeiksi Instagram- ja Facebook-julkaisuiksi. Ulkoistettu somemarkkinointi rakennusalalle vapauttaa iltoja: sinä keskityt tekemiseen, me autamme näyttämään sen tuleville asiakkaille.',
     headings: {
       challenge: 'TYÖMAAKUVAT JÄÄVÄT LIIAN USEIN ARKISTOON.',
-      examples: 'NÄIN RAKENNUSKOHDE MUUTTUU SISÄLLÖKSI.',
+      examples: 'SOMEJULKAISUT TYÖMAAKUVISTA.',
       process: 'TYÖMAALTA JULKAISUUN NELJÄSSÄ VAIHEESSA.',
       faq: 'RAKENNUSYRITYKSEN SISÄLTÖKYSYMYKSET.',
       related: 'LISÄÄ RAKENNUSALAN NÄKYVYYDESTÄ.',
@@ -22,7 +22,14 @@ export const seoClusterPages: Record<string, SeoClusterPage> = {
     painPoints: ['Työmaakuvat syntyvät, mutta kukaan ei ehdi tehdä niistä julkaisuja.', 'Referenssit jäävät irrallisiksi kuvapinoiksi ilman selkeää tarinaa.', 'Yrittäjän ei tarvitse saada uutta markkinointiprojektia hoidettavakseen.'],
     examples: ['Työmaa nyt: mitä kohteessa tapahtuu juuri tällä viikolla.', 'Valmis kohde: työn jälki, ratkaisu ja lopputulos samassa julkaisussa.', 'Ennen / jälkeen: muutos näkyväksi ilman raskasta videotuotantoa.', 'Tekijä ja prosessi: yrityksen osaaminen esiin työn kautta.'],
     process: ['Kokoamme työmaa- ja referenssimateriaalin yhteen erään.', 'Valitsemme kuvat, kirjoitamme julkaisut ja rakennamme visuaalisen rytmin.', 'Asiakas tarkistaa faktat ja tekee yhden kootun korjauskierroksen.', 'Hyväksytyt sisällöt ajastetaan Instagramiin ja Facebookiin.'],
-    faq: [['Tarvitseeko rakennusyritys uuden kuvauspäivän?', 'Ei lähtökohtaisesti. SOME 12 rakennetaan olemassa olevasta työmaa- ja referenssimateriaalista.'], ['Voiko sisältöihin lisätä projektitietoja?', 'Kyllä. Projektin olennaiset faktat toimivat copyjen lähtötietona ja asiakas tarkistaa faktat ennen julkaisua.'], ['Mitä ensimmäinen kuukausi maksaa?', 'SOME 12 maksaa 490 € + ALV / 30 päivää ilman automaattista jatkoa.']]
+    faq: [
+      ['Miten sosiaalisen median ulkoistaminen rakennusalalla toimii?', 'Sovimme materiaalit, kanavat ja hyväksynnät ennen aloitusta. Toimitat kuvat ja työn faktat, me suunnittelemme ja kirjoitamme sisällöt. Tarkistat yhden kootun erän ennen julkaisua. Hanna on yhteyshenkilösi.'],
+      ['Millainen Instagram sopii rakennusalan yritykselle?', 'Työvaiheet, valmiit kohteet, tekijät ja yksityiskohdat näyttävät osaamisesi. Selkeä profiili ja johdonmukaiset julkaisut auttavat asiakasta hahmottamaan, millaisia töitä teet.'],
+      ['Sisältyykö Facebook-mainonta remonttifirmalle hintaan?', 'SOME 12 kattaa tavalliset Instagram- ja Facebook-julkaisut, ei maksettua mainontaa tai mediabudjettia. Facebook-markkinointi rakennusyritykselle voidaan aloittaa omien palveluiden ja kohteiden esittelystä. Mahdollinen mainonta, tavoitteet ja budjetti sovitaan erikseen.'],
+      ['Voiko asiakaskohteiden kuvia julkaista?', 'Vain sovituilla käyttöoikeuksilla ja tarvittavilla julkaisuluvilla. Varmistamme kanssasi, mitä kohdetietoja ja kuvia saa käyttää. Ennen–jälkeen-vertailussa käytetään saman kohteen aitoja kuvia.'],
+      ['Tarvitseeko rakennusyritys uuden kuvauspäivän?', 'Ei lähtökohtaisesti. SOME 12 rakennetaan olemassa olevasta työmaa- ja referenssimateriaalista. Annamme tarvittaessa ohjeet seuraavien työmaakuvien ottamiseen.'],
+      ['Mitä somepäivitykset remonttiyritykselle maksavat?', 'SOME 12 maksaa 490 € + ALV / 30 päivää: 12 alkuperäistä sisältöä Instagramiin ja Facebookiin, yksi korjauskierros ja kevyt raportti. Jatkosta sovitaan erikseen. Laajempi joulukuun kampanja on erillinen palvelukokonaisuus.'],
+    ]
   },
   'lvi-yrityksille': {
     slug: 'lvi-yrityksille', title: 'Some-sisällöntuotanto LVI-yrityksille | GhoulHouse',

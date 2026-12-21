@@ -1,7 +1,9 @@
+import { checkPartnership } from './partnership-qa.mjs';
+import { selectBaseline, verifyBaseline } from './lib/qa-baseline.mjs';
 import { checkWebsiteRoutes } from './website-responsive-qa.mjs';
 import { checkOverlayMenu } from './overlay-menu-qa.mjs';
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 
 const BASE_URL = process.env.QA_BASE_URL || 'http://127.0.0.1:3000';
 const SCREENSHOT_DIR = process.env.QA_SCREENSHOT_DIR || 'qa-artifacts';
@@ -202,7 +204,8 @@ try {
         primaryNavDesktop: [...document.querySelectorAll('.ghDesktopNav a')].map((a) => [a.textContent?.trim(),a.getAttribute('href')]),
         primaryNavMobile: [...document.querySelectorAll('.ghMobileNav nav a')].slice(0,4).map((a) => [a.textContent?.trim(),a.getAttribute('href')]),
         proofCardHref: proof?.getAttribute('href'),
-        resourceLinks: document.querySelectorAll('.ghGuideRow').length,
+        resourceLinks: document.querySelectorAll('#resurssit .ghGuideRow').length,
+        campaignSectionLinks: [...document.querySelectorAll('section[aria-labelledby="social-industry-title"] .ghGuideRow')].map(a => a.getAttribute('href')),
         proposalIntent: form?.querySelector('[name="intent"]')?.value === 'booking',
         schemaTypes: [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) => script.textContent || '').join(' '),
         logoLoaded: (() => {
@@ -316,6 +319,9 @@ try {
     assert(metrics.proofCardHref === '/tyot/ghoulhouse-verkkosivut',
       `${viewport.width}x${viewport.height}: own work must open a useful case study instead of the current homepage.`);
     assert(metrics.resourceLinks === 2 && metrics.proposalIntent, `${viewport.width}x${viewport.height}: resources or general proposal intent missing.`);
+    assert(JSON.stringify(metrics.campaignSectionLinks) === JSON.stringify([
+      '/rakennusyrityksille', '/instagram-sisallontuotanto', '/joulukampanja',
+    ]), `${viewport.width}x${viewport.height}: campaign section destinations missing or incorrect.`);
     assert(metrics.formExists && metrics.formMethod === 'post' && metrics.formAction === '/api/leads', `${viewport.width}x${viewport.height}: native lead form contract missing.`);
     assert(metrics.profileChoice, `${viewport.width}x${viewport.height}: profile or explicit no-profile choice missing.`);
     assert(metrics.requiredFields, `${viewport.width}x${viewport.height}: required lead fields missing.`);
@@ -636,9 +642,15 @@ try {
   assert(reducedMotion.proof && reducedMotion.form, 'Reduced motion removed critical content.');
   assert(pageExceptions.length === 0, `Page exceptions: ${pageExceptions.join(' | ')}`);
 
-  const websiteBefore = await checkWebsiteRoutes({client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: 'https://ghoulhouse.fi', baseline: true});
+  const construction = await checkPartnership({ client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: BASE_URL, construction: true });
+  const partnership = await checkPartnership({ client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: BASE_URL });
+  // Candidate correctness is mandatory even when a comparison deployment fails.
   const websiteAfter = await checkWebsiteRoutes({client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: BASE_URL});
-  const payload = { websiteBefore, websiteAfter, chromePath, results, socialLayoutResults, interaction, reducedMotion };
+  const comparison = await verifyBaseline(selectBaseline(process.env.QA_BASELINE_SHA ||
+    (process.env.GITHUB_EVENT_PATH ? JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request?.base.sha : null) ||
+    process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()));
+  const websiteBefore = await checkWebsiteRoutes({client, evaluate, assert, sleep, writeFile, screenshotDir: SCREENSHOT_DIR, base: comparison.base, baseline: true});
+  const payload = { construction, partnership, comparison, websiteBefore, websiteAfter, chromePath, results, socialLayoutResults, interaction, reducedMotion };
   await writeFile(`${SCREENSHOT_DIR}/results.json`, JSON.stringify(payload, null, 2));
   console.log(JSON.stringify(payload, null, 2));
 } finally {

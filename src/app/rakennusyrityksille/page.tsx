@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: page.description,
   alternates: { canonical: '/' + page.slug },
   robots: indexableRobots(),
+  openGraph: { title: page.title, description: page.description, url: '/' + page.slug },
+  twitter: { card: 'summary_large_image', title: page.title, description: page.description },
 };
 
 export default function Page() {

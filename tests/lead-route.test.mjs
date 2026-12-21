@@ -96,3 +96,109 @@ test('body limit counts actual bytes for JSON, native forms and chunked bodies',
   }
   assert.equal(calls, 0);
 });
+
+test('validated JSON and native forms reach the real storage adapter with workload identity', async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    calls.push({ url: String(url), init });
+    return Response.json({ ok: true, id: '11111111-1111-4111-8111-111111111111' }, { status: 201 });
+  });
+  const { POST } = loadTs('src/app/api/leads/route.ts');
+  const payload = { intent: 'photos', service: 'social', company: ' QA Oy ', name: 'QA', contact: 'qa@example.invalid' };
+  const headers = { 'x-vercel-oidc-token': 'local-test-identity', 'x-forwarded-for': '192.0.2.1', 'sec-fetch-site': 'same-origin' };
+  const json = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', headers: { ...headers, 'content-type': 'application/json' }, body: JSON.stringify(payload),
+  }));
+  assert.equal(json.status, 201);
+  assert.deepEqual(await json.json(), { ok: true });
+  const html = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', headers, body: new URLSearchParams(payload),
+  }));
+  assert.equal(html.status, 303);
+  const destination = new URL(html.headers.get('location'));
+  assert.equal(destination.pathname, '/kiitos');
+  assert.equal(destination.searchParams.get('intent'), 'photos');
+  assert.equal(calls.length, 2);
+  for (const { url, init } of calls) {
+    assert.match(url, /\/functions\/v1\/ghoulhouse-lead-ingest$/);
+    assert.equal(init.headers.authorization, 'Bearer local-test-identity');
+    assert.match(init.headers['x-gh-client-key'], /^[a-f0-9]{64}$/);
+    const lead = JSON.parse(init.body);
+    assert.equal(lead.company, 'QA Oy');
+    assert.equal(lead.email, 'qa@example.invalid');
+    assert.equal(lead.service, 'social');
+  }
+});
+
+test('real storage failures never return a successful lead confirmation', async (t) => {
+  let upstreamCalls = 0;
+  let upstreamStatus = 502;
+  t.mock.method(globalThis, 'fetch', async () => {
+    upstreamCalls++;
+    return Response.json({ ok: false }, { status: upstreamStatus, headers: { 'retry-after': '123' } });
+  });
+  const { POST } = loadTs('src/app/api/leads/route.ts');
+  const payload = { intent: 'booking', service: 'social', company: 'QA', name: 'QA', contact: 'qa@example.invalid' };
+  const send = (token = true, native = false) => POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST',
+    headers: { ...(token ? { 'x-vercel-oidc-token': 'local-test-identity' } : {}), ...(native ? {} : { 'content-type': 'application/json' }) },
+    body: native ? new URLSearchParams(payload) : JSON.stringify(payload),
+  }));
+  assert.equal((await send(false)).status, 503);
+  assert.equal(upstreamCalls, 0);
+  for (const [upstream, expected] of [[400, 400], [401, 502], [429, 429], [500, 502]]) {
+    upstreamStatus = upstream;
+    const response = await send();
+    assert.equal(response.status, expected);
+    assert.equal((await response.json()).ok, false);
+    if (upstream === 429) assert.equal(response.headers.get('retry-after'), '123');
+  }
+  upstreamStatus = 500;
+  const html = await send(true, true);
+  assert.equal(html.status, 303);
+  const location = new URL(html.headers.get('location'));
+  assert.equal(location.pathname, '/');
+  assert.equal(location.searchParams.get('lead'), 'delivery');
+});
+
+test('partnership inquiry retains explicit service and context with a generic native confirmation', async () => {
+  const seen = [];
+  const { POST } = loadTs('src/app/api/leads/route.ts', {
+    '@/lib/lead-storage': { storeLead: async lead => { seen.push(lead); }, LeadStorageError: class extends Error {} },
+  });
+  const payload = { intent: 'booking', inquiryContext: 'marketing-partnership', service: 'social',
+    company: 'QA', name: 'QA', contact: 'qa@example.invalid', message: 'Kartoitus' };
+  const response = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', body: new URLSearchParams(payload),
+  }));
+  assert.equal(response.status, 303);
+  const destination = new URL(response.headers.get('location'));
+  assert.equal(destination.pathname, '/kiitos');
+  assert.equal(destination.searchParams.get('service'), null, 'Must not show the SOME 12 confirmation');
+  assert.equal(seen[0].service, 'social');
+  assert.equal(seen[0].message, 'Markkinointikumppanuus – kartoituspyyntö\nKartoitus');
+  const invalid = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, service: '' }),
+  }));
+  assert.equal(invalid.status, 400, 'Context must not infer or bypass service selection');
+  assert.equal(seen.length, 1);
+  const tooLong = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, message: 'x'.repeat(1200) }),
+  }));
+  assert.equal(tooLong.status, 400, 'Context prefix must not exceed the storage limit');
+  assert.equal(seen.length, 1);
+});
+
+
+test('construction assessment keeps explicit service and stored context without a package confirmation', async () => {
+  let seen;
+  const { POST } = loadTs('src/app/api/leads/route.ts', {
+    '@/lib/lead-storage': { storeLead: async lead => { seen = lead; }, LeadStorageError: class extends Error {} },
+  });
+  const payload = { intent: 'booking', service: 'social', inquiryContext: 'construction-marketing', company: 'QA', name: 'QA', contact: 'qa@example.invalid', message: 'Kohteet' };
+  const response = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', { method: 'POST', body: new URLSearchParams(payload) }));
+  assert.equal(response.status, 303);
+  assert.equal(new URL(response.headers.get('location')).searchParams.get('service'), null);
+  assert.equal(seen.service, 'social');
+  assert.equal(seen.message, 'Rakennusalan markkinointi – kartoituspyyntö\nKohteet');
+});
