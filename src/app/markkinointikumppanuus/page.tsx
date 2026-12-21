@@ -324,6 +324,115 @@ export default function MarketingPartnership() {
           </div>
         </div>
       </section>
+      <section
+        className="section"
+        id="tyonjako"
+        aria-labelledby="tyonjako-title"
+        data-content-expansion="true"
+      >
+        <div className="wrap">
+          <div className="eyebrow">Ulkoistettu markkinointi rakennusalalle</div>
+          <h2 id="tyonjako-title">Oma työsi on markkinoinnin lähtökohta.</h2>
+          <p>
+            Rakennusliikkeen, remonttiyrityksen tai LVI-yrityksen osaaminen näkyy työn vaiheissa,
+            huolellisissa yksityiskohdissa ja valmiissa kohteissa. Markkinoinnin ulkoistaminen ei
+            tarkoita uuden tarinan keksimistä yrityksestäsi. Lähtökohtana ovat palvelut, joita
+            todella tarjoat, alueet, joilla työskentelet, ja aineisto, jonka voit antaa
+            julkaistavaksi. Helsingissä toimiva GhoulHouse auttaa jäsentämään nämä tiedot
+            ymmärrettäväksi viestiksi rakennus- ja palvelualan asiakkaille.
+          </p>
+          <p>
+            Jos yrityksesi palvelee esimerkiksi Helsingissä, Espoossa tai Vantaalla, paikallisuus
+            kannattaa kertoa palvelun yhteydessä: millaisia töitä teet ja millä alueella niitä voi
+            tilata. Toiminta-aluetta ei päätellä yrityksen osoitteesta eikä markkinointiin lisätä
+            paikkakuntia vain hakusanojen vuoksi. Kartoituksessa käydään läpi juuri sinun yrityksesi
+            palvelut ja todellinen toiminta-alue. Näin paikallinen näkyvyys ja yhteydenottopolku
+            tukevat samaa viestiä.
+          </p>
+          <h3>Mitä sinulta tarvitaan ja mitä voidaan ulkoistaa?</h3>
+          <p>
+            Toimitat yrityksesi aidot kuvat ja olennaiset tiedot: mitä kohteessa tehtiin, kenelle
+            palvelu sopii ja mitä asiakkaan kannattaa tietää ennen yhteydenottoa. Varmistetaan myös
+            materiaalin käyttöoikeudet ja se, mitä asiakaskohteesta saa kertoa julkisesti.
+            GhoulHouse suunnittelee, kirjoittaa ja viimeistelee sovitut julkaisut tämän aineiston
+            pohjalta. Työn faktat ja julkaistava sisältö tarkistetaan ennen julkaisua; hyväksynnän
+            käytännöt sovitaan yhteistyön alussa.
+          </p>
+          <h3>Mitä kahdeksan sisältökokonaisuutta voi tarkoittaa?</h3>
+          <p>
+            Pakettiin kuuluu kahdeksan alkuperäistä sisältökokonaisuutta kuukaudessa, enintään kaksi
+            somekanavaa ja yksi korjauskierros per sisältö. Sisältökalenterissa sovitaan, mitä
+            palveluita ja aiheita kokonaisuuksilla avataan. Sama aihe voi palvella työnäytteenä,
+            vastauksena asiakkaan kysymykseen tai palvelun esittelynä. Kanavakohtaiset toteutukset
+            ja julkaisumuodot vahvistetaan kirjallisessa toimitussisällössä: kahdeksaa kokonaisuutta
+            ei pidä tulkita automaattisesti erilliseksi kahdeksan julkaisun lupaukseksi jokaiseen
+            kanavaan.
+          </p>
+          <h3>Esimerkki aiheesta: remontin työvaihe ymmärrettäväksi</h3>
+          <p>
+            Havainnollistava esimerkki, ei asiakasreferenssi: remonttiyrityksellä on omia kuvia
+            työvaiheesta. Julkaisun suunnittelussa voidaan avata, mitä kuvassa tehdään, miksi vaihe
+            on tärkeä ja mihin palveluun se liittyy. Yritys vahvistaa tekniset tiedot ja
+            julkaisuluvat. Sisältö päättyy selkeään seuraavaan askeleeseen, kuten palveluun
+            tutustumiseen tai kartoituksen pyytämiseen. Esimerkki kuvaa sisällön rakentamista, ei
+            toteutunutta asiakastyötä tai luvattua myyntitulosta.
+          </p>
+        </div>
+      </section>
+      <section
+        className="section"
+        id="ensimmaiset-90-paivaa"
+        aria-labelledby="90-paivaa-title"
+        data-content-expansion="true"
+      >
+        <div className="wrap">
+          <div className="eyebrow">Suunnittelu, toteutus ja seuranta</div>
+          <h2 id="90-paivaa-title">Mitä 90 päivän suunnitelmassa sovitaan?</h2>
+          <p>
+            Kolmen kuukauden määräaikainen yhteistyö antaa markkinoinnille yhteisen suunnan. Aluksi
+            käydään läpi nykytilanne, tärkeimmät palvelut ja asiakkaan reitti julkaisusta
+            yhteydenottoon. Niiden pohjalta sovitaan 90 päivän suunnitelma ja kuukausittainen
+            sisältökalenteri. Alla oleva eteneminen kuvaa suunnittelun periaatetta; tarkat
+            toimitukset ja aloitus vahvistetaan kirjallisesti ennen yhteistyötä, ei tämän esimerkin
+            perusteella.
+          </p>
+          <h3>Alussa: palveluviesti ja lähtötilanne</h3>
+          <p>
+            Ensin selvitetään, mitä yrityksesi haluaa tehdä tunnetuksi ja millaista materiaalia on
+            jo käytettävissä. Samalla tarkastellaan, löytääkö kiinnostunut asiakas tarvitsemansa
+            palvelutiedot ja yhteydenottotavan. Google-yritysprofiilin aloitusoptimointi kuuluu
+            pakettiin. Kartoituksessa voidaan tunnistaa myös verkkosivujen kehitystarpeita, mutta
+            laajempi sivustouudistus ei kuulu kuukausihintaan ilman erillistä sopimista.
+          </p>
+          <h3>Kuukausittain: sovitut sisällöt ja näkyvyyden kehittäminen</h3>
+          <p>
+            Sisältökalenteri kokoaa sovitut aiheet, aineiston ja hyväksynnät yhteen.
+            Some-sisällöntuotannon rinnalla pakettiin kuuluu kaksi Google-yritysprofiilin päivitystä
+            kuukaudessa. Kun palveluviesti on johdonmukainen eri kanavissa, asiakkaan on helpompi
+            hahmottaa, mitä yritys tekee ja miten yhteydenotto etenee. Myyntisivu,
+            WhatsApp-yhteydenotto ja yhteydenottojen käsittely sisältyvät kokonaisuuteen vain
+            kirjallisesti sovitussa laajuudessa.
+          </p>
+          <h3>Seurannassa: mitä opittiin ja mitä kehitetään seuraavaksi?</h3>
+          <p>
+            Kuukausiraportti ja 30 minuutin seurantapalaveri kuuluvat palveluun. Seurannan kohteet
+            sovitaan tavoitteiden ja käytettävissä olevan tiedon perusteella. Keskustelussa voidaan
+            tarkastella esimerkiksi sisältöjen näkyvyyttä, kiinnostusta palveluihin ja
+            yhteydenottopolun toimivuutta, kun tarvittava mittaustieto on saatavilla. Näkyvyysluku
+            ei yksin osoita myyntiä: raportissa on tärkeää erottaa toteutetut toimenpiteet,
+            havainnot ja johtopäätökset toisistaan.
+          </p>
+          <p>
+            Havaintojen pohjalta sovitaan seuraavat kehityskohteet. Sopimus ei jatku automaattisesti
+            kolmen kuukauden jälkeen, eikä palveluun liity tietyn hakusijoituksen tai liidimäärän
+            takuuta. Maksuttomassa kartoituksessa voidaan arvioida, onko markkinointikumppanuus
+            sopiva kokonaisuus vai tarvitaanko ensin rajatumpi palvelu.
+          </p>
+          <a className="btn" href="#yhteys">
+            Pyydä maksuton kartoitus
+          </a>
+        </div>
+      </section>
       <section className="section faq-section">
         <div className="wrap split">
           <div>

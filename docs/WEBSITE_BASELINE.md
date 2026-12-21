@@ -118,3 +118,13 @@ the stored message with an allowlisted marketing-partnership context. Submit
 copy and confirmation stay generic, not a SOME 12 purchase or photo request.
 Legacy phone, email and WhatsApp links in the page content remain unchanged.
 This addition does not authorize redirecting other legacy URLs or publishing.
+
+### Approved content expansion
+
+The owner authorized deeper partnership copy on 21 December. The original offer,
+contact text, prices and exclusions remain; two explicitly marked content sections
+explain material/approval responsibilities, the eight-content scope and the
+90-day planning/reporting process without adding delivery promises. The construction
+example is hypothetical, not a reference. Helsinki identifies GhoulHouse; other
+cities are conditional examples of a customer's actual service area. Tests exclude
+only the two additive sections when comparing the retained original text.

@@ -15,7 +15,10 @@ test('partnership preserves current production offer and contact copy, separatel
   });
   const html = renderToStaticMarkup(Page());
   const original = readFileSync(new URL('./fixtures/marketing-partnership.html', import.meta.url), 'utf8');
-  assert.ok(text(html).includes(text(original)), 'All original pre-form offer/contact text must be retained in order');
+  const retained = html.replace(/<section[^>]*data-content-expansion="true"[\s\S]*?<\/section>/g, '');
+  assert.ok(text(retained).includes(text(original)), 'All original pre-form offer/contact text must be retained in order');
+  for (const target of ['tyonjako', 'ensimmaiset-90-paivaa']) assert.ok(html.includes(`id="${target}"`));
+  assert.match(text(html), /Havainnollistava esimerkki, ei asiakasreferenssi/);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
   assert.equal(metadata.alternates.canonical, '/markkinointikumppanuus');
   for (const target of ['yhteys', 'paketti']) assert.ok(html.includes(`id="${target}"`));
