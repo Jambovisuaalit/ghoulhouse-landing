@@ -8,8 +8,9 @@ import { confirmationPath, type LeadService } from '@/lib/lead-confirmation';
 
 type FieldErrors = Record<string, string>;
 
-export default function LeadForm({ mode = 'social', defaultService }: { mode?: 'social' | 'proposal'; defaultService?: LeadService }) {
-  const proposal = mode === 'proposal';
+export default function LeadForm({ mode = 'social', defaultService, inquiryContext }: { mode?: 'social' | 'proposal'; defaultService?: LeadService; inquiryContext?: 'marketing-partnership' }) {
+  const partnership = inquiryContext === 'marketing-partnership';
+  const proposal = partnership || mode === 'proposal';
   const [service, setService] = useState<LeadService | ''>(defaultService ?? (proposal ? '' : 'social'));
   const serviceValue = service;
   const profileRequired = service === 'seo';
@@ -32,7 +33,7 @@ export default function LeadForm({ mode = 'social', defaultService }: { mode?: '
     ? 'yritys.fi'
     : '@yritys tai yritys.fi';
 
-  const submitLabel = !proposal
+  const submitLabel = partnership ? 'Lähetä kartoituspyyntö' : !proposal
     ? 'PYYDÄ 2 SISÄLTÖESIMERKKIÄ'
     : service === 'websites'
       ? 'PYYDÄ VERKKOSIVUARVIO'
@@ -42,7 +43,7 @@ export default function LeadForm({ mode = 'social', defaultService }: { mode?: '
           ? 'PYYDÄ SOME 12 -ALOITUSTA'
           : 'PYYDÄ EHDOTUS';
 
-  const microcopy = !proposal
+  const microcopy = partnership ? 'Otamme yhteyttä viimeistään seuraavana arkipäivänä.' : !proposal
     ? 'Sovimme kuvien toimitustavan vastausviestissä. Ei sitoumusta.'
     : service === 'websites'
       ? 'Palaamme rajatulla ehdotuksella nykyisen sivuston tai uuden toteutuksen seuraavasta askeleesta.'
@@ -83,7 +84,7 @@ export default function LeadForm({ mode = 'social', defaultService }: { mode?: '
       });
       if (response.ok) {
         trackEvent('lead_form_success');
-        window.location.assign(confirmationPath(proposal ? 'booking' : 'photos', String(data.service || '')));
+        window.location.assign(confirmationPath(proposal ? 'booking' : 'photos', partnership ? undefined : String(data.service || '')));
         return;
       }
       const payload = await response.json().catch(() => ({}));
@@ -104,11 +105,12 @@ export default function LeadForm({ mode = 'social', defaultService }: { mode?: '
 
   return (
     <form ref={formRef} action="/api/leads" method="POST" className="leadForm" onSubmit={submit} onChange={markStarted} aria-busy={submitting} noValidate>
+      {partnership && <input type="hidden" name="inquiryContext" value="marketing-partnership" />}
       <input type="hidden" name="intent" value={proposal ? 'booking' : 'photos'} />
       {(!proposal || defaultService) && <input type="hidden" name="service" value={serviceValue} />}
       {proposal && !defaultService && (
         <div className="fieldGroup">
-          <label htmlFor="lead-service">Palvelu <span aria-hidden="true">*</span></label>
+          <label htmlFor="lead-service">{partnership ? 'Yhteydenoton painopiste' : 'Palvelu'} <span aria-hidden="true">*</span></label>
           <select
             id="lead-service"
             name="service"
@@ -119,7 +121,7 @@ export default function LeadForm({ mode = 'social', defaultService }: { mode?: '
             aria-describedby={fieldErrors.service ? 'lead-service-error' : undefined}
           >
             <option value="">Valitse palvelu</option>
-            <option value="social">Social – some-sisällöntuotanto</option>
+            <option value="social">{partnership ? 'Somemarkkinointi' : 'Social – some-sisällöntuotanto'}</option>
             <option value="websites">Verkkosivut</option>
             <option value="seo">SEO</option>
           </select>
@@ -161,7 +163,7 @@ export default function LeadForm({ mode = 'social', defaultService }: { mode?: '
             id="lead-message"
             name="message"
             rows={3}
-            maxLength={1200}
+            maxLength={partnership ? 1000 : 1200}
             placeholder={service === 'websites'
               ? 'Uusi sivusto vai nykyisen sivun uudistus? Palvelut ja toiveet lyhyesti.'
               : service === 'seo'

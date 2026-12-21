@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { checkBuildRoutes } from '../scripts/check-build-routes.mjs';
 
 const complete = Object.fromEntries([
-  '/page', '/tietosuoja/page', '/kiitos/page', '/joulukampanja/page',
+  '/page', '/tietosuoja/page', '/kiitos/page', '/joulukampanja/page', '/markkinointikumppanuus/page',
   '/robots.txt/route', '/sitemap.xml/route', '/api/qa-version/route',
   '/api/leads/route', '/api/health/lead-storage/route',
 ].map(route => [route, `${route}.js`]));

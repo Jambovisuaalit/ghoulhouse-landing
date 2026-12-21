@@ -144,6 +144,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const partnership = parsed.body.inquiryContext === 'marketing-partnership';
+  if (partnership) {
+    // Fixed, allowlisted page context; never infer or override the selected service.
+    validation.data.message = 'Markkinointikumppanuus – kartoituspyyntö\n' + (validation.data.message || '');
+    if (validation.data.message.length > 1200) {
+      if (parsed.htmlForm) return leadFailureRedirect(request, 'validation');
+      return json({ ok: false, code: 'validation_error', errors: { message: 'Viesti on liian pitkä.' } }, 400);
+    }
+  }
+
   try {
     await storeLead(
       validation.data,
@@ -152,7 +162,7 @@ export async function POST(request: NextRequest) {
     );
 
     if (parsed.htmlForm) {
-      return redirect(request, confirmationPath(validation.data.intent, validation.data.service));
+      return redirect(request, confirmationPath(validation.data.intent, partnership ? undefined : validation.data.service));
     }
 
     return json({ ok: true }, 201);

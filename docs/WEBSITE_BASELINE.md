@@ -99,3 +99,22 @@ SHA comparison. Remove the temporary pin after the approved Next migration.
 A passing migration comparison does not approve production: the static-to-Next
 route/content transition and the real test lead's CRM record and notification
 receipt still require release review. Do not promote the historical baseline.
+
+## Retained marketing partnership page
+
+`/markkinointikumppanuus` is a separate page, not a redirect to `/joulukampanja`.
+Its offer/contact copy comes from the current static deployment's original HTML
+(source UID `863f0a01c13492ac0f8cc2e031324d73e43befba`, matching the archived file
+on `seo/production-static-20261208`). Do not use the later copy-edited recovery
+branch as current-production copy. The test fixture preserves all pre-form text.
+The offer remains 750 €/month + VAT, 3 months / 2250 € + VAT, eight original
+content packages per month, and all existing scope/exclusion/non-renewal clauses.
+
+Shared Next navigation, consent and styling replace the static chrome/scripts.
+The inquiry form uses `/api/leads` rather than the unavailable legacy `/api/lead`.
+It asks for an explicit supported service priority (Social, Websites or SEO),
+never silently classifies a broad partnership request as Social, and prefixes
+the stored message with an allowlisted marketing-partnership context. Submit
+copy and confirmation stay generic, not a SOME 12 purchase or photo request.
+Legacy phone, email and WhatsApp links in the page content remain unchanged.
+This addition does not authorize redirecting other legacy URLs or publishing.

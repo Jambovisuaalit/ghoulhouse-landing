@@ -160,3 +160,31 @@ test('real storage failures never return a successful lead confirmation', async 
   assert.equal(location.pathname, '/');
   assert.equal(location.searchParams.get('lead'), 'delivery');
 });
+
+test('partnership inquiry retains explicit service and context with a generic native confirmation', async () => {
+  const seen = [];
+  const { POST } = loadTs('src/app/api/leads/route.ts', {
+    '@/lib/lead-storage': { storeLead: async lead => { seen.push(lead); }, LeadStorageError: class extends Error {} },
+  });
+  const payload = { intent: 'booking', inquiryContext: 'marketing-partnership', service: 'social',
+    company: 'QA', name: 'QA', contact: 'qa@example.invalid', message: 'Kartoitus' };
+  const response = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', body: new URLSearchParams(payload),
+  }));
+  assert.equal(response.status, 303);
+  const destination = new URL(response.headers.get('location'));
+  assert.equal(destination.pathname, '/kiitos');
+  assert.equal(destination.searchParams.get('service'), null, 'Must not show the SOME 12 confirmation');
+  assert.equal(seen[0].service, 'social');
+  assert.equal(seen[0].message, 'Markkinointikumppanuus – kartoituspyyntö\nKartoitus');
+  const invalid = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, service: '' }),
+  }));
+  assert.equal(invalid.status, 400, 'Context must not infer or bypass service selection');
+  assert.equal(seen.length, 1);
+  const tooLong = await POST(new NextRequest('https://ghoulhouse.fi/api/leads', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...payload, message: 'x'.repeat(1200) }),
+  }));
+  assert.equal(tooLong.status, 400, 'Context prefix must not exceed the storage limit');
+  assert.equal(seen.length, 1);
+});
