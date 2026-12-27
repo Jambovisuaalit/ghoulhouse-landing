@@ -19,3 +19,13 @@
 .grid article p{margin:0}
 .footer{padding-top:24px;padding-bottom:32px}
 @media(max-width:700px){.header img{width:142px}.header span{font-size:10px;text-align:right}.hero{padding-top:28px;gap:16px}.hero h1{font-size:clamp(34px,10vw,48px)}.page p{font-size:15px}.offer .note{font-size:12px}.offer{padding:20px}.section{padding-top:24px;padding-bottom:24px}.grid{gap:10px;margin:16px 0}.grid article{padding:16px}.grid h3{font-size:18px}.sticky{z-index:100;gap:8px}.sticky strong{font-size:18px}.sticky .button{min-width:108px;padding:10px 16px}.page{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
+
+.page h1{font-weight:800;letter-spacing:-.045em}
+.page h2,.page h3{font-weight:700}
+.page .button{font-weight:700;font-size:16px}
+.page .offer h2{font-weight:800}
+.page .offer{border-radius:12px}
+.page .grid article{background:#fff;border-radius:10px}
+.page .section li{background:#fff;border-radius:10px}
+.page .button{border-radius:8px}
+@media(max-width:700px){.page h1{font-size:clamp(34px,9vw,40px)}.page .section h2{font-size:26px}.page .offer h2{font-size:40px}.page p{font-size:16px;line-height:1.55}.page .offer .note{font-size:13px}.page .eyebrow{font-size:11px}.page .grid h3{font-size:18px}.page .sticky small{font-size:11px}}
