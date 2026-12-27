@@ -22,7 +22,7 @@ export default function GrowthPilot() {
   </section>
   <section className={styles.section}><h2>Mitä saat joka kuukausi?</h2><div className={styles.grid}>{deliverables.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><p>8 sisältöä yhteensä, ei kanavaa kohden. Kuvauspalvelut, verkkosivut ja maksettu mainonta eivät sisälly hintaan.</p></section>
   <section className={styles.section}><h2>Näin aloitetaan</h2><ol><li>Tilaa palvelu ja maksa ensimmäinen kuukausi.</li><li>Toimita yritystiedot, käyttöoikeudet ja työmaakuvat.</li><li>Hyväksy sisällöt. Me hoidamme julkaisut ja raportoinnin.</li></ol><p>Palvelu ei sisällä myynti- tai liidimäärätakuuta.</p><a className={styles.button} href={checkout}>Siirry tilaukseen →</a></section>
-  <footer className={styles.footer}>GhoulHouse Oy · Y-tunnus 3651127-5 · <a href="mailto:hello@ghoulhouse.fi">hello@ghoulhouse.fi</a> · <a href="/tietosuoja">Tietosuoja</a></footer>
+  <footer className={styles.footer}>GhoulHouse Oy · Y-tunnus 3651127-5 · <a href="mailto:hello@ghoulhouse.fi">hello@ghoulhouse.fi</a> · <a href="/tietosuoja">Tietosuoja</a><div id="gh-consent-inflow" className="ghInnerConsentSlot" /></footer>
   <div className={styles.sticky}><div><strong>750 € / kk</strong><small>+ ALV · 3 kk min.</small></div><a className={styles.button} href={checkout}>Tilaa →</a></div>
  </main>;
 }
