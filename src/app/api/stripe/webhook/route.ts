@@ -21,6 +21,14 @@ export async function POST(req: Request) {
   if (!session || session.payment_link!==link) return new Response('Ignored',{status:200});
   if (event.type==='checkout.session.async_payment_failed' || session.payment_status!=='paid') return new Response('No fulfillment',{status:200});
   if (session.mode!=='subscription' || session.currency!=='eur' || session.amount_subtotal!==75000 || !session.subscription || !session.id || !event.id) return new Response('Unexpected checkout',{status:422});
-  // Fail closed until durable idempotent fulfillment is configured.
-  return new Response('Fulfillment not configured',{status:503});
+  const url=process.env.GH_OS_SUPABASE_URL;
+  const key=process.env.GH_OS_SERVER_KEY;
+  const org=process.env.GH_OS_ORGANIZATION_ID;
+  if (!url || !key || !org) return new Response('Not configured',{status:503});
+  if (!session.customer || !Number.isSafeInteger(session.amount_total) || !Number.isSafeInteger(event.created)) return new Response('Invalid checkout',{status:422});
+  try {
+    const response=await fetch(url+'/rest/v1/rpc/record_growth_pilot_checkout',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({p_org:org,p_event:event.id,p_type:event.type,p_session:session.id,p_subscription:session.subscription,p_customer:session.customer,p_subtotal:session.amount_subtotal,p_total:session.amount_total,p_created:new Date(event.created*1000).toISOString()}),cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if (!response.ok) return new Response('Persistence failed',{status:503});
+    return new Response('Recorded',{status:200});
+  } catch {return new Response('Persistence unavailable',{status:503});}
 }
