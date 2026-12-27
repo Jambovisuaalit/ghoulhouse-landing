@@ -14,7 +14,7 @@ const deliverables = [
   ['04','Kuukausiraportti','Yhteenveto toimituksista ja näkyvyyden kehityksestä.'],
 ];
 export default function GrowthPilot() {
- return <main className={styles.page}>
+ return <main data-growth-pilot="true" className={styles.page}>
   <header className={styles.header}><a href="/" aria-label="GhoulHouse – etusivu"><img src="/ghoulhouse-logo.svg" alt="GhoulHouse" width="175" height="58" /></a><span>GROWTH PILOT / B2B</span></header>
   <section className={styles.hero}>
    <div><p className={styles.eyebrow}>REMONTTI- JA SANEERAUSYRITYKSILLE</p><h1>Hyvä työ<br/>pitää näkyä.</h1><p>Te keskitytte työmaihin. Me hoidamme sisällöt, julkaisut ja Google-yritysprofiilin.</p></div>
