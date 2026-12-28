@@ -11,7 +11,8 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,json,md}\"",
     "qa:browser": "node scripts/browser-qa-ci.mjs",
     "qa:no-js": "node scripts/no-js-qa-ci.mjs",
-    "qa:resources": "node scripts/resource-qa.mjs"
+    "qa:resources": "node scripts/resource-qa.mjs",
+    "qa:growth-pilot-v2": "node scripts/growth-pilot-v2-qa.mjs"
   },
   "dependencies": {
     "next": "15.5.27",

@@ -159,8 +159,8 @@ try {
       const hero = document.querySelector('#top');
       const h1 = hero?.querySelector('h1');
       const brandHeadline = h1;
-      const heroCta = hero?.querySelector('a.ghButton[href="/?intent=photos#yhteys"]');
-      const price = [...(hero?.querySelectorAll('*') || [])].find((el) => visible(el) && el.children.length === 0 && el.textContent?.includes('490 €'));
+      const heroCta = hero?.querySelector('a.ghButton[href="/growth-pilot#kartoitus"]');
+      const price = [...(hero?.querySelectorAll('*') || [])].find((el) => visible(el) && el.children.length === 0 && el.textContent?.includes('750 €'));
       const brandLink = document.querySelector('header a.ghBrand');
       const form = document.querySelector('#yhteys form[action="/api/leads"]');
       const submit = form?.querySelector('button[type="submit"]');
@@ -196,7 +196,7 @@ try {
         proofExists: Boolean(proof),
         proofImageLoaded: document.querySelector('.ghSelectedScreenshot')?.naturalWidth > 100,
         seoSelected: Boolean(form?.querySelector('input[name="service"], select[name="service"][required]')),
-        serviceLinks: ['/verkkosivut-yritykselle','/some-sisallontuotanto','/?service=seo#yhteys'].every((href) => document.querySelector('.ghServiceCard a[href="' + href + '"]')),
+        serviceLinks: ['/verkkosivut-yritykselle','/growth-pilot','/?service=seo#yhteys'].every((href) => document.querySelector('.ghServiceCard a[href="' + href + '"]')),
         serviceCards: document.querySelectorAll('.ghServiceCard').length,
         editorialRoutes: [...document.querySelectorAll('.ghArtRouteList .ghArtRoute')].map((a) => a.getAttribute('href')),
         primaryNavDesktop: [...document.querySelectorAll('.ghDesktopNav a')].map((a) => [a.textContent?.trim(),a.getAttribute('href')]),
@@ -304,8 +304,8 @@ try {
       heroLines.lines[0].rect.bottom <= heroLines.lines[1].rect.top + 1 &&
       heroLines.lines[1].rect.top - heroLines.lines[0].rect.top >= heroLines.fontSize * 1.10 - 1,
       `${viewport.width}x${viewport.height}: hero Ä/Ö accents risk overlapping due to line spacing: ${JSON.stringify(heroLines)}`);
-    assert(metrics.heroCtaHref === '/?intent=photos#yhteys', `${viewport.width}x${viewport.height}: primary CTA must target photo-intent form.`);
-    assert(/pyydä 2 sisältöesimerkkiä/i.test(metrics.heroCtaText), `${viewport.width}x${viewport.height}: primary CTA missing.`);
+    assert(metrics.heroCtaHref === '/growth-pilot#kartoitus', `${viewport.width}x${viewport.height}: primary CTA must target Growth Pilot assessment.`);
+    assert(/varaa maksuton markkinointikartoitus/i.test(metrics.heroCtaText), `${viewport.width}x${viewport.height}: primary CTA missing.`);
     assert(metrics.serviceLinks && metrics.serviceCards === 3, `${viewport.width}x${viewport.height}: three service links missing.`);
     assert(metrics.editorialRoutes.length === 3 &&
       ['/rakennusyrityksille','/lvi-yrityksille','/instagram-sisallontuotanto']
@@ -395,7 +395,7 @@ try {
   await client.send('Page.navigate', { url: BASE_URL });
   await waitForDocument(client);
   const interaction = await evaluate(client, `(() => {
-    const cta = document.querySelector('#top a.ghButton[href="/?intent=photos#yhteys"]');
+    const cta = document.querySelector('#top a.ghButton[href="/growth-pilot#kartoitus"]');
     cta?.focus();
     const focused = document.activeElement === cta;
     cta?.click();
@@ -406,16 +406,19 @@ try {
   for (let attempt = 0; attempt < 100; attempt++) {
     try {
       ctaDestination = await evaluate(client, `(() => {
-        const form = document.querySelector('#yhteys form[action="/api/leads"]');
-        return { hash: location.hash, intent: location.search, ready: document.readyState === 'complete', formExists: Boolean(form), submitTabIndex: form?.querySelector('button[type="submit"]')?.tabIndex ?? -1 };
+        const contact = document.querySelector('#kartoitus a[href^="mailto:"]');
+        return { hash: location.hash, path: location.pathname, ready: document.readyState === 'complete', contactExists: Boolean(contact), contactTabIndex: contact?.tabIndex ?? -1 };
       })()`);
-      if (ctaDestination.hash === '#yhteys' && ctaDestination.intent === '?intent=photos' && ctaDestination.ready) break;
+      if (ctaDestination.hash === '#kartoitus' && ctaDestination.path === '/growth-pilot' && ctaDestination.ready) break;
     } catch { /* The navigation can replace the evaluation context. */ }
     await sleep(100);
   }
-  assert(ctaDestination.hash === '#yhteys' && ctaDestination.intent === '?intent=photos', 'Primary CTA did not navigate to photo-intent form.');
-  assert(ctaDestination.formExists && ctaDestination.submitTabIndex >= 0, 'Lead form or submit keyboard access missing.');
+  assert(ctaDestination.hash === '#kartoitus' && ctaDestination.path === '/growth-pilot', 'Primary CTA did not navigate to Growth Pilot assessment.');
+  assert(ctaDestination.contactExists && ctaDestination.contactTabIndex >= 0, 'Assessment contact or keyboard access missing.');
 
+  // Preserve the optional Social example path separately from Growth Pilot.
+  await client.send('Page.navigate', { url: BASE_URL + '/?intent=photos#yhteys' });
+  await waitForDocument(client);
   // Instagram is optional, with no extra selector or checkbox.
   const noProfile = await evaluate(client, `(() => ({
     control: !document.querySelector('#yhteys .leadProfileNoWebsite, #yhteys select'),

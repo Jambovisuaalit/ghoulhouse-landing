@@ -31,12 +31,12 @@ const html = execFileSync(
 
 assert(/<h1\b[^>]*>[\s\S]*?<\/h1>/i.test(html), 'No-JS QA: H1 is missing.');
 assert(html.includes('TYÖMAAKUVAT') && html.includes('VALMIS SOME'), 'No-JS QA: Social headline is missing.');
-assert(html.includes('490 €'), 'No-JS QA: Social card pricing is missing.');
-for (const href of ['/verkkosivut-yritykselle','/some-sisallontuotanto','/resurssit','/referenssit']) {
+assert(html.includes('750 €'), 'No-JS QA: Growth Pilot pricing is missing.');
+for (const href of ['/verkkosivut-yritykselle','/growth-pilot','/resurssit','/referenssit']) {
   assert(html.includes('href="' + href + '"'), 'No-JS QA: required company navigation missing: ' + href);
 }
 assert(html.includes('href="/?intent=photos#yhteys"'), 'No-JS QA: photo intent CTA anchor is missing.');
-assert(html.includes('PYYDÄ 2 SISÄLTÖESIMERKKIÄ') || html.includes('Pyydä 2 sisältöesimerkkiä'), 'No-JS QA: primary CTA copy is missing.');
+assert(html.includes('Varaa maksuton markkinointikartoitus') && html.includes('href="/growth-pilot#kartoitus"'), 'No-JS QA: primary assessment CTA missing.');
 assert(
   /<form\b[^>]*method=["']POST["'][^>]*action=["']\/api\/leads["'][^>]*>/i.test(html) ||
   /<form\b[^>]*action=["']\/api\/leads["'][^>]*method=["']POST["'][^>]*>/i.test(html),
@@ -66,8 +66,8 @@ assert(!html.includes('Kuva luotu tekoälyllä'), 'No-JS QA: AI concept still do
 assert(!html.includes('logo-horizontal.svg') && !html.includes('logo-horizontal-white.svg'), 'No-JS QA: unavailable/fabricated logo lockup referenced.');
 
 for (const [route, expectedHref, expectedLabel] of [
-  ['/referenssit', '/?intent=photos#yhteys', 'Pyydä 2 sisältöesimerkkiä'],
-  ['/resurssit', '/?intent=photos#yhteys', 'Pyydä 2 sisältöesimerkkiä'],
+  ['/referenssit', '/growth-pilot#kartoitus', 'Varaa maksuton markkinointikartoitus'],
+  ['/resurssit', '/growth-pilot#kartoitus', 'Varaa maksuton markkinointikartoitus'],
   ['/verkkosivut/hinta', '#yhteys', 'Pyydä verkkosivuarvio'],
 ]) {
   const inner = await fetch(BASE_URL + route, { cache: 'no-store' }).then((res) => res.text());
