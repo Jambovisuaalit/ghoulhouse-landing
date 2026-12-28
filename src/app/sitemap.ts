@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { SITE_URL, shouldIndexRequest } from '@/lib/seo';
 
 const INDEXABLE_CLUSTER_SLUGS = [
+  'growth-pilot',
   'rakennusyrityksille',
   'lvi-yrityksille',
   'some-sisallontuotanto',

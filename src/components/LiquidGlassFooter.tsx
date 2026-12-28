@@ -16,7 +16,7 @@ const socialLinks = [
 
 /** Shared contact section and site navigation. */
 export default function LiquidGlassFooter({ home = false, inquiryHref, inquiryLabel }: Props) {
-  const contactHref = home ? '/?intent=photos#yhteys' : (inquiryHref || '/?intent=photos#yhteys');
+  const contactHref = home ? '/growth-pilot#kartoitus' : (inquiryHref || '/growth-pilot#kartoitus');
   const topHref = home ? '#top' : '/#top';
 
   return (
@@ -29,11 +29,11 @@ export default function LiquidGlassFooter({ home = false, inquiryHref, inquiryLa
               <div className="ghLiquidFooterStatement">
                 <p className="ghLiquidFooterEyebrow">SEURAAVA ASKEL / YHTEISTYÖ</p>
                 <h2>TEHDÄÄN TYÖSTÄ<br /><span>NÄKYVÄÄ.</span></h2>
-                <p>{home ? 'Työmaakuvat valmiiksi some-sisällöiksi remontti- ja LVI-yrityksille Uudellamaalla. Verkkosivut ja SEO ovat lisäpalveluita.' : 'Social, verkkosivut ja SEO palveluyrityksille. Kerro tilanteestanne — ehdotamme sopivaa seuraavaa askelta.'}</p>
+                <p>{home ? 'Työmaakuvat valmiiksi some-sisällöiksi remontti- ja LVI-yrityksille Uudellamaalla. Verkkosivut ja SEO ovat lisäpalveluita.' : 'Growth Pilot, Social sekä verkkosivut ja SEO yrityksille. Kerro tilanteestanne — ehdotamme sopivaa seuraavaa askelta.'}</p>
               </div>
               <div className="ghLiquidFooterInviteActions">
                 <a href={contactHref} className="ghLiquidFooterButton">
-                  <span>{inquiryLabel || 'Pyydä 2 sisältöesimerkkiä'}</span>
+                  <span>{inquiryLabel || 'Varaa maksuton markkinointikartoitus'}</span>
                   <span aria-hidden="true"><ArrowUpRight /></span>
                 </a>
                 <a href={`mailto:${siteConfig.company.contactEmail}`} className="ghLiquidFooterMail">
@@ -87,7 +87,7 @@ export default function LiquidGlassFooter({ home = false, inquiryHref, inquiryLa
         {!home && <div className="ghLiquidFooterWordmark" aria-hidden="true"><Image className="ghOfficialWordmark" src="/ghoulhouse-wordmark-white.svg" width={1000} height={200} alt="" /></div>}
         <div className="ghLiquidFooterBottom">
           <span>© 2026 GhoulHouse Oy. Kaikki oikeudet pidätetään.</span>
-          <span>HELSINKI · SOCIAL / VERKKOSIVUT / SEO</span>
+          <span>HELSINKI · GROWTH PILOT / SOCIAL / VERKKOSIVUT</span>
           <a href={topHref}>Takaisin ylös <span aria-hidden="true">↑</span></a>
         </div>
       </div>

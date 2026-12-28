@@ -1,6 +1,6 @@
 /** Canonical primary navigation for homepage (desktop/mobile) and all inner pages. */
 export const siteNavigation = [
-  { href: '/some-sisallontuotanto', label: 'Social' },
+  { href: '/growth-pilot', label: 'Growth Pilot' },
   { href: '/verkkosivut-yritykselle', label: 'Verkkosivut' },
   { href: '/resurssit', label: 'Oppaat' },
   { href: '/referenssit', label: 'Työt' },
@@ -35,7 +35,7 @@ export function getInquiryCta(pathname: string | null | undefined) {
   ) {
     return { href: '#yhteys', label: 'Pyydä 2 sisältöesimerkkiä', note: 'Maksuttomat esimerkit omista kuvistanne.', priceHref: '/some-sisallontuotanto/hinta' };
   }
-  return { href: '/?intent=photos#yhteys', label: 'Pyydä 2 sisältöesimerkkiä', note: 'Maksuttomat esimerkit omista kuvistanne.', priceHref: '/some-sisallontuotanto/hinta' };
+  return { href: '/growth-pilot#kartoitus', label: 'Varaa maksuton markkinointikartoitus', note: 'Ei sitoumuksia.', priceHref: '/growth-pilot' };
 }
 
 /** Keep service and resource navigation selected on their child pages. */

@@ -1,3 +1,4 @@
+import { growthPilot as gp } from '@/data/growth-pilot';
 import { siteConfig } from '@/config/site';
 import MotionOverlayMenu from '@/components/MotionOverlayMenu';
 import ArrowUpRight from '@/components/ArrowUpRight';
@@ -13,13 +14,13 @@ import './editorial-home.css';
 const services = [
   {
     index: '01',
-    title: 'SOCIAL',
+    title: 'GROWTH PILOT',
     kind: 'PÄÄPALVELU',
-    body: 'Lähetät työmaakuvat ja työn faktat. Suunnittelemme, kirjoitamme ja julkaisemme 12 sisältöä Instagramiin ja Facebookiin 30 päivän aikana.',
-    outputs: ['12 alkuperäistä sisältöä / 30 päivää', 'Instagram ja Facebook', 'Yksi korjauskierros ja kuukausiraportti'],
-    meta: 'SOME 12 · 490 € + ALV / 30 päivää',
-    href: '/some-sisallontuotanto',
-    link: 'Katso Social-paketti',
+    body: 'Oma markkinointivastaava remontti- ja saneerausyrityksellesi. Sovimme tavoitteet, tuotamme sisällöt ja kehitämme näkyvyyttä.',
+    outputs: gp.deliverables.map(([, title]) => title),
+    meta: gp.monthlyPrice + ' / kk + ALV · vähintään 3 kk',
+    href: '/growth-pilot',
+    link: 'Tutustu Growth Pilotiin',
   },
   {
     index: '02',
@@ -44,10 +45,10 @@ const services = [
 ] as const;
 
 const steps = [
-  ['Lähetä kuvat', 'Toimitat omat työmaakuvat, työn faktat ja tarvittavat julkaisuluvat.'],
-  ['Sisällöt', 'Suunnittelemme ja kirjoitamme 12 sisältöä materiaaleistasi.'],
-  ['Hyväksyntä', 'Tarkistat sisällöt; palveluun kuuluu yksi koottu korjauskierros.'],
-  ['Julkaisu', 'Julkaisemme hyväksytyt sisällöt Instagramissa ja Facebookissa sekä toimitamme kevyen raportin.'],
+  ['Kartoitus', 'Käymme tavoitteesi ja markkinointitarpeesi läpi maksutta.'],
+  ['Suunnitelma', 'Sovimme 90 päivän suunnitelman ja palvelun asiakaskohtaiset tiedot.'],
+  ['Toteutus', '8 somejulkaisua kuukaudessa enintään kahteen kanavaan sekä Google-yritysprofiilin hoito ja yksi kampanjasivu sopimuskaudella.'],
+  ['Raportointi', 'Saat kuukausiraportin. Sisältökohtaisesti yksi korjauskierros.'],
 ] as const;
 
 const editorialRoutes = [
@@ -96,7 +97,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
           <nav className="ghDesktopNav" aria-label="Päänavigaatio">
             {siteNavigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
           </nav>
-          <a className="ghButton ghHeaderCta" href="/?intent=photos#yhteys">Pyydä 2 sisältöesimerkkiä <span aria-hidden="true"><ArrowUpRight /></span></a>
+          <a className="ghButton ghHeaderCta" href={gp.ctaHref}>{gp.ctaLabel} <span aria-hidden="true"><ArrowUpRight /></span></a>
           <MotionOverlayMenu home />
         </div>
       </header>
@@ -106,16 +107,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
           <div className="ghShell ghArtHeroLayout">
             <div className="ghArtHeroCopy">
-              <p className="ghEyebrow ghArtHeroEyebrow">REMONTTI- JA LVI-YRITYKSILLE UUDELLAMAALLA</p>
+              <p className="ghEyebrow ghArtHeroEyebrow">REMONTTI- JA SANEERAUSYRITYKSILLE UUDELLAMAALLA</p>
               <h1 id="hero-title"><span>TYÖMAAKUVAT</span><span>SISÄÄN.</span><span>VALMIS SOME</span><span>ULOS.</span></h1>
               <div className="ghArtHeroBottom">
-                <p className="ghLead">Muutamme omat työmaakuvanne valmiiksi Instagram- ja Facebook-sisällöiksi. Suunnittelu, tekstit ja julkaisu hoituvat puolestanne.</p>
-                <p className="ghHeroOffer" data-analytics-section="pricing">12 sisältöä / 30 pv / 490 € + ALV. Jatkosta sovitaan erikseen.</p>
+                <p className="ghLead">Growth Pilot on yrityksenne markkinointikumppani: oma markkinointivastaava, somejulkaisut, Google-yritysprofiili ja kampanjasivu.</p>
+                <p className="ghHeroOffer" data-analytics-section="pricing">{gp.monthlyPrice} / kk + ALV · vähintään {gp.minimumMonths} kk</p>
                 <div className="ghArtHeroAction">
                   <div className="ghHeroActions">
-                    <a className="ghButton" href="/?intent=photos#yhteys">Pyydä 2 sisältöesimerkkiä <span aria-hidden="true"><ArrowUpRight /></span></a>
+                    <a className="ghButton" href={gp.ctaHref}>{gp.ctaLabel} <span aria-hidden="true"><ArrowUpRight /></span></a>
                   </div>
-                  <p className="ghHeroFootnote">Maksuttomat esimerkit omista kuvistanne. Saatte toimitusohjeet vastausviestissä.</p>
+                  <p className="ghHeroFootnote">Maksuton kartoitus ilman sitoumuksia.</p>
                 </div>
               </div>
             </div>
@@ -139,8 +140,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
           <div className="ghShell">
             <div className="ghSectionIntro ghServicesIntro">
               <p className="ghEyebrow">01 / Palvelut</p>
-              <h2 id="services-title">SOME ENSIN.<br />LISÄÄ TARPEEN MUKAAN.</h2>
-              <p>Social on pääpalvelumme remontti- ja LVI-yrityksille. Verkkosivut ja SEO ovat erikseen sovittavia lisäpalveluita.</p>
+              <h2 id="services-title">MARKKINOINTI.<br />LISÄÄ TARPEEN MUKAAN.</h2>
+              <p>Growth Pilot on pääpalvelumme remontti- ja saneerausyrityksille. Social on erillinen sisältöpalvelu; laajemmat verkkosivut ja SEO sovitaan erikseen.</p>
             </div>
             <div className="ghServiceList">
               {services.map((service) => (
@@ -203,7 +204,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
         <section className="ghProcess ghSection" id="toiminta" aria-labelledby="process-title">
           <div className="ghShell">
-            <div className="ghSectionIntro"><p className="ghEyebrow">Social / toimitus</p><h2 id="process-title">Kuvista julkaisuihin.</h2></div>
+            <div className="ghSectionIntro"><p className="ghEyebrow">Growth Pilot / toimitus</p><h2 id="process-title">Kartoituksesta toteutukseen.</h2></div>
             <ol className="ghSteps">
               {steps.map(([title, copy], i) => <li key={title}><div className="ghStepTop"><span>{String(i + 1).padStart(2, '0')}</span>{i < 3 && <span aria-hidden="true">→</span>}</div><h3>{title}</h3><p>{copy}</p></li>)}
             </ol>
@@ -233,7 +234,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ l
 
         <section className="ghResources ghSection" id="resurssit" aria-labelledby="resources-title">
           <div className="ghShell">
-            <div className="ghSectionIntro"><p className="ghEyebrow">Resurssit / asiantuntijuus</p><h2 id="resources-title">Tietoa ennen päätöstä.</h2><p>Socialin hinta ja käytännön opas työmaakuvien hyödyntämiseen. Lisää sisältöä löytyy resurssisivulta.</p></div>
+            <div className="ghSectionIntro"><p className="ghEyebrow">Resurssit / asiantuntijuus</p><h2 id="resources-title">Tietoa ennen päätöstä.</h2><p>Erillisen Social-palvelun hinta ja käytännön opas työmaakuvien hyödyntämiseen. Lisää sisältöä löytyy resurssisivulta.</p></div>
             <div className="ghGuideList">
               {guides.slice(0, 2).map(([label, title, copy, href]) => <a className="ghGuideRow" href={href} key={href}><span className="ghEyebrow">{label}</span><span><strong>{title}</strong><small>{copy}</small></span><span className="ghGuideArrow" aria-hidden="true"><ArrowUpRight /></span></a>)}
             </div>
