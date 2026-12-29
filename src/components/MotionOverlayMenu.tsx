@@ -117,7 +117,7 @@ export default function MotionOverlayMenu({ home = false }: { home?: boolean }) 
             </nav>
             <div className="ghOverlayAside">
               <p className="ghOverlayEyebrow">Työmaakuvat sisään.<br />Valmis some ulos.</p>
-              <a className="ghOverlayCta" href={inquiryCta.href}>{inquiryCta.label === 'Pyydä 2 sisältöesimerkkiä' ? <>Pyydä 2<br />sisältöesimerkkiä</> : inquiryCta.label} <span aria-hidden="true"><ArrowUpRight /></span></a>
+              <a className="ghOverlayCta" href={inquiryCta.href}><span className="ghOverlayCtaLabel">{inquiryCta.label === 'Pyydä 2 sisältöesimerkkiä' ? <>Pyydä 2<br />sisältöesimerkkiä</> : inquiryCta.label}</span><span className="ghOverlayCtaIcon" aria-hidden="true"><ArrowUpRight /></span></a>
               <p className="ghOverlayNote">{inquiryCta.note}</p>
               <a className="ghOverlayEmail" href={`mailto:${siteConfig.company.contactEmail}`}>{siteConfig.company.contactEmail}</a>
               <div className="ghOverlayServices" aria-label="Palvelut">
