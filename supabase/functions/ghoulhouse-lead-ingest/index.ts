@@ -1,6 +1,6 @@
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@6.2.12";
 
-const TEAM_SLUG = "info-32533854s-projects";
+const TEAM_SLUG = "ghoulhouse";
 const TEAM_ID = "team_zwsvoePoiBeskRuyl2Iar883";
 const PROJECT_ID = "prj_4St4iNqJbNIbdpsoOaftanarvDLW";
 const PROJECT_NAME = "ghoulhouse-home";
@@ -10,7 +10,9 @@ const ALLOWED_ISSUERS = [
   "https://oidc.vercel.com",
 ];
 const ALLOWED_ENVIRONMENTS = new Set(["preview", "production"]);
-const JWKS = createRemoteJWKSet(new URL("https://oidc.vercel.com/.well-known/jwks"));
+const ISSUER_KEYS = ALLOWED_ISSUERS.map((issuer) => ({
+  issuer, jwks: createRemoteJWKSet(new URL(`${issuer}/.well-known/jwks`)),
+}));
 
 function json(body: Record<string, unknown>, status: number, headers: HeadersInit = {}) {
   return Response.json(body, {
@@ -28,9 +30,9 @@ async function verifyVercelWorkload(req: Request) {
 
   if (!token) return null;
 
-  for (const issuer of ALLOWED_ISSUERS) {
+  for (const { issuer, jwks } of ISSUER_KEYS) {
     try {
-      const { payload } = await jwtVerify(token, JWKS, {
+      const { payload } = await jwtVerify(token, jwks, {
         issuer,
         audience: AUDIENCE,
         algorithms: ["RS256"],

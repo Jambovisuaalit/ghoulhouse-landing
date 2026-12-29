@@ -11,7 +11,7 @@ const identity=async base=>{
   const response=await fetch(base+'/api/qa-version',{cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error('Deployment identity unavailable');
   const value=await response.json();
-  if(!/^ghoulhouse-home-[a-z0-9]+-info-32533854s-projects\.vercel\.app$/.test(value.url||''))throw Error('Unexpected deployment host');
+  if(!/^ghoulhouse-home-[a-z0-9]+-ghoulhouse\.vercel\.app$/.test(value.url||''))throw Error('Unexpected deployment host');
   return value;
 };
 const live=await identity('https://ghoulhouse.fi');

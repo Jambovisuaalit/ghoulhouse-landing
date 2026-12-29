@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import styles from './pilot.module.css';
 import { growthPilot as gp } from '@/data/growth-pilot';
 export const metadata: Metadata = {
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 };
 export default function GrowthPilot() {
  return <main data-growth-pilot="true" className={styles.page}>
-  <header className={styles.header}><a href="/" aria-label="GhoulHouse – etusivu"><img src="/ghoulhouse-logo.svg" alt="GhoulHouse" width="175" height="58" /></a><span>GROWTH PILOT / B2B</span></header>
+  <header className={styles.header}><a href="/" aria-label="GhoulHouse – etusivu"><Image src="/ghoulhouse-logo.svg" alt="GhoulHouse" width={175} height={58} priority /></a><span>GROWTH PILOT / B2B</span></header>
   <section className={styles.hero}>
    <div><p className={styles.eyebrow}>REMONTTI- JA SANEERAUSYRITYKSILLE</p><h1>Hyvä työ<br/>pitää näkyä.</h1><p>Te keskitytte työmaihin. Me hoidamme sovitun markkinoinnin: sisältöjä, Google-yritysprofiilin ja kampanjasivun.</p></div>
    <div className={styles.offer}><p>MARKKINOINTIKUMPPANUUS</p><h2>{gp.monthlyPrice}<small> / kk + ALV</small></h2><p>{gp.minimumMonths} kk vähimmäiskausi · {gp.minimumPrice} + ALV yhteensä.</p><p>{gp.payment}</p><a className={styles.button} href="#kartoitus">{gp.ctaLabel} →</a><p className={styles.note}>Ei sitoumuksia. {gp.renewal}</p><p className={styles.note}><a href="/sopimusehdot/growth-pilot-v2">Kaupalliset ehdot V2</a></p></div>

@@ -20,12 +20,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
 
@@ -118,6 +118,9 @@ jobs:
           test "$form_status" = "303"
           grep -Eqi '^location: .*\/kiitos' "$form_headers"
 
+      - name: Growth Pilot V2 public-page and redirect QA
+        run: npm run qa:growth-pilot-v2
+
       - name: Official brand and full sitemap page QA
         run: node scripts/official-brand-qa.mjs
 
@@ -203,7 +206,7 @@ jobs:
           printf '%s' "$html" | grep -q "VALMIS SOME"
           printf '%s' "$html" | grep -qi "Oma sivusto — ei asiakasreferenssi"
           printf '%s' "$html" | grep -q 'href="/verkkosivut-yritykselle"'
-          printf '%s' "$html" | grep -q 'href="/some-sisallontuotanto"'
+          printf '%s' "$html" | grep -q 'href="/growth-pilot#kartoitus"'
           printf '%s' "$html" | grep -q 'href="/resurssit"'
 
       - name: Analytics QA
@@ -334,7 +337,7 @@ jobs:
 
       - name: Upload browser QA artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: browser-qa
           path: qa-artifacts/

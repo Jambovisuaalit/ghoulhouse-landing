@@ -5,12 +5,12 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-for (const scenario of ['matching', 'wrong-sha', 'production', 'changed-head', 'alias', 'recheck', 'recheck-mismatch']) {
+for (const scenario of ['matching', 'wrong-sha', 'production', 'changed-head', 'alias', 'recheck', 'recheck-mismatch', 'old-team', 'untrusted-host']) {
   test(`preview resolver: ${scenario}`, () => {
     const dir = mkdtempSync(join(tmpdir(), 'gh-preview-'));
     const preload = join(dir, 'mock.mjs');
     const sha = 'a'.repeat(40);
-    const host = 'ghoulhouse-home-test-info-32533854s-projects.vercel.app';
+    const host = scenario === 'old-team' ? 'ghoulhouse-home-test-info-32533854s-projects.vercel.app' : scenario === 'untrusted-host' ? 'ghoulhouse-home-test-ghoulhouse.vercel.app.evil.invalid' : 'ghoulhouse-home-test-ghoulhouse.vercel.app';
     const success = ['matching', 'alias', 'recheck'].includes(scenario);
     const recheck = scenario.startsWith('recheck');
     if (recheck) {
@@ -25,7 +25,7 @@ for (const scenario of ['matching', 'wrong-sha', 'production', 'changed-head', '
         let data;
         if (url.includes('/pulls/')) data = {head:{sha:'${scenario === 'changed-head' ? 'b'.repeat(40) : sha}'}};
         else if (url.includes('/deployments?')) data = ${scenario === 'alias' ? JSON.stringify([{id:1,sha,creator:{login:'vercel[bot]'},environment:'Preview'}]) : '[]'};
-        else if (url.includes('/statuses?')) data = [{state:'success', environment_url:'https://ghoulhouse-home-git-test-info-32533854s-projects.vercel.app'}];
+        else if (url.includes('/statuses?')) data = [{state:'success', environment_url:'https://ghoulhouse-home-git-test-ghoulhouse.vercel.app'}];
         else if (url.includes('/comments?')) data = [{user:{id:35613825},performed_via_github_app:{id:8329},body:'https://${host}'}];
         else if (url.endsWith('/api/qa-version')) data = {sha:'${scenario === 'wrong-sha' ? 'b'.repeat(40) : sha}',environment:'${scenario === 'production' ? 'production' : 'preview'}',url:'${host}'};
         else throw Error('Unexpected request: '+url);

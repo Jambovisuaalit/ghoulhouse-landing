@@ -15,7 +15,7 @@ const verifyIdentity = async url => {
   if (!response.ok) return null;
   const identity = await response.json();
   if (identity.sha !== sha || identity.environment !== 'preview') return null;
-  if (!/^ghoulhouse-home-[a-z0-9]+-info-32533854s-projects\.vercel\.app$/.test(identity.url || '')) return null;
+  if (!/^ghoulhouse-home-[a-z0-9]+-ghoulhouse\.vercel\.app$/.test(identity.url || '')) return null;
   return `https://${identity.url}`;
 };
 const record = async (url, deploymentId) => {
@@ -45,7 +45,7 @@ while (Date.now() < deadline) {
     const status = statuses[0];
     if (status?.state !== 'success') continue;
     const url = new URL(status.environment_url);
-    if (url.protocol !== 'https:' || !/^ghoulhouse-home-[a-z0-9-]+-info-32533854s-projects\.vercel\.app$/.test(url.hostname)) throw Error('Unexpected deployment URL');
+    if (url.protocol !== 'https:' || !/^ghoulhouse-home-[a-z0-9-]+-ghoulhouse\.vercel\.app$/.test(url.hostname)) throw Error('Unexpected deployment URL');
     const immutable = await verifyIdentity(url.origin);
     if (!immutable) continue;
     await record(immutable, deployment.id);
@@ -57,7 +57,7 @@ while (Date.now() < deadline) {
   const comments = await api(`issues/${pr}/comments?per_page=100`);
   for (const comment of comments) {
     if (comment.user?.id !== 35613825 || comment.performed_via_github_app?.id !== 8329) continue;
-    const matches = comment.body.matchAll(/https:\/\/ghoulhouse-home-[a-z0-9-]+-info-32533854s-projects\.vercel\.app/g);
+    const matches = comment.body.matchAll(/https:\/\/ghoulhouse-home-[a-z0-9-]+-ghoulhouse\.vercel\.app/g);
     for (const match of matches) {
       const immutable = await verifyIdentity(match[0]).catch(() => null);
       if (!immutable) continue;
