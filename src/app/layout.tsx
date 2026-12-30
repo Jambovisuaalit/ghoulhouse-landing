@@ -1,11 +1,12 @@
 import FunnelAnalytics from '@/components/analytics/FunnelAnalytics';
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
+import { Inter } from 'next/font/google';
 import { siteConfig } from '@/config/site';
 import { isIndexingEnabled, isProductionDeployment } from '@/lib/seo';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import AnalyticsConsent from '@/components/analytics/AnalyticsConsent';
 import SiteChrome from '@/components/SiteChrome';
+import './design-tokens.css';
 import './site.css';
 import './global-chrome.css';
 import './liquid-glass-footer.css';
@@ -14,14 +15,9 @@ import './official-brand.css';
 import './social-editorial.css';
 import './editorial-system.css';
 import './motion-overlay-menu.css';
+import './design-system-v1.css';
 
-const montserrat = localFont({
-  src: './fonts/Montserrat-Variable.woff2',
-  weight: '400 900',
-  style: 'normal',
-  variable: '--font-body',
-  display: 'swap',
-});
+const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 
 const title = 'GhoulHouse | Growth Pilot remonttiyrityksille Uudellamaalla';
 const description =
@@ -140,7 +136,7 @@ const structuredData = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fi">
-      <body className={montserrat.variable}>
+      <body className={inter.variable}>
         <GoogleAnalytics />
         <FunnelAnalytics />
         <SiteChrome>{children}</SiteChrome>
