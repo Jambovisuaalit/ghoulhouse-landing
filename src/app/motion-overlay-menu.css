@@ -65,9 +65,11 @@
 .ghOverlayNumber { color: #e6dfd5; font-size: 14px; font-weight: 700; letter-spacing: 0; flex: none; }
 .ghOverlayArrow { margin-left: auto; font-size: .5em; opacity: 0; }
 .ghOverlayNav > a:is(:hover, :focus-visible) .ghOverlayArrow { opacity: 1; }
-.ghOverlayAside { align-self: end; padding-bottom: 14px; }
+.ghOverlayAside { align-self: end; min-width: 0; padding-bottom: 14px; }
 .ghOverlayMenu .ghOverlayEyebrow { margin: 0 0 24px; color: #e6dfd5; font-size: 14px; font-weight: 500; line-height: 1.7; }
 .ghOverlayCta { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 104px; padding: 24px; background: #c9282d; color: #f7f4ef; text-decoration: none; font-size: clamp(17px, 1.7vw, 24px); font-weight: 700; line-height: 1.35; letter-spacing: -.025em; text-transform: uppercase; }
+.ghOverlayCtaLabel { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.ghOverlayCtaIcon { display: flex; flex: none; }
 .ghOverlayCta:hover { background: #a71f24; }
 .ghOverlayCta svg { width: 28px; height: 28px; }
 .ghOverlayMenu .ghOverlayNote { margin: 12px 0 32px; color: #e6dfd5; font-size: 12px; line-height: 1.6; }

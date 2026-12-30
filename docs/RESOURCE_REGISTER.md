@@ -1,7 +1,7 @@
 # Website resources — selection and rights register
 
-Reviewed 20 October 2026. [resources.json](resources.json) is the exact technical
-manifest for all 17 public files and the local font: hash, bytes, usage class,
+Reviewed 20 October 2026; inventory reconciled 29 December 2026. [resources.json](resources.json) is the exact technical
+manifest for all 22 public files and the local font: hash, bytes, usage class,
 source, rights evidence and approval evidence. Run npm run qa:resources after changes.
 
 ## Selection hierarchy
@@ -32,6 +32,8 @@ The Android/Apple static PNGs, reverse standalone mark and proof-before/after fi
 are legacy-retained. They have no active component use found in the inventory;
 keep their public URLs until external use and retention are separately reviewed.
 The current manifest generates PNG icons through /brand-icons/[size].
+
+The five static-route assets (analytics-config.js, analytics.js, contact.js, icon.svg, style.css) were present in the 29 December baseline and are referenced by the existing HTML route handlers. Their hashes are registered; this does not change their use or imply new rights approval.
 
 ## External materials — disposition
 

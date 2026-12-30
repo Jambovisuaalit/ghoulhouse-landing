@@ -4,6 +4,32 @@
   "baselineCommit": "b59341e7642e78f1746c70a1c5020b85cc42a99c",
   "assets": [
     {
+      "path": "public/analytics-config.js",
+      "sha256": "927cf4b3bd0d7289124b3af44f04da488b52b5abdecddb6d3ae35cf544defd53",
+      "bytes": 39,
+      "kind": "script",
+      "status": "current",
+      "source": "Repository commit a069de265099b8769bc4c5f8f0d357cbd3423634; referenced by existing static HTML route handlers",
+      "rightsEvidence": null,
+      "approvalEvidence": null,
+      "rightsStatus": "evidence-pending",
+      "usageConstraint": "Existing website use only; no new reuse or brand approval inferred",
+      "ownerRole": "GhoulHouse content owner (confirm assignee)"
+    },
+    {
+      "path": "public/analytics.js",
+      "sha256": "dfa914727fbbb793bcfed20df551a44457ca84d565aec15011db150432547a3c",
+      "bytes": 5225,
+      "kind": "script",
+      "status": "current",
+      "source": "Repository commit a069de265099b8769bc4c5f8f0d357cbd3423634; referenced by existing static HTML route handlers",
+      "rightsEvidence": null,
+      "approvalEvidence": null,
+      "rightsStatus": "evidence-pending",
+      "usageConstraint": "Existing website use only; no new reuse or brand approval inferred",
+      "ownerRole": "GhoulHouse content owner (confirm assignee)"
+    },
+    {
       "path": "public/android-chrome-192.png",
       "sha256": "ce166902b67a9e95cc73b75014c8efe0c5f4f0befc97bb94ca09500257c40ca4",
       "bytes": 7836,
@@ -53,6 +79,19 @@
       "approvalEvidence": null,
       "rightsStatus": "evidence-pending",
       "usageConstraint": "Concept only; retain not-customer-work disclosure",
+      "ownerRole": "GhoulHouse content owner (confirm assignee)"
+    },
+    {
+      "path": "public/contact.js",
+      "sha256": "c65caf3f04dfe4e5ec1d1c126a9372cba1202a67104a11b646efaa223fd62163",
+      "bytes": 6315,
+      "kind": "script",
+      "status": "current",
+      "source": "Repository commit a069de265099b8769bc4c5f8f0d357cbd3423634; referenced by existing static HTML route handlers",
+      "rightsEvidence": null,
+      "approvalEvidence": null,
+      "rightsStatus": "evidence-pending",
+      "usageConstraint": "Existing website use only; no new reuse or brand approval inferred",
       "ownerRole": "GhoulHouse content owner (confirm assignee)"
     },
     {
@@ -186,6 +225,19 @@
       "ownerRole": "GhoulHouse content owner (confirm assignee)"
     },
     {
+      "path": "public/icon.svg",
+      "sha256": "1e9c2ba8d73d76673380d65b2e22edacc38b11c9f0bd024094365faf097b31d2",
+      "bytes": 241,
+      "kind": "brand",
+      "status": "current",
+      "source": "Repository commit a069de265099b8769bc4c5f8f0d357cbd3423634; referenced by existing static HTML route handlers",
+      "rightsEvidence": null,
+      "approvalEvidence": null,
+      "rightsStatus": "evidence-pending",
+      "usageConstraint": "Existing website use only; no new reuse or brand approval inferred",
+      "ownerRole": "GhoulHouse content owner (confirm assignee)"
+    },
+    {
       "path": "public/proof-after.webp",
       "sha256": "cbff821e814520f25800697fe2ad7924aefb0de157c208e01f587df986a7bce0",
       "bytes": 9010,
@@ -209,6 +261,19 @@
       "approvalEvidence": null,
       "rightsStatus": "evidence-pending",
       "usageConstraint": "Do not reuse outside existing site until rights evidence is recorded",
+      "ownerRole": "GhoulHouse content owner (confirm assignee)"
+    },
+    {
+      "path": "public/style.css",
+      "sha256": "e031550d169216c725a3f02525a8e7251584b9e04a9b3ffd49675cee06846c50",
+      "bytes": 34599,
+      "kind": "stylesheet",
+      "status": "current",
+      "source": "Repository commit a069de265099b8769bc4c5f8f0d357cbd3423634; referenced by existing static HTML route handlers",
+      "rightsEvidence": null,
+      "approvalEvidence": null,
+      "rightsStatus": "evidence-pending",
+      "usageConstraint": "Existing website use only; no new reuse or brand approval inferred",
       "ownerRole": "GhoulHouse content owner (confirm assignee)"
     },
     {

@@ -20,12 +20,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
 
@@ -118,6 +118,9 @@ jobs:
           test "$form_status" = "303"
           grep -Eqi '^location: .*\/kiitos' "$form_headers"
 
+      - name: Growth Pilot V2 public-page and redirect QA
+        run: npm run qa:growth-pilot-v2
+
       - name: Official brand and full sitemap page QA
         run: node scripts/official-brand-qa.mjs
 
@@ -133,35 +136,35 @@ jobs:
           curl --silent --head http://127.0.0.1:3000/ \
             | grep -qi "x-robots-tag: noindex, nofollow, noarchive, noimageindex"
           robots="$(curl --fail --silent http://127.0.0.1:3000/robots.txt)"
-          printf '%s\n' "$robots" | grep -q "Disallow: /"
+          grep -q "Disallow: /" <<< "$robots"
 
           html="$(curl --fail --silent http://127.0.0.1:3000/)"
-          printf '%s' "$html" | grep -q '<title>GhoulHouse | Social remontti- ja LVI-yrityksille Uudellamaalla</title>'
-          printf '%s' "$html" | grep -q 'rel="canonical" href="https://ghoulhouse.fi"'
-          printf '%s' "$html" | grep -q 'twitter:card'
-          printf '%s' "$html" | grep -q 'summary_large_image'
+          grep -q '<title>GhoulHouse | Growth Pilot remonttiyrityksille Uudellamaalla</title>' <<< "$html"
+          grep -q 'rel="canonical" href="https://ghoulhouse.fi"' <<< "$html"
+          grep -q 'twitter:card' <<< "$html"
+          grep -q 'summary_large_image' <<< "$html"
 
       - name: Company master data QA
         shell: bash
         run: |
           html="$(curl --fail --silent http://127.0.0.1:3000/)"
-          printf '%s' "$html" | grep -q "Ghoulhouse Oy"
-          printf '%s' "$html" | grep -q "3651127-5"
-          printf '%s' "$html" | grep -q "Helsinki"
-          printf '%s' "$html" | grep -q '"foundingDate":"2026-09-03"'
+          grep -q "Ghoulhouse Oy" <<< "$html"
+          grep -q "3651127-5" <<< "$html"
+          grep -q "Helsinki" <<< "$html"
+          grep -q '"foundingDate":"2026-09-03"' <<< "$html"
 
-          if printf '%s' "$html" | grep -Eq "Y-tunnus annettu 30\.8\.2026|perustamisvaiheessa|vireillä|rekisteröimätön|rekisteröitymätön"; then
+          if grep -Eq "Y-tunnus annettu 30\.8\.2026|perustamisvaiheessa|vireillä|rekisteröimätön|rekisteröitymätön" <<< "$html"; then
             echo "::error::Obsolete company registration wording found in rendered site."
             exit 1
           fi
 
           privacy="$(curl --fail --silent http://127.0.0.1:3000/tietosuoja)"
-          printf '%s' "$privacy" | grep -q "Kaupparekisterissä 3.9.2026 alkaen"
-          printf '%s' "$privacy" | grep -q "c/o Hanna Nyholm"
-          printf '%s' "$privacy" | grep -q "Maasälväntie 2 A 3"
-          printf '%s' "$privacy" | grep -q "00710"
-          printf '%s' "$privacy" | grep -q "Google Analytics 4"
-          if printf '%s' "$privacy" | grep -qi "Plausible"; then
+          grep -q "Kaupparekisterissä 3.9.2026 alkaen" <<< "$privacy"
+          grep -q "c/o Hanna Nyholm" <<< "$privacy"
+          grep -q "Maasälväntie 2 A 3" <<< "$privacy"
+          grep -q "00710" <<< "$privacy"
+          grep -q "Google Analytics 4" <<< "$privacy"
+          if grep -qi "Plausible" <<< "$privacy"; then
             echo "::error::Stale Plausible privacy disclosure remains after GA4 migration."
             exit 1
           fi
@@ -199,12 +202,12 @@ jobs:
           fi
 
           html="$(curl --fail --silent http://127.0.0.1:3000/)"
-          printf '%s' "$html" | grep -q "TYÖMAAKUVAT"
-          printf '%s' "$html" | grep -q "VALMIS SOME"
-          printf '%s' "$html" | grep -qi "Oma sivusto — ei asiakasreferenssi"
-          printf '%s' "$html" | grep -q 'href="/verkkosivut-yritykselle"'
-          printf '%s' "$html" | grep -q 'href="/some-sisallontuotanto"'
-          printf '%s' "$html" | grep -q 'href="/resurssit"'
+          grep -q "TYÖMAAKUVAT" <<< "$html"
+          grep -q "VALMIS SOME" <<< "$html"
+          grep -qi "Oma sivusto — ei asiakasreferenssi" <<< "$html"
+          grep -q 'href="/verkkosivut-yritykselle"' <<< "$html"
+          grep -q 'href="/growth-pilot#kartoitus"' <<< "$html"
+          grep -q 'href="/resurssit"' <<< "$html"
 
       - name: Analytics QA
         shell: bash
@@ -282,7 +285,7 @@ jobs:
         shell: bash
         run: |
           health="$(curl --fail --silent "${{ steps.preview.outputs.url }}/api/health/lead-storage")"
-          printf '%s' "$health" | grep -q '"ok":true'
+          grep -q '"ok":true' <<< "$health"
 
       - name: Vercel Preview full-page responsive QA
         if: github.event_name == 'pull_request'
@@ -334,7 +337,7 @@ jobs:
 
       - name: Upload browser QA artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: browser-qa
           path: qa-artifacts/
