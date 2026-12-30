@@ -1,0 +1,63 @@
+/* Website adapter: keep existing layout and business behavior. */
+:root {
+  --brand-ink: var(--gh-color-ink);
+  --brand-signal: var(--gh-color-signal);
+  --brand-ghost: var(--gh-color-ghost);
+  --brand-bone: var(--gh-color-bone);
+  --white: var(--gh-color-white);
+  --content-max: var(--gh-layout-container);
+}
+body {
+  --font-display: var(--font-body);
+  font-family: var(--font-body), var(--gh-font-family);
+  background: var(--gh-semantic-background);
+  color: var(--gh-semantic-text);
+  font-size: var(--gh-type-body-size);
+  line-height: var(--gh-type-body-line);
+}
+body h1, body h2, body h3, body .type-display, body .brandHeadline {
+  font-family: var(--font-body), var(--gh-font-family);
+  font-weight: var(--gh-font-weight-bold);
+}
+body .hero .brandHeadline span { white-space: normal; overflow-wrap: anywhere; }
+body .hero .brandHeadline, body .type-display {
+  font-size: var(--gh-type-display-size);
+  line-height: var(--gh-type-display-line);
+  font-weight: var(--gh-type-display-weight);
+}
+body .btn, body .button {
+  min-height: var(--gh-component-button-height);
+  border-radius: var(--gh-component-button-radius);
+  font-weight: var(--gh-type-button-weight);
+}
+body .btn-primary, body .button--signal {
+  background: var(--gh-component-button-background);
+  color: var(--gh-component-button-text);
+  border-color: var(--gh-component-button-background);
+}
+body .btn-primary:hover, body .button--signal:hover {
+  background: var(--gh-component-button-hover);
+  color: var(--gh-component-button-hover-text);
+  border-color: var(--gh-component-button-hover);
+}
+body .btn-secondary { border-width: var(--gh-border-2); }
+body .btn:disabled, body .button:disabled {
+  background: var(--gh-semantic-surface-muted);
+  color: var(--gh-semantic-text);
+  cursor: not-allowed;
+  transform: none;
+}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea, select) {
+  min-height: var(--gh-component-input-height);
+  background: var(--gh-component-input-background);
+  color: var(--gh-semantic-text);
+  border-color: var(--gh-component-input-border);
+  padding: var(--gh-component-input-padding);
+  font-family: var(--font-body), var(--gh-font-family);
+}
+body :focus-visible {
+  outline: var(--gh-border-2) solid var(--gh-semantic-focus);
+  outline-offset: var(--gh-layout-focus-offset);
+  box-shadow: 0 0 0 2px var(--gh-color-white);
+}
+body .outcomeCard { padding-block: var(--gh-component-card-padding); }
