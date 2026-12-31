@@ -1,4 +1,6 @@
 import pg from 'pg';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 export async function drain(source, target, limit = 50) {
   let errors = 0;
@@ -26,7 +28,12 @@ export function pool(key, value = process.env[key]) {
   const url = new URL(value);
   if (url.search || !url.password || !url.hostname || url.protocol !== 'postgresql:')
     throw Error('Invalid database configuration');
-  const db = new pg.Pool({ connectionString: url.href, ssl: { rejectUnauthorized: true },
+  const ssl = { rejectUnauthorized: true };
+  if (url.hostname.endsWith('.pooler.supabase.com')) {
+    // Packaged with the server function. Keep hostname verification enabled.
+    ssl.ca = readFileSync(join(process.cwd(), 'sync/supabase-ca.crt'), 'utf8');
+  }
+  const db = new pg.Pool({ connectionString: url.href, ssl,
     max: 1, connectionTimeoutMillis: 5000, query_timeout: 15000 });
   db.on('error', () => { process.exitCode = 1; });
   return db;
