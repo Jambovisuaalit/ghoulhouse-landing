@@ -32,3 +32,14 @@ It checks 40 submissions for 20 UUIDs, eight concurrent replays of one UUID,
 eight workers, 20 accepted simulated notification requests and full-row rollback
 checks on two synthetic baselines. It does not certify hosted infrastructure,
 historical production data or actual email delivery.
+
+## Hosted worker
+
+The production Vercel cron invokes /api/internal/lead-sync once per minute.
+It requires CRON_SECRET. Without LANDING_SYNC_ENABLED=true it only checks
+both connections and grants. Run from the repository root for Supavisor URLs.
+The public CA in sync/supabase-ca.crt comes from
+https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt
+and expires April 26, 2031. Review the official root before rotating it.
+Check the lead-sync runtime logs for errors and alerts. To pause delivery,
+remove the enable flag and redeploy. Keep the queue to retain pending leads.

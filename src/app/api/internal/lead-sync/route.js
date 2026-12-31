@@ -19,7 +19,7 @@ export async function GET(request) {
     return new Response(null, { status: 401 });
   try {
     const report = await runScheduled(process.env.LANDING_SYNC_ENABLED === 'true');
-    console.info('lead-sync', report);
+    console.info('lead-sync', process.env.VERCEL_REGION, report);
     return new Response(null, { status: report.errors || report.alerts ? 503 : 204 });
   } catch (error) {
     console.error(
