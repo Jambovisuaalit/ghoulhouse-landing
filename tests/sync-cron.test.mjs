@@ -34,3 +34,16 @@ test('Supavisor verifies the server with the Supabase root', async () => {
     '80:70:25:AD:50:D4:ED:21:9D:2C:9C:7D:29:9C:00:4F:82:4E:B0:0C:F7:F6:5A:FE:F6:07:D0:7B:72:E6:CA:FA');
   await db.end();
 });
+
+test('delivery cannot start outside Frankfurt', async (t) => {
+  const secret = 'x'.repeat(64);
+  process.env.CRON_SECRET = secret;
+  process.env.LANDING_SYNC_ENABLED = 'true';
+  process.env.VERCEL_REGION = 'iad1';
+  const query = t.mock.method(pg.Pool.prototype, 'query', async () => {});
+  const res = await GET(new Request('https://localhost/', {
+    headers: { authorization: 'Bearer ' + secret }
+  }));
+  assert.equal(res.status, 503);
+  assert.equal(query.mock.calls.length, 0);
+});

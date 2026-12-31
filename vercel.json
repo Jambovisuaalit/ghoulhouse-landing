@@ -1,4 +1,5 @@
 {
+  "functions": { "src/app/api/internal/lead-sync/route.js": { "regions": ["fra1"], "maxDuration": 60 } },
   "crons": [
     { "path": "/api/internal/lead-sync", "schedule": "* * * * *" }
   ]
