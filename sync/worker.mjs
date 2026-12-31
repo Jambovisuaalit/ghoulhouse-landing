@@ -22,8 +22,8 @@ export async function drain(source, target, limit = 50) {
   return { errors, alerts: Number(health.rows[0].count) };
 }
 
-function pool(key) {
-  const url = new URL(process.env[key]);
+export function pool(key, value = process.env[key]) {
+  const url = new URL(value);
   if (url.search || !url.password || !url.hostname || url.protocol !== 'postgresql:')
     throw Error('Invalid database configuration');
   const db = new pg.Pool({ connectionString: url.href, ssl: { rejectUnauthorized: true },
