@@ -17,6 +17,10 @@ export async function GET(request) {
     !timingSafeEqual(given, expected)
   )
     return new Response(null, { status: 401 });
+  if (process.env.LANDING_SYNC_ENABLED === 'true' && process.env.VERCEL_REGION !== 'fra1') {
+    console.error('lead-sync blocked outside fra1');
+    return new Response(null, { status: 503 });
+  }
   try {
     const report = await runScheduled(process.env.LANDING_SYNC_ENABLED === 'true');
     console.info('lead-sync', process.env.VERCEL_REGION, report);
