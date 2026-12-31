@@ -18,3 +18,17 @@ every minute. Monitor missed runs, nonzero exits and aggregate alerts. No schedu
 is installed. Inspect persistent failures privately and restore connectivity or correct
 configuration. Never discard pending rows. Retries continue with capped hourly delay.
 Stop the scheduler to pause while retaining the queue. No customer messaging.
+
+## Local multi-session test
+
+From sync/ after npm ci, run OS_ROOT=/path/to/ghoulhouse-os-v1 bash isolated.sh
+with the matching OS branch, Node 24, OpenSSL and PostgreSQL initdb and pg_ctl
+on PATH as a non-root user. Requires free loopback port 55439. The script starts
+a temporary cluster and stops it on exit. No deployed connection strings are needed.
+
+The test runs both migration histories with simulated Supabase auth, cron, vault
+and HTTP services, a reconstructed initial leads table and local TLS certificates.
+It checks 40 submissions for 20 UUIDs, eight concurrent replays of one UUID,
+eight workers, 20 accepted simulated notification requests and full-row rollback
+checks on two synthetic baselines. It does not certify hosted infrastructure,
+historical production data or actual email delivery.
