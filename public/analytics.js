@@ -1,4 +1,5 @@
 (function(){
+ if(location.hostname!=='ghoulhouse.fi' && location.hostname!=='www.ghoulhouse.fi')return;
  const id=window.GH_ANALYTICS_ID;
  if(!/^G-[A-Z0-9]{6,20}$/.test(id||''))return;
  const key='gh_analytics_consent_v1',ttl=180*86400000;

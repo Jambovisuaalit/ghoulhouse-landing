@@ -98,6 +98,7 @@ async function readBody(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (process.env.VERCEL_ENV === 'preview') return Response.json({ok:false,code:'preview_disabled'},{status:503,headers:{'Cache-Control':'no-store'}});
   if (isCrossSiteRequest(request)) {
     return json({ ok: false, code: 'cross_site_request' }, 403);
   }

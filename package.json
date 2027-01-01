@@ -15,6 +15,7 @@
     "qa:growth-pilot-v2": "node scripts/growth-pilot-v2-qa.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.3",
     "next": "15.5.31",
     "pg": "^8.23.1",
     "react": "^18.3.1",
@@ -26,8 +27,10 @@
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.16",
+    "axe-core": "^4.14.1",
     "eslint": "^8.56.0",
     "eslint-config-next": "15.5.31",
+    "playwright": "^1.66.1",
     "postcss": "8.5.25",
     "prettier": "^3.1.1",
     "tailwindcss": "^3.4.19",

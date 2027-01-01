@@ -5,6 +5,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
+  if (process.env.VERCEL_ENV === 'preview') return Response.json({ok:false,code:'preview_disabled'},{status:503,headers:{'Cache-Control':'no-store'}});
   try {
     await checkLeadStorageHealth(request.headers.get('x-vercel-oidc-token'));
 

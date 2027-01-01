@@ -1,262 +1,28 @@
-import { growthPilot as gp } from '@/data/growth-pilot';
-import { siteConfig } from '@/config/site';
-import MotionOverlayMenu from '@/components/MotionOverlayMenu';
-import ArrowUpRight from '@/components/ArrowUpRight';
 import Image from 'next/image';
-import LeadForm from '@/components/LeadForm';
-import { siteNavigation } from '@/data/site-navigation';
-import LiquidGlassFooter from '@/components/LiquidGlassFooter';
-import SocialConceptPreview from '@/components/SocialConceptPreview';
-import './homepage.css';
-import './homepage-swiss.css';
-import './editorial-home.css';
+import Link from 'next/link';
+import { Btn, ContactCTA, Process, SectionHead } from '@/components/studio/StudioSections';
+import { JournalGrid, ProjectGrid, Reveal, ServiceExplorer } from '@/components/studio/StudioInteractions';
+import { studioMeta } from '@/lib/studio-meta';
 
-const services = [
-  {
-    index: '01',
-    title: 'GROWTH PILOT',
-    kind: 'PÄÄPALVELU',
-    body: 'Oma markkinointivastaava remontti- ja saneerausyrityksellesi. Sovimme tavoitteet, tuotamme sisällöt ja kehitämme näkyvyyttä.',
-    outputs: gp.deliverables.map(([, title]) => title),
-    meta: gp.monthlyPrice + ' / kk + ALV · vähintään 3 kk',
-    href: '/growth-pilot',
-    link: 'Tutustu Growth Pilotiin',
-  },
-  {
-    index: '02',
-    title: 'VERKKOSIVUT',
-    kind: 'LISÄPALVELU',
-    body: 'Kun tarvitset myös selkeän kotipesän työllesi, rakennamme sivuston, josta asiakas löytää palvelut ja yhteydenoton.',
-    outputs: ['Palvelu- ja toimialarakenne', 'Mobiilitoteutus ja yhteydenotto', 'Tekninen SEO ja julkaisu'],
-    meta: 'Tarjous toteutuksen laajuuden perusteella',
-    href: '/verkkosivut-yritykselle',
-    link: 'Katso verkkosivutoteutus',
-  },
-  {
-    index: '03',
-    title: 'SEO',
-    kind: 'LISÄPALVELU',
-    body: 'Hakukone ja asiakas ymmärtävät, mitä palveluita tarjoatte ja millä alueella. Toteutuksen tarkka rajaus määritellään nykytilan perusteella.',
-    outputs: ['Palvelu- ja toimialasivujen rakenne', 'Otsikot, kuvaukset ja sisältö', 'Sisäinen linkitys'],
-    meta: 'Sisältö ja hinta sovitaan tarjouksessa',
-    href: '/?service=seo#yhteys',
-    link: 'Pyydä SEO-ehdotus',
-  },
-] as const;
-
-const steps = [
-  ['Kartoitus', 'Käymme tavoitteesi ja markkinointitarpeesi läpi maksutta.'],
-  ['Suunnitelma', 'Sovimme 90 päivän suunnitelman ja palvelun asiakaskohtaiset tiedot.'],
-  ['Toteutus', '8 somejulkaisua kuukaudessa enintään kahteen kanavaan sekä Google-yritysprofiilin hoito ja yksi kampanjasivu sopimuskaudella.'],
-  ['Raportointi', 'Saat kuukausiraportin. Sisältökohtaisesti yksi korjauskierros.'],
-] as const;
-
-const editorialRoutes = [
-  ['01', 'RAKENNUS', 'Työmaakuvat, työn vaiheet ja valmiit kohteet.', '/rakennusyrityksille'],
-  ['02', 'LVI', 'Asennukset ja tekninen työ ymmärrettävästi näkyville.', '/lvi-yrityksille'],
-  ['03', 'INSTAGRAM', 'Kuvat ja tekstit yhtenäiseksi julkaisulinjaksi.', '/instagram-sisallontuotanto'],
-] as const;
-
-const guides = [
-  ['01 / HINTA', 'Mitä 12 some-sisältöä maksaa?', 'Social-paketin sisältö ja 490 € + ALV / 30 päivän hinta.', '/some-sisallontuotanto/hinta'],
-  ['02 / OPAS', 'Työmaakuvat sosiaaliseen mediaan', 'Mitä kuvata, jotta omasta työstä syntyy julkaistavaa sisältöä.', '/oppaat/tyomaakuvat-sosiaaliseen-mediaan'],
-] as const;
-
-function Brand() {
-  return (
-    <a className="ghBrand" href="/" aria-label="GhoulHouse — etusivu">
-      <Image className="ghOfficialHeaderLogo" src="/ghoulhouse-logo.svg" alt="" width={175} height={58} priority />
-      <span className="ghOfficialMobileLockup" aria-hidden="true">
-        <Image className="ghOfficialMobileMark" src="/favicon.svg" alt="" width={35} height={35} priority />
-        <Image className="ghOfficialMobileWordmark" src="/ghoulhouse-wordmark-black.svg" alt="" width={148} height={30} priority />
-      </span>
-    </a>
-  );
-}
-
-const leadErrors: Record<string, string> = {
-  validation: 'Tarkista pakolliset tiedot ja sähköpostiosoite. Lähetä lomake uudelleen.',
-  invalid: 'Lomakkeen tietoja ei voitu käsitellä. Tarkista tiedot ja yritä uudelleen.',
-  rate_limited: 'Lähetyksiä on tehty liian monta. Yritä hetken kuluttua uudelleen tai lähetä sähköpostia.',
-  delivery: 'Lähetys ei onnistunut. Yritä uudelleen tai ota yhteyttä sähköpostitse.',
-};
-
-export default async function Home({ searchParams }: { searchParams: Promise<{ lead?: string; service?: string; intent?: string }> }) {
-  const params = await searchParams;
-  const leadError = params.lead && Object.prototype.hasOwnProperty.call(leadErrors, params.lead)
-    ? leadErrors[params.lead]
-    : null;
-  const selectedService = params.service === 'seo' || params.service === 'social' || params.service === 'websites' ? params.service : undefined;
-  return (
-    <div className="homePage">
-      <a className="skipLink" href="#main">Siirry pääsisältöön</a>
-
-      <header className="ghHeader">
-        <div className="ghShell ghHeaderInner">
-          <Brand />
-          <nav className="ghDesktopNav" aria-label="Päänavigaatio">
-            {siteNavigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-          </nav>
-          <a className="ghButton ghHeaderCta" href={gp.ctaHref}>{gp.ctaLabel} <span aria-hidden="true"><ArrowUpRight /></span></a>
-          <MotionOverlayMenu home />
-        </div>
-      </header>
-
-      <main id="main">
-        <section className="ghHero ghHeroEditorial ghArtHero" id="top" aria-labelledby="hero-title">
-
-          <div className="ghShell ghArtHeroLayout">
-            <div className="ghArtHeroCopy">
-              <p className="ghEyebrow ghArtHeroEyebrow">REMONTTI- JA SANEERAUSYRITYKSILLE UUDELLAMAALLA</p>
-              <h1 id="hero-title"><span>TYÖMAAKUVAT</span><span>SISÄÄN.</span><span>VALMIS SOME</span><span>ULOS.</span></h1>
-              <div className="ghArtHeroBottom">
-                <p className="ghLead">Growth Pilot on yrityksenne markkinointikumppani: oma markkinointivastaava, somejulkaisut, Google-yritysprofiili ja kampanjasivu.</p>
-                <p className="ghHeroOffer" data-analytics-section="pricing">{gp.monthlyPrice} / kk + ALV · vähintään {gp.minimumMonths} kk</p>
-                <div className="ghArtHeroAction">
-                  <div className="ghHeroActions">
-                    <a className="ghButton" href={gp.ctaHref}>{gp.ctaLabel} <span aria-hidden="true"><ArrowUpRight /></span></a>
-                  </div>
-                  <p className="ghHeroFootnote">Maksuton kartoitus ilman sitoumuksia.</p>
-                </div>
-              </div>
-            </div>
-            <figure className="ghArtHeroVisual">
-              <div className="ghArtHeroImage">
-                <Image src="/worksite-concept-v3.webp"
-                  alt="Havainnekuva puretusta remonttitilasta julkaisun taittoesimerkissä. Ei asiakkaan työmaa."
-                  fill sizes="(max-width:767px) 100vw, (max-width:1023px) 54vw, 42vw" priority />
-                <div className="ghHeroPostLabel">TYÖMAAKUVA → JULKAISU</div>
-                <div className="ghHeroPostCaption"><span>ESIMERKKI JULKAISUN TAITOSTA</span><p>Työ alkaa<br />pinnan alta.</p></div>
-              </div>
-              <figcaption>VISUAALINEN KONSEPTI / EI ASIAKASTYÖ</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* Analytics consent is placed after the hero, in normal flow on the homepage. */}
-        <div id="gh-consent-inflow" className="ghConsentSlot" />
-
-        <section className="ghServices ghSection" id="palvelut" aria-labelledby="services-title">
-          <div className="ghShell">
-            <div className="ghSectionIntro ghServicesIntro">
-              <p className="ghEyebrow">01 / Palvelut</p>
-              <h2 id="services-title">MARKKINOINTI.<br />LISÄÄ TARPEEN MUKAAN.</h2>
-              <p>Growth Pilot on pääpalvelumme remontti- ja saneerausyrityksille. Social on erillinen sisältöpalvelu; laajemmat verkkosivut ja SEO sovitaan erikseen.</p>
-            </div>
-            <div className="ghServiceList">
-              {services.map((service) => (
-                <article key={service.index} className={`ghServiceCard${service.index === '01' ? '' : ' ghServiceCardSecondary'}`}>
-
-                  <div className="ghServiceDetail"><span className="ghServiceKind">{service.kind}</span><h3>{service.title}</h3><p>{service.body}</p>{service.index === '01' && <ul className="ghServiceOutputs" aria-label={`${service.title} – toimituksen osat`}>{service.outputs.map((output) => <li key={output}>{output}</li>)}</ul>}{service.index === '01' && <p className="ghServiceMeta">{service.meta}</p>}</div>
-                  <a className={service.index === '01' ? 'ghButton ghServiceCta' : 'ghTextLink ghServiceCta'} href={service.href}>{service.link} <span aria-hidden="true"><ArrowUpRight /></span></a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="ghConcepts ghSection" id="konseptit" aria-labelledby="concepts-title">
-          <div className="ghShell">
-            <div className="ghSectionIntro"><p className="ghEyebrow">Sisältöesimerkit</p><h2 id="concepts-title" data-analytics-section="content-examples">NÄIN TYÖSTÄ<br />TULEE SISÄLTÖÄ.</h2><p>Kahdessa esimerkissä sama kuva näkyy lähtömateriaalina ja julkaisuksi taitettuna. Kolmas näyttää tekstigrafiikan. Havainnekuvat eivät ole asiakastöitä tai remontin ennen–jälkeen-vertailuja.</p></div>
-            <div className="ghConceptGrid">
-              <article className="ghConceptCard">
-                <SocialConceptPreview image="/worksite-concept-v3.webp" alt="Havainnekuva remonttitilasta, sama kuva kuin lähtökuvassa" headline="Työ alkaa pinnan alta." />
-                <div className="ghConceptCopy"><span>01 / TYÖN VAIHE</span><h3>Työkuvasta julkaisu.</h3><p>Sama kuva saa rajauksen ja otsikon. Kuvateksti kertoo asiakkaan vahvistamat työvaiheet ja niiden merkityksen.</p></div>
-              </article>
-              <article className="ghConceptCard">
-                <SocialConceptPreview image="/bathroom-concept-v2.webp" alt="Havainnekuva kylpyhuoneesta, sama kuva kuin lähtökuvassa" headline="Työn jälki näkyy yksityiskohdissa." />
-                <div className="ghConceptCopy"><span>02 / VALMIS KOHDE</span><h3>Kohdekuvasta työnäyttö.</h3><p>Kuva ja otsikko nostavat työn esiin. Julkaisun tarkempi kuvaus perustuu asiakkaan toimittamiin kohdefaktoihin.</p></div>
-              </article>
-              <article className="ghConceptCard">
-                <div className="ghConceptPreview ghConceptPreviewGraphic">
-                  <div className="ghConceptSource"><div><span>LÄHTÖMATERIAALI</span><p>Työn faktat. Selkeä viesti.</p></div><span aria-hidden="true">↓</span></div>
-                  <div className="ghConceptPost">
-                    <div className="ghConceptPostHeader"><Image src="/ghoulhouse-mark.svg" alt="" width={24} height={24} /><span>JULKAISUN TAITTOESIMERKKI</span></div>
-                    <div className="ghConceptGraphic"><span className="ghConceptGraphicType">TYÖMAA<br />→ JULKAISU</span><span className="ghConceptGraphicRule">KUVAT · FAKTAT · TEKSTI</span></div>
-                    <p className="ghConceptPostHeadline">Osaaminen näkyväksi.</p>
-                  </div>
-                  <p className="ghConceptDisclosure">KONSEPTIESIMERKKI — EI ASIAKASTYÖ</p>
-                </div>
-                <div className="ghConceptCopy"><span>03 / SISÄLTÖGRAFIIKKA</span><h3>Faktoista selkeä viesti.</h3><p>Tekstigrafiikka kokoaa yhden asian helposti luettavaan muotoon. Sisältö perustuu yrityksen omaan tietoon.</p></div>
-              </article>
-            </div>
-            <div className="ghSectionCta"><a className="ghButton" href="/?intent=photos#yhteys">Pyydä 2 sisältöesimerkkiä <span aria-hidden="true"><ArrowUpRight /></span></a></div>
-          </div>
-        </section>
-
-        <section className="ghSelected ghSection" id="esimerkit" aria-labelledby="selected-title">
-          <div className="ghShell ghSelectedGrid">
-            <div className="ghSectionIntro">
-              <p className="ghEyebrow">02 / Verkkosivujen työnäyte</p>
-              <h2 id="selected-title">Oma sivusto.<br />Oma työnäyte.</h2>
-              <p>Oma julkaistu verkkosivutoteutuksemme on ensimmäinen dokumentoitu työnäyte. Lisäämme asiakastöitä vasta julkaisuluvan ja todennettavan aineiston perusteella.</p>
-              <a className="ghTextLink" href="/referenssit">Katso toteutukset ja työnäytteet <span aria-hidden="true"><ArrowUpRight /></span></a>
-            </div>
-            <a className="ghSelectedCase" href="/tyot/ghoulhouse-verkkosivut" aria-label="Tutustu GhoulHousen oman verkkosivuston toteutusesittelyyn">
-              <div className="ghSelectedCaseTop"><span>GH / OMA TOTEUTUS</span><span>AVAA TOTEUTUSESITTELY <ArrowUpRight /></span></div>
-              <div className="ghSelectedCaseDisplay">
-                <Image src="/ghoulhouse-site-proof.png" alt="Kuvakaappaus GhoulHousen aiemmin julkaistusta ghoulhouse.fi-etusivusta." width={1440} height={900} sizes="(max-width: 767px) 100vw, 50vw" className="ghSelectedScreenshot" />
-              </div>
-              <div className="ghSelectedCaseFoot"><strong>GhoulHousen julkaistu verkkosivusto</strong><span>Oma sivusto — ei asiakasreferenssi. Kuvakaappaus aiemmasta versiosta.</span></div>
-            </a>
-          </div>
-        </section>
-
-        <section className="ghProcess ghSection" id="toiminta" aria-labelledby="process-title">
-          <div className="ghShell">
-            <div className="ghSectionIntro"><p className="ghEyebrow">Growth Pilot / toimitus</p><h2 id="process-title">Kartoituksesta toteutukseen.</h2></div>
-            <ol className="ghSteps">
-              {steps.map(([title, copy], i) => <li key={title}><div className="ghStepTop"><span>{String(i + 1).padStart(2, '0')}</span>{i < 3 && <span aria-hidden="true">→</span>}</div><h3>{title}</h3><p>{copy}</p></li>)}
-            </ol>
-          </div>
-        </section>
-
-        <section className="ghProofGridSection ghSection ghArtRoutesSection" id="referenssit" aria-labelledby="proof-grid-title">
-
-          <div className="ghShell ghArtRoutesLayout">
-            <div className="ghSectionIntro">
-              <p className="ghEyebrow">03 / TOIMIALAT JA KANAVAT</p>
-              <h2 id="proof-grid-title">Jokaisella työllä<br />on tarinansa.</h2>
-              <p>Rakennusalan ja LVI-yritysten työstä syntyy sisältöä. Näin näytämme osaamisen eri palveluissa ja kanavissa — ilman keksittyjä asiakastuloksia.</p>
-              <a className="ghTextLink ghSectionLink" href="/referenssit">Omat työt ja toteutusesimerkit <span aria-hidden="true"><ArrowUpRight /></span></a>
-            </div>
-            <nav className="ghArtRouteList" aria-label="Toimialojen ja kanavien palvelusivut">
-              {editorialRoutes.map(([number,title,body,url]) => (
-                <a key={url} className="ghArtRoute" href={url}>
-                  <span className="ghArtRouteIndex">{number} / 03</span>
-                  <span className="ghArtRouteMain"><strong>{title}</strong><small>{body}</small></span>
-                  <span className="ghArtRouteArrow" aria-hidden="true"><ArrowUpRight /></span>
-                </a>
-              ))}
-            </nav>
-          </div>
-        </section>
-
-        <section className="ghResources ghSection" id="resurssit" aria-labelledby="resources-title">
-          <div className="ghShell">
-            <div className="ghSectionIntro"><p className="ghEyebrow">Resurssit / asiantuntijuus</p><h2 id="resources-title">Tietoa ennen päätöstä.</h2><p>Erillisen Social-palvelun hinta ja käytännön opas työmaakuvien hyödyntämiseen. Lisää sisältöä löytyy resurssisivulta.</p></div>
-            <div className="ghGuideList">
-              {guides.slice(0, 2).map(([label, title, copy, href]) => <a className="ghGuideRow" href={href} key={href}><span className="ghEyebrow">{label}</span><span><strong>{title}</strong><small>{copy}</small></span><span className="ghGuideArrow" aria-hidden="true"><ArrowUpRight /></span></a>)}
-            </div>
-            <a className="ghTextLink ghSectionLink" href="/resurssit">Kaikki resurssit <span aria-hidden="true"><ArrowUpRight /></span></a>
-          </div>
-        </section>
-
-        <section className="ghFounder ghSection" id="yritys" aria-labelledby="founder-title">
-          <div className="ghShell ghFounderGrid">
-            <div className="ghFounderIdentity"><Image className="ghFounderPortrait" src="/hanna-nyholm-portrait.webp" alt="Hanna Nyholm, GhoulHouse Oy:n yrittäjä" width={960} height={1200} sizes="(max-width: 767px) 90vw, 420px" /><p>GhoulHouse Oy<br /><span>Helsinki · suora yhteys Hannaan</span></p></div>
-            <div className="ghSectionIntro"><p className="ghEyebrow">04 / GhoulHouse</p><h2 id="founder-title">HANNA NYHOLM.<br />GHOULHOUSE.</h2><p>Hanna Nyholm on GhoulHouse Oy:n yrittäjä ja yhteyshenkilö. Hän vastaa projektin aloituksesta ja työn etenemisen yhteensovittamisesta. Sovimme tehtävät, materiaalit ja hyväksynnät ennen toteutusta.</p><a className="ghTextLink" href={`mailto:${siteConfig.company.contactEmail}`}>{siteConfig.company.contactEmail} <span aria-hidden="true"><ArrowUpRight /></span></a><a className="ghTextLink" href="https://fi.linkedin.com/in/hanna-nyholm-1b5213434" target="_blank" rel="noopener noreferrer">Hanna LinkedInissä <span aria-hidden="true"><ArrowUpRight /></span></a></div>
-          </div>
-        </section>
-
-        <section className="ghContact ghSection" id="yhteys" aria-labelledby="contact-title">
-          <div className="ghShell ghContactGrid">
-            <div className="ghSectionIntro"><p className="ghEyebrow">05 / Yhteys</p><h2 id="contact-title">ON AIKA<br />NÄKYÄ.</h2><p>{params.intent === 'photos' ? 'Pyydä kaksi maksutonta sisältöesimerkkiä. Käymme materiaalinne läpi ja sovimme kahden työkuvan toimitustavan vastausviestissä.' : 'Kerro yrityksestäsi ja siitä, mitä haluat parantaa. Palaamme asiaan ehdotuksella sopivasta seuraavasta askeleesta.'}</p><p className="ghContactNote">Ei sitoumusta yhteydenotosta.</p></div>
-            <div className="ghForm">{leadError && <div className="ghServerFormError" role="alert" aria-live="assertive"><strong>Lomaketta ei lähetetty.</strong><p>{leadError}</p></div>}<LeadForm mode={params.intent === 'photos' ? 'social' : 'proposal'} defaultService={selectedService} /></div>
-          </div>
-        </section>
-      </main>
-      <LiquidGlassFooter home />
-    </div>
-  );
+export const metadata = studioMeta('Luova tuotanto. Selkeä suunta.', 'GhoulHouse Studio auttaa yrityksiä rakentamaan tunnistettavan brändin, laadukkaita sisältöjä ja digitaalisia kokemuksia.', '/');
+export default function Home() {
+  return <main className="st-main" id="main">
+    <section className="st-hero" id="top"><div className="st-shell st-hero-grid">
+      <div className="st-hero-copy">
+        <p className="st-label st-hero-kicker">Luova studio · Helsinki</p>
+        <h1>Luova tuotanto.<br/><em>Selkeä suunta.</em></h1>
+        <p className="st-lead">Rakennamme tunnistettavia brändejä, laadukkaita sisältöjä ja digitaalisia kokemuksia yrityksille, jotka haluavat tehdä hyvän työn näkyväksi.</p>
+        <div className="st-actions"><Btn/><Btn href="/tyot" secondary>Tutustu töihimme</Btn></div>
+      </div>
+      <figure className="st-hero-visual"><div className="st-hero-image"><Image src="/worksite-concept-v3.webp" alt="Rakennustyömaa-aiheinen konseptikuva, luonnonvalo ja materiaalien yksityiskohdat" fill sizes="(max-width: 760px) 100vw, 46vw" priority/><div className="st-hero-image-caption"><span>Hyvä työ pitää näkyä.</span><span>Konseptikuva</span></div></div><figcaption>Luovan sisällön lähtöaineiston esimerkki — ei asiakastyö.</figcaption></figure>
+    </div></section>
+    <div className="st-proof-rail"><div className="st-shell"><span>Yksi kumppani.</span><span>Brändi ja sisältö</span><span>Digitaaliset kokemukset</span><span>Mitattava tekeminen</span></div></div>
+    <span id="referenssit"/><span id="konseptit"/><span id="esimerkit"/><section className="st-section" id="tyot"><div className="st-shell"><Reveal><SectionHead label="Valitut työt" title="Näytä mitä teet."><Link className="st-link" href="/tyot">Kaikki työt ↗</Link></SectionHead></Reveal><ProjectGrid/></div></section>
+    <section className="st-section st-dark" id="palvelut"><div className="st-shell"><Reveal><SectionHead label="Mitä teemme" title="Luovuus, jolla on tarkoitus."><p>Suunnittelu, sisältö ja digitaalinen tuotanto muodostavat yhtenäisen kokonaisuuden.</p></SectionHead></Reveal><ServiceExplorer/><div className="st-section-end"><Btn href="/palvelut" secondary>Kaikki palvelut</Btn></div></div></section>
+    <section className="st-section st-bone" id="yritys"><div className="st-shell st-split st-studio-split"><div><p className="st-label">Yksi yritys. Kaksi osaamista.</p><h2>Studio tekee.<br/>Growth rakentaa kysyntää.</h2><p className="st-lead">GhoulHouse Studio tekee sovitut luovat materiaalit. Growth by GhoulHouse tuo rinnalle signaaleihin perustuvan B2B-asiakashankinnan.</p><div className="st-actions"><Btn href="/studio" secondary>Tutustu studioon</Btn><Link className="st-link" href="/growth-pilot">Growth by GhoulHouse ↗</Link></div></div><div className="st-brand-panel"><Image src="/studio-brand-mark.svg" alt="GhoulHousen tunnus" width={144} height={144}/><div><h3>GhoulHouse Studio</h3><span>Luova tuotanto</span></div><div><h3>Growth by GhoulHouse</h3><span>Asiakashankinta</span></div></div></div></section>
+    <Process/>
+    <section className="st-section st-dark"><div className="st-shell st-cta-grid"><div><p className="st-label">Palvelumalli</p><h2>Selkeä kokonaisuus yrityksesi tarpeeseen.</h2></div><div><p className="st-lead">Tutustu Studio Core-, Growth Pilot- ja yhdistelmäpaketin suunniteltuun sisältöön. Hinnasto tässä esikatselussa odottaa julkaisuvalmiuden hyväksyntää.</p><Btn href="/hinnasto">Vertaa paketteja</Btn></div></div></section>
+    <section className="st-section" id="resurssit"><div className="st-shell"><Reveal><SectionHead label="Journal" title="Ajatuksia tekemisen taustalta."><Link className="st-link" href="/journal">Kaikki artikkelit ↗</Link></SectionHead></Reveal><JournalGrid/></div></section>
+    <ContactCTA/>
+  </main>;
 }

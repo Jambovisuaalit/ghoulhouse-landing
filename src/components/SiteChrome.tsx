@@ -1,5 +1,6 @@
 'use client';
 
+import { StudioChrome } from '@/components/studio/StudioChrome';
 import MotionOverlayMenu from '@/components/MotionOverlayMenu';
 
 import ArrowUpRight from '@/components/ArrowUpRight';
@@ -16,7 +17,8 @@ import LiquidGlassFooter from '@/components/LiquidGlassFooter';
  */
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (!pathname || pathname === '/' || pathname === '/growth-pilot') return <>{children}</>;
+  if (!pathname) return <>{children}</>;
+  if (pathname === '/' || ['/palvelut','/tyot','/studio','/hinnasto','/growth-pilot','/journal','/yhteys','/evasteet'].some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'))) return <StudioChrome>{children}</StudioChrome>;
   const inquiryCta = getInquiryCta(pathname);
 
 

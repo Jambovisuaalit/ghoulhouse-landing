@@ -3,6 +3,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const link = 'plink_1UqzvoFYPWiG45DiMkTf7k6b';
 export async function POST(req: Request) {
+  if (process.env.VERCEL_ENV === 'preview') return Response.json({ok:false,code:'preview_disabled'},{status:503,headers:{'Cache-Control':'no-store'}});
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
   if (!secret) return new Response('Not configured', {status:503});
   const raw = await req.text();

@@ -1,15 +1,2 @@
-import Link from 'next/link';
-
-export default function NotFound() {
-  return (
-    <div className="min-h-screen bg-white flex items-center justify-center">
-      <div className="text-center px-4">
-        <h1 className="text-6xl font-bold text-ink mb-4">404</h1>
-        <p className="text-xl text-ink mb-8">Sivua ei löytynyt</p>
-        <Link href="/" className="btn btn-primary">
-          Takaisin etusivulle
-        </Link>
-      </div>
-    </div>
-  );
-}
+import { Btn, PageIntro } from '@/components/studio/StudioSections';
+export default function NotFound() { return <div className="gh-studio"><main className="st-main"><PageIntro label="404" title="Sivua ei löytynyt." description="Osoite on saattanut muuttua. Siirry etusivulle tai tutustu palveluihin."><div className="st-actions"><Btn href="/">Etusivulle</Btn><Btn secondary href="/palvelut">Palvelut</Btn></div></PageIntro></main></div>; }
