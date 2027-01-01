@@ -26,7 +26,10 @@ function redirect(request: NextRequest, destination: string) {
 }
 
 /** All lead errors return to the existing contact section. */
+function isStudio(request: NextRequest) { return request.nextUrl.pathname === '/api/studio/leads'; }
+
 function leadFailureRedirect(request: NextRequest, code: string, intent?: unknown, service?: unknown) {
+  if (isStudio(request)) return redirect(request, `/studio?lead=${encodeURIComponent(code)}#yhteys`);
   const params = new URLSearchParams({ lead: code });
   if (intent === 'photos') params.set('intent', 'photos');
   if (service === 'websites' || service === 'social' || service === 'seo') params.set('service', service);
@@ -98,6 +101,8 @@ async function readBody(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const studio = isStudio(request);
+  if (studio && process.env.STUDIO_LEADS_ENABLED !== 'true') return json({ ok: false, code: 'studio_unavailable' }, 503);
   if (isCrossSiteRequest(request)) {
     return json({ ok: false, code: 'cross_site_request' }, 403);
   }
@@ -124,10 +129,10 @@ export async function POST(request: NextRequest) {
   }
 
   if (typeof parsed.body.fax === 'string' && parsed.body.fax.trim()) {
-    return parsed.htmlForm ? redirect(request, '/kiitos') : json({ ok: true }, 201);
+    return parsed.htmlForm ? redirect(request, studio ? '/studio?lead=received#yhteys' : '/kiitos') : json({ ok: true }, 201);
   }
 
-  const validation = validateLead(parsed.body);
+  const validation = validateLead(studio ? { ...parsed.body, intent: 'booking' } : parsed.body);
 
   if (!validation.ok || !validation.data) {
     if (parsed.htmlForm) {
@@ -148,11 +153,12 @@ export async function POST(request: NextRequest) {
     await storeLead(
       validation.data,
       getClientRateKey(request),
-      request.headers.get('x-vercel-oidc-token')
+      request.headers.get('x-vercel-oidc-token'),
+      studio ? 'ghoulhouse_studio' : undefined
     );
 
     if (parsed.htmlForm) {
-      return redirect(request, confirmationPath(validation.data.intent, validation.data.service));
+      return redirect(request, studio ? '/studio?lead=received#yhteys' : confirmationPath(validation.data.intent, validation.data.service));
     }
 
     return json({ ok: true }, 201);

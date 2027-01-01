@@ -16,7 +16,8 @@ const services = [
   { title: 'Sisällöntuotanto', description: 'Yrityksen viestiä tukevat visuaaliset ja digitaaliset sisällöt.' },
 ];
 
-export default function StudioPage() {
+export default async function StudioPage({ searchParams }: { searchParams: Promise<{ lead?: string }> }) {
+  const { lead } = await searchParams;
   return (
     <div className={styles.studio}>
       <a className={styles.skip} href="#studio-main">Siirry pääsisältöön</a>
@@ -50,7 +51,27 @@ export default function StudioPage() {
       <section id="yhteys" className={styles.contact} aria-labelledby="studio-contact">
         <h2 id="studio-contact">Tehdään työsi näkyväksi.</h2>
         <p>Ota yhteyttä ja kerro, mitä haluat toteuttaa.</p>
-        <a className={styles.cta} href="/#yhteys">Avaa yhteydenottolomake</a>
+        {process.env.STUDIO_LEADS_ENABLED === 'true' ? (
+          <form action="/api/studio/leads" method="post" className={styles.form}>
+            {lead === 'received' && <p role="status" className={styles.status}>Kiitos! Yhteydenottopyyntösi on vastaanotettu.</p>}
+            {lead && lead !== 'received' && <p role="alert" className={styles.status}>Lähetys ei onnistunut. Tarkista tiedot tai yritä myöhemmin.</p>}
+            <label htmlFor="studio-service">Mistä olet kiinnostunut? *</label>
+            <select id="studio-service" name="service" required defaultValue=""><option value="" disabled>Valitse palvelu</option><option value="websites">Verkkosivustot</option><option value="social">Visuaalinen suunnittelu ja sisällöt</option><option value="seo">Verkkosivujen näkyvyys / SEO</option></select>
+            <label htmlFor="studio-company">Yritys *</label>
+            <input id="studio-company" name="company" required maxLength={120} autoComplete="organization"/>
+            <label htmlFor="studio-name">Nimi *</label>
+            <input id="studio-name" name="name" required maxLength={120} autoComplete="name"/>
+            <label htmlFor="studio-email">Sähköposti *</label>
+            <input id="studio-email" name="email" type="email" required maxLength={254} autoComplete="email"/>
+            <label htmlFor="studio-profile">Verkkosivu (valinnainen; SEO-arviossa pakollinen)</label>
+            <input id="studio-profile" name="profile" maxLength={300} autoComplete="url"/>
+            <label htmlFor="studio-message">Kerro projektistasi (valinnainen)</label>
+            <textarea id="studio-message" name="message" rows={5} maxLength={1200}/>
+            <div className={styles.trap} aria-hidden="true"><label htmlFor="studio-fax">Jätä tyhjäksi</label><input id="studio-fax" name="fax" tabIndex={-1} autoComplete="off"/></div>
+            <p>Tähdellä merkityt kentät ovat pakollisia. Käsittelemme tiedot yhteydenottopyyntösi hoitamiseksi. <a href="/tietosuoja">Tietosuoja</a>.</p>
+            <button type="submit" className={styles.cta}>Lähetä yhteydenottopyyntö</button>
+          </form>
+        ) : <a className={styles.cta} href="mailto:hello@ghoulhouse.fi">Ota yhteyttä sähköpostilla</a>}
       </section>
       </main>
       <div id="gh-consent-inflow" className="ghConsentSlot" />

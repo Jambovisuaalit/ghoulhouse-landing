@@ -89,7 +89,8 @@ export async function checkLeadStorageHealth(workloadToken: string | null | unde
 export async function storeLead(
   lead: LeadInput,
   clientRateKey: string,
-  workloadToken: string | null | undefined
+  workloadToken: string | null | undefined,
+  source?: 'ghoulhouse_studio'
 ) {
   const url = getTrustedIngestUrl();
   const token = requireWorkloadToken(workloadToken);
@@ -108,6 +109,7 @@ export async function storeLead(
         accept: 'application/json',
         'content-type': 'application/json',
         'x-gh-client-key': clientRateKey,
+        ...(source === 'ghoulhouse_studio' ? { 'x-gh-lead-source': source } : {}),
       },
       body: JSON.stringify(lead),
       cache: 'no-store',
