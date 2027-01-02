@@ -29,7 +29,7 @@ export default function StudioHeader() {
   }
 
   const links = (onClick?: () => void) => studioNavigation.map(({ href, label }) => (
-    <a key={href} href={href} aria-current={pathname?.replace(/\/$/, '') === href ? 'page' : undefined} onClick={onClick}>{label}</a>
+    <a key={href} href={href} aria-current={pathname?.replace(/\/$/, '') === href ? 'page' : href === '/studio/work' && pathname?.startsWith('/studio/work/') ? 'location' : undefined} onClick={onClick}>{label}</a>
   ));
 
   return (

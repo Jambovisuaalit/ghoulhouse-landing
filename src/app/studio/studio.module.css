@@ -128,3 +128,34 @@
   .footer nav{gap:10px 18px}
 }
 @media (prefers-reduced-motion:reduce){.studio *,.studio *::before,.studio *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Portfolio: verified content only; editorial grid and keyboard-operable controls. */
+.portfolioEmpty {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--studio-gap);border-block:1px solid var(--studio-ink);padding-block:clamp(28px,5vw,68px);align-items:end}
+.portfolioEmpty p {margin-top:16px;max-width:43ch}
+.portfolioEmpty .secondary {margin-top:24px}
+.caseFilters {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.caseFilters button {min-height:44px;padding:8px 16px;border:1px solid var(--studio-ink);color:var(--studio-ink);background:var(--studio-ghost);font-weight:600;line-height:1.35}
+.caseFilters button[aria-pressed=true] {background:var(--studio-ink);color:var(--studio-white)}
+.caseCount {font-size:14px;margin-bottom:18px!important}
+.caseGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--studio-gap);margin-top:32px}
+.caseCard {min-width:0;display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--studio-ink);padding-block:20px}
+.caseCard h3 {font-size:clamp(25px,3vw,44px);overflow-wrap:anywhere}
+.caseCard .textLink {margin-top:auto}
+.caseFigure {min-width:0}
+.caseFigure img {display:block;width:100%;height:auto;object-fit:contain}
+.caseFigure figcaption {font-size:14px;padding-block:10px;border-bottom:1px solid var(--studio-ink)}
+.caseBack {padding-top:24px}
+.caseBack a {min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+.caseDetail {display:grid;gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.caseDetail > div {border-top:1px solid var(--studio-ink);padding-top:24px}
+.caseDetail > div:not(:first-child) p {margin-top:16px}
+.caseGallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--studio-gap);margin-top:32px}
+.caseGallery figure:first-child {grid-column:1/-1}
+.studio h1,.studio h2,.studio h3 {hyphens:auto;overflow-wrap:anywhere}
+.display {line-height:1.03!important}
+.menu {overflow-y:auto}
+.menuLinks a {overflow-wrap:anywhere;line-height:1.08}
+@media (max-width:760px) {
+  .portfolioEmpty,.caseGrid,.caseDetail,.caseGallery {grid-template-columns:minmax(0,1fr)}
+  .caseGallery figure:first-child {grid-column:auto}
+}
+@media (max-width:480px) {.menuInner {gap:24px}.menuLinks a {font-size:clamp(26px,8vw,42px);padding:15px 0}.menuTop .brand {white-space:normal}}

@@ -1,6 +1,7 @@
 export const studioNavigation = [
   { href: '/studio', label: 'Etusivu' },
   { href: '/studio/services', label: 'Palvelut' },
+  { href: '/studio/work', label: 'Projektit' },
   { href: '/studio/about', label: 'Studio' },
   { href: '/studio/contact', label: 'Yhteys' },
 ] as const;

@@ -19,7 +19,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
     <footer className={styles.footer} data-studio-footer>
       <div className={styles.shell + ' ' + styles.footerInner}>
         <div><a className={styles.brand} href="/studio">GhoulHouse Studio</a><p>GhoulHouse Oy</p></div>
-        <nav aria-label="Studio-alatunniste"><a href="/studio/services">Palvelut</a><a href="/studio/about">Studio</a><a href="/studio/contact">Yhteys</a><a href="/studio/contact#tietosuoja">Tietosuoja tässä esikatselussa</a></nav>
+        <nav aria-label="Studio-alatunniste"><a href="/studio/services">Palvelut</a><a href="/studio/work">Projektit</a><a href="/studio/about">Studio</a><a href="/studio/contact">Yhteys</a><a href="/studio/contact#tietosuoja">Tietosuoja tässä esikatselussa</a></nav>
       </div>
     </footer>
   </div>;

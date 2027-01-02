@@ -13,7 +13,7 @@ export default function StudioPage() {
     <section className={styles.hero} aria-labelledby="studio-title">
       <div className={styles.shell}>
         <div className={styles.heroTitle}>
-          <h1 id="studio-title" className={styles.display}><span>Luovaa työtä.</span><span>Selkeää</span><span>tarkoitusta.</span></h1>
+          <h1 id="studio-title" className={styles.display}><span>Luovaa työtä. </span><span>Selkeää </span><span>tarkoitusta.</span></h1>
           <div className={styles.heroAccent} aria-hidden="true"><span/><span/><span/></div>
         </div>
         <div className={styles.heroBottom}>
@@ -33,6 +33,9 @@ export default function StudioPage() {
           <DirectionalCTA href="/studio/about" secondary>Tutustu Studioon</DirectionalCTA>
         </div>
       </div>
+    </section>
+    <section className={styles.section + " " + styles.bone} aria-labelledby="studio-work">
+      <div className={styles.shell + " " + styles.contactGrid}><h2 id="studio-work">Valitut työt.</h2><div><p>Tutustu projektisivustoon ja hyväksyttyihin asiakastöihin, kun ne ovat julkaistavissa.</p><DirectionalCTA href="/studio/work" secondary>Katso projektit</DirectionalCTA></div></div>
     </section>
     <Process />
     <ContactCTA />
