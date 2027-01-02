@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "revision": "owner-prices-2027-01-02-v1",
+  "currency": "EUR",
+  "taxPresentation": "excluding-vat",
+  "billingPeriod": "month",
+  "authority": "owner-confirmed-price-projection-not-an-OS-release",
+  "osCatalogId": null,
+  "osCatalogVersion": null,
+  "products": [
+    {
+      "code": "STUDIO_CORE",
+      "name": "Studio Core",
+      "monthlyNetCents": 99000,
+      "costCenters": [
+        "01_Studio"
+      ],
+      "minimumMonths": 3,
+      "osProductId": null
+    },
+    {
+      "code": "GROWTH_PILOT",
+      "name": "Growth Pilot",
+      "monthlyNetCents": 150000,
+      "costCenters": [
+        "02_Growth"
+      ],
+      "minimumMonths": null,
+      "osProductId": null
+    },
+    {
+      "code": "STUDIO_GROWTH",
+      "name": "Studio + Growth",
+      "monthlyNetCents": 249000,
+      "costCenters": [
+        "01_Studio",
+        "02_Growth"
+      ],
+      "minimumMonths": null,
+      "costAllocation": null,
+      "osProductId": null
+    }
+  ]
+}

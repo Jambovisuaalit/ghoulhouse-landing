@@ -1,13 +1,18 @@
+import StudioInquiryForm from '@/components/StudioInquiryForm';
+import BookingCTA from '@/components/BookingCTA';
+import { monthlyPrice } from '@/commercial/catalog';
 import type { Metadata } from 'next';
 import styles from './studio.module.css';
+import { cookies } from 'next/headers';
+import { studioReceiptStatus, studioProductionReady, STUDIO_RECEIPT_COOKIE } from '@/lib/studio-receipt';
 
 export const metadata: Metadata = {
   title: 'GhoulHouse Studio',
   description: 'Visuaalista suunnittelua, verkkosivustoja ja sisältöjä yrityksille.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/studio' },
-  openGraph: null,
-  twitter: null,
+  openGraph: { title: 'GhoulHouse Studio', description: 'Visuaalista suunnittelua, verkkosivustoja ja sisältöjä yrityksille.', url: 'https://ghoulhouse.fi/studio', siteName: 'GhoulHouse', locale: 'fi_FI', type: 'website', images: [{ url: 'https://ghoulhouse.fi/studio/opengraph-image', width: 1200, height: 630, alt: 'GhoulHouse Studio — Hyvä työ pitää näkyä.' }] },
+  twitter: { card: 'summary_large_image', title: 'GhoulHouse Studio', images: ['https://ghoulhouse.fi/studio/opengraph-image'] },
 };
 
 const services = [
@@ -16,7 +21,10 @@ const services = [
   { title: 'Sisällöntuotanto', description: 'Yrityksen viestiä tukevat visuaaliset ja digitaaliset sisällöt.' },
 ];
 
-export default function StudioPage() {
+export default async function StudioPage({ searchParams }: { searchParams: Promise<{ lead?: string }> }) {
+  const { lead } = await searchParams;
+  const status = studioReceiptStatus((await cookies()).get(STUDIO_RECEIPT_COOKIE)?.value);
+  const preview = process.env.VERCEL_ENV !== 'production';
   return (
     <div className={styles.studio}>
       <a className={styles.skip} href="#studio-main">Siirry pääsisältöön</a>
@@ -29,7 +37,7 @@ export default function StudioPage() {
         <p className={styles.eyebrow}>GhoulHouse Studio</p>
         <h1 id="studio-title">Hyvä työ pitää näkyä.</h1>
         <p className={styles.intro}>Visuaalista suunnittelua, verkkosivustoja ja sisältöjä yrityksille, jotka haluavat erottua selkeästi.</p>
-        <a className={styles.cta} href="#yhteys">Keskustellaan projektistasi</a>
+        <BookingCTA productCode="STUDIO_CORE" label="Keskustellaan projektistasi" />
       </section>
       <section id="palvelut" className={styles.section} aria-labelledby="studio-services">
         <h2 id="studio-services">Mitä teemme.</h2>
@@ -43,6 +51,13 @@ export default function StudioPage() {
           ))}
         </div>
       </section>
+      <section className={styles.section} aria-labelledby="studio-core-title">
+        <p className={styles.eyebrow}>Studio / Palvelukokonaisuus</p>
+        <h2 id="studio-core-title">Studio Core</h2>
+        <p className={styles.price}>{monthlyPrice('STUDIO_CORE')} € / kk + ALV</p>
+        <p>Vähintään 3 kuukautta. Tarkka toimitussisältö, vastuut ja aikataulu vahvistetaan kirjallisesti ennen aloitusta. Ei tulostakuuta.</p>
+        <BookingCTA productCode="STUDIO_CORE" label="Keskustellaan Studio Coresta" />
+      </section>
       <section id="prosessi" className={styles.section} aria-labelledby="studio-process">
         <h2 id="studio-process">Ideasta toteutukseen.</h2>
         <ol className={styles.process}><li><strong>Kartoitus</strong><p>Määritämme tavoitteet ja tarpeet.</p></li><li><strong>Suunnittelu</strong><p>Sovimme sisällön, laajuuden ja aikataulun.</p></li><li><strong>Toteutus</strong><p>Viimeistelemme sovitun kokonaisuuden yhdessä.</p></li></ol>
@@ -50,7 +65,9 @@ export default function StudioPage() {
       <section id="yhteys" className={styles.contact} aria-labelledby="studio-contact">
         <h2 id="studio-contact">Tehdään työsi näkyväksi.</h2>
         <p>Ota yhteyttä ja kerro, mitä haluat toteuttaa.</p>
-        <a className={styles.cta} href="/#yhteys">Avaa yhteydenottolomake</a>
+        {(preview || studioProductionReady()) ? (
+          <StudioInquiryForm lead={lead} status={status} preview={preview} />
+        ) : <a className={styles.cta} href="mailto:hello@ghoulhouse.fi">Ota yhteyttä sähköpostilla</a>}
       </section>
       </main>
       <div id="gh-consent-inflow" className="ghConsentSlot" />

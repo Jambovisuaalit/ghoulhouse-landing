@@ -134,10 +134,13 @@ Deno.serve(async (req: Request) => {
     return json({ ok: false, code: "storage_unavailable" }, 503);
   }
 
+  const source = req.headers.get("x-gh-lead-source");
+  if (source !== null && source !== "ghoulhouse_studio") return json({ ok: false, code: "invalid_source" }, 400);
+  const rpc = source === "ghoulhouse_studio" ? "submit_ghoulhouse_studio_lead_v1" : "submit_ghoulhouse_lead_v4";
   let response: Response;
 
   try {
-    response = await fetch(`${supabaseUrl}/rest/v1/rpc/submit_ghoulhouse_lead_v4`, {
+    response = await fetch(`${supabaseUrl}/rest/v1/rpc/${rpc}`, {
       method: "POST",
       headers: {
         apikey: secretKey,

@@ -16,7 +16,7 @@ import LiquidGlassFooter from '@/components/LiquidGlassFooter';
  */
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  if (!pathname || pathname === '/' || pathname === '/growth-pilot' || pathname === '/studio') return <>{children}</>;
+  if (!pathname || pathname === '/' || pathname === '/growth-pilot' || pathname === '/studio' || pathname === '/contact') return <>{children}</>;
   const inquiryCta = getInquiryCta(pathname);
 
 
