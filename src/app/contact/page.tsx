@@ -11,7 +11,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
  const valid = selected === 'STUDIO_CORE' || selected === 'GROWTH_PILOT' || selected === 'STUDIO_GROWTH';
  const preview = process.env.VERCEL_ENV !== 'production';
  const status = studioReceiptStatus((await cookies()).get(STUDIO_RECEIPT_COOKIE)?.value);
- return <main className={styles.studio}><h1>Keskustellaan tarpeestasi.</h1><p>Yksi yhteydenottopolku. Kartoituspyyntö ei ole kalenterivaraus tai tilaus.</p><BookingCTA productCode={valid ? selected as ProductCode : undefined} showCalendar />
+ return <main className={styles.studio}><h1>Keskustellaan tarpeestasi.</h1><p>Yksi yhteydenottopolku. Kartoituspyyntö ei ole kalenterivaraus tai tilaus.</p>{selected !== 'GROWTH_PILOT' && selected !== 'STUDIO_GROWTH' && <BookingCTA productCode={valid ? selected as ProductCode : undefined} showCalendar />}
  {selected && !valid && <p role="status">Palveluvalintaa ei tunnistettu. Valitse palvelu lomakkeella.</p>}
  {valid && <p>Kiinnostuksesi: {product(selected as ProductCode).name} · {monthlyPrice(selected as ProductCode)} € / kk + ALV. Palvelusisältö ja sopimusehdot vahvistetaan erikseen.</p>}
  {selected === 'GROWTH_PILOT' || selected === 'STUDIO_GROWTH' ? <p>Growth-kartoitus käsitellään erillisellä Growth-sivustolla. Sen tuotantokytkentä ja yhteinen OS-kohdistus odottavat käyttöönottoa. Tätä valintaa ei lähetetä Studion kustannuspaikalle.</p> : (preview || studioProductionReady()) ? <><h2>Studio-kartoituspyyntö</h2><StudioInquiryForm preview={preview} status={status} /></> : <p>Studio-lomake ei ole vielä käytössä. Ota yhteys nykyisen sivuston vahvistetun yhteydenottopolun kautta.</p>}

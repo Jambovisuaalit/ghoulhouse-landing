@@ -1,7 +1,7 @@
 import styles from '@/app/studio/studio.module.css';
 export default function StudioInquiryForm({ lead, status, preview, selectedService = '' }: { lead?: string; status: 'preview' | 'received' | null; preview: boolean; selectedService?: string }) {
   return (
-          <form action="/api/studio/leads" method="post" className={styles.form}>
+          <form id="contact-form" action="/api/studio/leads" method="post" className={styles.form}>
             <input type="hidden" name="productCode" value="STUDIO_CORE" />
             {status === 'received' && lead === 'received' && <p role="status" className={styles.status}>Kiitos! Yhteydenottopyyntösi vastaanotto on vahvistettu. Tämä ei ole kalenterivaraus.</p>}
             {status === 'preview' && lead === 'preview' && <p role="status" className={styles.status}>Testitila: tietoja ei lähetetty eikä tallennettu OS:ään. Ei oikeaa yhteydenottopyyntöä.</p>}
