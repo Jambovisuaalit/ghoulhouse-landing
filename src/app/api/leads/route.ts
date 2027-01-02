@@ -106,7 +106,6 @@ async function readBody(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const studio = isStudio(request);
   const preview = process.env.VERCEL_ENV !== 'production';
-  if (!studio && preview) return json({ ok:false,code:'preview_delivery_blocked' },503);
   if (studio && !preview && !studioProductionReady()) return json({ ok: false, code: 'studio_unavailable' }, 503);
   if (isCrossSiteRequest(request)) {
     return json({ ok: false, code: 'cross_site_request' }, 403);
@@ -162,6 +161,9 @@ export async function POST(request: NextRequest) {
     response.cookies.set(STUDIO_RECEIPT_COOKIE, 'preview', { httpOnly: true, secure: process.env.NODE_ENV === 'production' && request.nextUrl.protocol === 'https:', sameSite: 'strict', path: '/studio', maxAge: 600 });
     return response;
   }
+
+  // Keep input validation and honeypot protections intact; non-production can never persist a generic request.
+  if (!studio && preview) return json({ ok:false,code:'preview_delivery_blocked' },503);
 
   try {
     const receiptId = await storeLead(
