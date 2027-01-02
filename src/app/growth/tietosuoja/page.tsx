@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: 'Tietosuoja',
   description: 'Growth by GhoulHouse -sivuston ja kartoituspyyntöjen tietosuojakäsittely.',
   robots: { index: false, follow: false },
+  alternates: { canonical: '/tietosuoja' },
 };
 
 export default function Privacy() {

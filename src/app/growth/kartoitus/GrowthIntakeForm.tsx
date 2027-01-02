@@ -27,7 +27,7 @@ export default function GrowthIntakeForm() {
         body: JSON.stringify(body),
       });
       if (response.ok) {
-        window.location.assign('/kiitos');
+        window.location.assign('/growth/kiitos');
         return;
       }
       const payload = await response.json().catch(() => ({}));

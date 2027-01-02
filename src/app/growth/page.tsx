@@ -5,6 +5,7 @@ import styles from './growth.module.css';
 export const metadata: Metadata = {
   title: 'B2B-uusasiakashankinta',
   description: 'Rakennetaan B2B-myynnille näkyvä prosessi ostosignaalista kvalifioituun tapaamiseen.',
+  alternates: { canonical: '/' },
 };
 
 const steps = [
@@ -25,8 +26,8 @@ export default function GrowthHome() {
           <h1>Kasvu alkaa oikeista keskusteluista.</h1>
           <p className={styles.lead}>Growth yhdistää ostosignaalit, personoidun yhteydenoton, kvalifioinnin ja viikkoseurannan yhdeksi näkyväksi myyntiprosessiksi.</p>
           <div className={styles.actions}>
-            <Link className={`${styles.button} ${styles.buttonSignal}`} href="/kartoitus">Pyydä maksuton kartoitus <span aria-hidden="true">↗</span></Link>
-            <Link className={`${styles.button} ${styles.buttonGhost}`} href="/hinnoittelu">Katso hinnat</Link>
+            <Link className={`${styles.button} ${styles.buttonSignal}`} href="/growth/kartoitus">Pyydä maksuton kartoitus <span aria-hidden="true">↗</span></Link>
+            <Link className={`${styles.button} ${styles.buttonGhost}`} href="/growth/hinnoittelu">Katso hinnat</Link>
           </div>
         </div>
         <aside className={styles.proofBox} aria-label="Prosessin kuvaus">
@@ -55,8 +56,8 @@ export default function GrowthHome() {
         <h2>Toiminta ja tulos erotellaan.</h2>
         <p className={styles.lead}>Viikkoraportti näyttää, mitä tehtiin, mitä vastauksia syntyi, mitkä tapaamiset kvalifioitiin ja mikä seuraava muutos tehdään.</p>
         <div className={styles.actions}>
-          <Link className={`${styles.button} ${styles.buttonSignal}`} href="/raportointi">Tutustu raportointiin</Link>
-          <Link className={`${styles.button} ${styles.buttonGhost}`} href="/roi-laskuri">Laske ROI</Link>
+          <Link className={`${styles.button} ${styles.buttonSignal}`} href="/growth/raportointi">Tutustu raportointiin</Link>
+          <Link className={`${styles.button} ${styles.buttonGhost}`} href="/growth/roi-laskuri">Laske ROI</Link>
         </div>
       </section>
     </>

@@ -8,7 +8,6 @@ export const metadata: Metadata = {
     template: '%s | Growth by GhoulHouse',
   },
   metadataBase: new URL('https://growth.ghoulhouse.fi'),
-  alternates: { canonical: '/' },
   robots: { index: false, follow: false, nocache: true },
 };
 

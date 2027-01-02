@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import styles from '../growth.module.css';
 
-export const metadata: Metadata = { title: 'Toimintamalli', description: 'Growth-palvelun kuusivaiheinen B2B-uusasiakashankintamalli.' };
+export const metadata: Metadata = { title: 'Toimintamalli', description: 'Growth-palvelun kuusivaiheinen B2B-uusasiakashankintamalli.', alternates: { canonical: '/toimintamalli' } };
 
 const steps = [
   ['Kartoitus', 'Sovitaan tavoite, kaupallinen tarjous, myyntikapasiteetti, päätösvastuut ja mittarit.'],
@@ -28,8 +28,8 @@ export default function OperatingModel() {
         ))}
       </div>
       <div className={styles.actions}>
-        <Link className={`${styles.button} ${styles.buttonSignal}`} href="/kartoitus">Käynnistä kartoitus</Link>
-        <Link className={`${styles.button} ${styles.buttonGhost}`} href="/raportointi">Näe viikkoraportointi</Link>
+        <Link className={`${styles.button} ${styles.buttonSignal}`} href="/growth/kartoitus">Käynnistä kartoitus</Link>
+        <Link className={`${styles.button} ${styles.buttonGhost}`} href="/growth/raportointi">Näe viikkoraportointi</Link>
       </div>
     </section>
   );

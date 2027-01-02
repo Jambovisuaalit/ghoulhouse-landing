@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import styles from '../growth.module.css';
 import GrowthIntakeForm from './GrowthIntakeForm';
 
-export const metadata: Metadata = { title: 'Markkinointikartoitus', description: 'Pyydä maksuton ja sitoumukseton Growth-markkinointikartoitus.' };
+export const metadata: Metadata = { title: 'Markkinointikartoitus', description: 'Pyydä maksuton ja sitoumukseton Growth-markkinointikartoitus.', alternates: { canonical: '/kartoitus' } };
 
 export default function Assessment() {
   return (

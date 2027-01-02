@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import styles from '../growth.module.css';
 import RoiCalculator from './RoiCalculator';
 
-export const metadata: Metadata = { title: 'ROI-laskuri', description: 'Läpinäkyvä havainnollistus Growth-palvelun kustannuksesta, katevaikutuksesta ja kannattavuusrajoista.' };
+export const metadata: Metadata = { title: 'ROI-laskuri', description: 'Läpinäkyvä havainnollistus Growth-palvelun kustannuksesta, katevaikutuksesta ja kannattavuusrajoista.', alternates: { canonical: '/roi-laskuri' } };
 
 export default function RoiPage() {
   return (

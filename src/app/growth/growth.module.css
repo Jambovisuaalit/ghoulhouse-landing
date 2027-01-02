@@ -22,7 +22,8 @@
 .skip { position:absolute; left:16px; top:-100px; z-index:20; background:var(--ghost); padding:12px; }
 .skip:focus { top:12px; }
 .header { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:24px; border-bottom:1px solid var(--ink); }
-.brand { font-size:1.05rem; font-weight:800; text-decoration:none; letter-spacing:-0.02em; }
+.brand { display:flex; align-items:center; gap:10px; font-size:1.05rem; font-weight:800; text-decoration:none; letter-spacing:-0.02em; }
+.brand img { width:132px; height:auto; }
 .nav { display:flex; gap:22px; align-items:center; }
 .nav a { min-height:44px; display:inline-flex; align-items:center; font-size:.82rem; font-weight:700; text-decoration:none; }
 .navCta { background:var(--ink); color:var(--white)!important; padding:10px 14px; }

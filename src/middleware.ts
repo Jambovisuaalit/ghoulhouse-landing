@@ -13,6 +13,7 @@ export function middleware(request: NextRequest) {
   if (host === 'growth.ghoulhouse.fi') {
     const allowedGrowthPaths = new Set([
       '/',
+      '/growth',
       '/toimintamalli',
       '/palvelut',
       '/hinnoittelu',
@@ -21,14 +22,26 @@ export function middleware(request: NextRequest) {
       '/kartoitus',
       '/tietosuoja',
       '/kiitos',
+      '/growth/toimintamalli',
+      '/growth/palvelut',
+      '/growth/hinnoittelu',
+      '/growth/roi-laskuri',
+      '/growth/raportointi',
+      '/growth/kartoitus',
+      '/growth/tietosuoja',
+      '/growth/kiitos',
     ]);
 
     if (allowedGrowthPaths.has(request.nextUrl.pathname)) {
+      const publicPath = request.nextUrl.pathname.startsWith('/growth/')
+        ? request.nextUrl.pathname.slice('/growth'.length)
+        : request.nextUrl.pathname;
+      const rewritePath =
+        publicPath === '/' || publicPath === '/growth'
+          ? '/growth'
+          : `/growth${publicPath}`;
       const response = NextResponse.rewrite(
-        new URL(
-          `/growth${request.nextUrl.pathname === '/' ? '' : request.nextUrl.pathname}`,
-          request.url
-        )
+        new URL(rewritePath, request.url)
       );
       if (!shouldIndexRequest(requestHost)) {
         response.headers.set(
