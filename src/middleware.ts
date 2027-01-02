@@ -20,7 +20,7 @@ export function middleware(request: NextRequest) {
 
   const response = NextResponse.next();
 
-  if (!shouldIndexRequest(requestHost)) {
+  if (!shouldIndexRequest(requestHost) || request.nextUrl.pathname === '/studio') {
     response.headers.set(
       'X-Robots-Tag',
       'noindex, nofollow, noarchive, noimageindex'

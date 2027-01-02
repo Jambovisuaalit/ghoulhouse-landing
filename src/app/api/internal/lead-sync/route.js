@@ -7,6 +7,7 @@ export const maxDuration = 60;
 export const preferredRegion = 'fra1';
 
 export async function GET(request) {
+  if (process.env.VERCEL_ENV === 'preview' || (process.env.VERCEL_ENV !== 'production' && process.env.STUDIO_PREVIEW_MODE === 'true')) return new Response(null, { status: 404 });
   const secret = process.env.CRON_SECRET;
   const given = Buffer.from(request.headers.get('authorization') || '');
   const expected = Buffer.from('Bearer ' + secret);

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { validateLead } from '@/lib/lead';
 import { storeLead, LeadStorageError } from '@/lib/lead-storage';
 import { confirmationPath } from '@/lib/lead-confirmation';
+import { isStudioPreview, isStudioLive, isStudioReceipt } from '@/lib/studio-preview';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -102,7 +103,8 @@ async function readBody(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const studio = isStudio(request);
-  if (studio && process.env.STUDIO_LEADS_ENABLED !== 'true') return json({ ok: false, code: 'studio_unavailable' }, 503);
+  const studioPreview = studio && isStudioPreview();
+  if (studio && !studioPreview && !isStudioLive()) return json({ ok: false, code: 'studio_unavailable' }, 503);
   if (isCrossSiteRequest(request)) {
     return json({ ok: false, code: 'cross_site_request' }, 403);
   }
@@ -129,7 +131,8 @@ export async function POST(request: NextRequest) {
   }
 
   if (typeof parsed.body.fax === 'string' && parsed.body.fax.trim()) {
-    return parsed.htmlForm ? redirect(request, studio ? '/studio?lead=received#yhteys' : '/kiitos') : json({ ok: true }, 201);
+    if (studio) return parsed.htmlForm ? leadFailureRedirect(request, 'validation') : json({ ok: false, code: 'validation_error' }, 400);
+    return parsed.htmlForm ? redirect(request, '/kiitos') : json({ ok: true }, 201);
   }
 
   const validation = validateLead(studio ? { ...parsed.body, intent: 'booking' } : parsed.body);
@@ -149,18 +152,30 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // A test submission validates the real schema, but never stores, enqueues or sends.
+  if (studioPreview) {
+    return parsed.htmlForm ? redirect(request, '/studio?lead=preview#yhteys') : json({ ok: true, status: 'preview', sent: false, stored: false }, 202);
+  }
+  // The old generic form is deliberately non-delivery in Vercel Preview.
+  if (isStudioPreview()) {
+    return parsed.htmlForm ? leadFailureRedirect(request, 'delivery') : json({ ok: false, code: 'preview_unavailable' }, 503);
+  }
   try {
-    await storeLead(
+    const receipt = await storeLead(
       validation.data,
       getClientRateKey(request),
       request.headers.get('x-vercel-oidc-token'),
       studio ? 'ghoulhouse_studio' : undefined
     );
 
-    if (parsed.htmlForm) {
-      return redirect(request, studio ? '/studio?lead=received#yhteys' : confirmationPath(validation.data.intent, validation.data.service));
+    if (studio) {
+      if (!isStudioReceipt(receipt)) throw new Error('receipt_unverified');
+      // A raw query parameter cannot be trusted as proof of delivery. The JS
+      // client can report success only from this verified response. Native HTML
+      // fallback is intentionally neutral until an approved durable receipt path.
+      return parsed.htmlForm ? redirect(request, '/studio?lead=check#yhteys') : json({ ok: true, status: 'received', receipt }, 201);
     }
-
+    if (parsed.htmlForm) return redirect(request, confirmationPath(validation.data.intent, validation.data.service));
     return json({ ok: true }, 201);
   } catch (error) {
     if (error instanceof LeadStorageError) {

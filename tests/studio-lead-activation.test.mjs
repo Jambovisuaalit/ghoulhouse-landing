@@ -7,25 +7,33 @@ import { loadTs } from './helpers/load-ts.mjs';
 
 test('Studio route pins source, denies disabled form, rejects invalid inputs; generic ignores spoofed source', async () => {
   const prior = process.env.STUDIO_LEADS_ENABLED;
+  const priorEnv = process.env.VERCEL_ENV;
+  const priorRelease = process.env.STUDIO_RELEASE_APPROVED;
   const calls = [];
-  const mocks = {'@/lib/lead-storage': {storeLead: async (...args) => calls.push(args), LeadStorageError: class extends Error {}}};
+  const mocks = {'@/lib/lead-storage': {storeLead: async (...args) => { calls.push(args); return '11111111-1111-4111-8111-111111111111'; }, LeadStorageError: class extends Error {}}};
   const {POST} = loadTs('src/app/api/leads/route.ts',mocks);
   const base = {company:'TESTI - Studio',name:'QA',email:'qa@example.invalid',service:'websites',intent:'photos',source:'forged',cost_center:'02_Growth'};
   const req=(url,body=base)=>new NextRequest('https://ghoulhouse.fi'+url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   try {
+    process.env.VERCEL_ENV='production';
+    delete process.env.STUDIO_RELEASE_APPROVED;
     delete process.env.STUDIO_LEADS_ENABLED;
     assert.equal((await POST(req('/api/studio/leads'))).status,503);
     process.env.STUDIO_LEADS_ENABLED='true';
+    assert.equal((await POST(req('/api/studio/leads'))).status,503);
+    process.env.STUDIO_RELEASE_APPROVED='true';
     assert.equal((await POST(req('/api/studio/leads',{...base,email:'invalid'}))).status,400);
     assert.equal(calls.length,0);
-    assert.equal((await POST(req('/api/studio/leads'))).status,201);
+    const verified=await POST(req('/api/studio/leads'));
+    assert.equal(verified.status,201);
+    assert.equal((await verified.json()).receipt,'11111111-1111-4111-8111-111111111111');
     assert.equal(calls[0][0].intent,'booking');
     assert.equal(calls[0][3],'ghoulhouse_studio');
     assert.equal(calls[0][0].source, undefined);
     assert.equal(calls[0][0].cost_center, undefined);
     assert.equal((await POST(req('/api/leads',{...base,intent:'booking'}))).status,201);
     assert.equal(calls[1][3],undefined);
-  } finally { if(prior===undefined)delete process.env.STUDIO_LEADS_ENABLED; else process.env.STUDIO_LEADS_ENABLED=prior; }
+  } finally { for (const [k,v] of Object.entries({STUDIO_LEADS_ENABLED:prior,VERCEL_ENV:priorEnv,STUDIO_RELEASE_APPROVED:priorRelease})) { if(v===undefined)delete process.env[k]; else process.env[k]=v; }}
 });
 
 test('isolated SQL: one Studio retry, one notification, one receipt, fixed attribution, legacy compatibility', async () => {
@@ -91,4 +99,47 @@ test('trusted Edge restricts Studio routing and preserves old RPC; no external c
     assert.equal((await handler(request())).status,201);
     assert.match(seen[1].url,/submit_ghoulhouse_lead_v4$/);
   } finally {globalThis.Deno=priorDeno;globalThis.fetch=priorFetch;}
+});
+
+test('Studio Preview never stores, even inherited flags, spoofed attribution or old form; native redirect neutral', async () => {
+  const prior = Object.fromEntries(['VERCEL_ENV','STUDIO_PREVIEW_MODE','STUDIO_LEADS_ENABLED','STUDIO_RELEASE_APPROVED'].map(k=>[k,process.env[k]]));
+  let calls=0;
+  const {POST}=loadTs('src/app/api/leads/route.ts',{'@/lib/lead-storage':{storeLead:async()=>{calls++;throw Error('MUST NOT BE CALLED')},LeadStorageError:class extends Error{}}});
+  const base={company:'TESTI - Studio Preview',name:'QA',email:'qa@example.invalid',service:'websites',intent:'booking',source:'forged',cost_center:'02_Growth'};
+  const req=(url,body=base,headers={})=>new NextRequest('https://preview.example.invalid'+url,{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify(body)});
+  try {
+    process.env.VERCEL_ENV='preview';process.env.STUDIO_LEADS_ENABLED='true';process.env.STUDIO_RELEASE_APPROVED='true';process.env.STUDIO_PREVIEW_MODE='true';
+    const result=await POST(req('/api/studio/leads'));assert.equal(result.status,202);
+    assert.deepEqual(await result.json(),{ok:true,status:'preview',sent:false,stored:false});
+    assert.equal((await POST(req('/api/studio/leads',{...base,email:'invalid'}))).status,400);
+    assert.equal((await POST(req('/api/studio/leads',{...base,fax:'bot'}))).status,400);
+    assert.equal((await POST(req('/api/studio/leads',base,{'sec-fetch-site':'cross-site'}))).status,403);
+    assert.equal((await POST(req('/api/leads'))).status,503);
+    const html=await POST(new NextRequest('https://preview.example.invalid/api/studio/leads',{method:'POST',body:new URLSearchParams(base)}));
+    assert.equal(html.status,303);assert.match(html.headers.get('location'),/lead=preview#yhteys$/);
+    assert.equal(calls,0);
+  } finally {for(const [k,v] of Object.entries(prior)){if(v===undefined) delete process.env[k]; else process.env[k]=v;}}
+});
+
+test('Studio browser confirmation requires a receipt and does not trust direct URL flags', async () => {
+  const {isStudioReceipt}=loadTs('src/lib/studio-preview.ts');
+  assert.equal(isStudioReceipt('received'),false);assert.equal(isStudioReceipt(null),false);
+  assert.equal(isStudioReceipt('11111111-1111-4111-8111-111111111111'),true);
+  const page=readFileSync('src/app/studio/page.tsx','utf8');
+  assert.doesNotMatch(page,/lead === 'received'/);
+  const form=readFileSync('src/app/studio/StudioContactForm.tsx','utf8');
+  assert.match(form,/response.status === 201.*status === 'received'/);
+  assert.match(form,/isStudioReceipt\(value.receipt\)/);
+  assert.match(form,/value.sent === false && value.stored === false/);
+  assert.match(form,/Testi valmis. Tietoja ei lähetetty eikä tallennettu/);
+});
+
+test('Studio paper price shown only in review, never production', () => {
+  const prior = Object.fromEntries(['VERCEL_ENV','STUDIO_PREVIEW_MODE'].map(k=>[k,process.env[k]]));
+  const {isStudioPricingReview}=loadTs('src/lib/studio-preview.ts');
+  try {
+    process.env.STUDIO_PREVIEW_MODE='true';delete process.env.VERCEL_ENV;assert.equal(isStudioPricingReview(),true);
+    process.env.VERCEL_ENV='preview';assert.equal(isStudioPricingReview(),true);
+    process.env.VERCEL_ENV='production';assert.equal(isStudioPricingReview(),false);
+  } finally {for(const [k,v] of Object.entries(prior)){if(v===undefined)delete process.env[k]; else process.env[k]=v;}}
 });
