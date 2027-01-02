@@ -18,7 +18,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.STUDIO_QA_CHROME || undefined,headless:true,args:['--no-sandbox']});
 let checked=0,scans=0;
 try {
   const routes=['/studio/','/studio/services/','/studio/about/','/studio/contact/','/studio/work/'];
