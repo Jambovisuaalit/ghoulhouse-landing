@@ -138,6 +138,7 @@ const structuredData = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  if (process.env.VERCEL_ENV === 'preview') return <html lang="fi"><body className={montserrat.variable}>{children}</body></html>;
   return (
     <html lang="fi">
       <body className={montserrat.variable}>

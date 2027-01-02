@@ -6,6 +6,14 @@ import {
 } from './lib/seo';
 
 export function middleware(request: NextRequest) {
+  if (process.env.VERCEL_ENV === 'preview') {
+    if (!['GET','HEAD'].includes(request.method) || request.nextUrl.pathname !== '/growth') return new NextResponse('Preview route unavailable',{status:404,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
+    const response = NextResponse.next();
+    response.headers.set('X-Robots-Tag','noindex, nofollow, noarchive, noimageindex');
+    response.headers.set('Cache-Control','no-store');
+    return response;
+  }
+  if (/\.(svg|png|jpg|jpeg|gif|webp|ico)$/.test(request.nextUrl.pathname) || request.nextUrl.pathname.startsWith('/_next/image')) return NextResponse.next();
   const requestHost =
     request.headers.get('x-forwarded-host') || request.headers.get('host');
 
@@ -30,8 +38,4 @@ export function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'
-  ],
-};
+export const config = { matcher: ['/((?!_next/static).*)'] };
