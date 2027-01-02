@@ -3,7 +3,7 @@ export const NO_PROFILE_YET = 'Ei vielä verkkosivua tai Instagramia';
 
 export interface LeadInput {
   intent: 'booking' | 'photos';
-  service?: 'websites' | 'social' | 'seo';
+  service?: 'websites' | 'social' | 'seo' | 'growth-pilot' | 'studio-growth';
   company: string;
   name: string;
   email: string;

@@ -31,6 +31,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   if (!shouldIndexRequest(requestHost)) return [];
 
+  if (requestHost?.toLowerCase().split(':')[0] === 'growth.ghoulhouse.fi') {
+    const growthRoutes = [
+      '',
+      '/toimintamalli',
+      '/palvelut',
+      '/hinnoittelu',
+      '/roi-laskuri',
+      '/raportointi',
+      '/kartoitus',
+    ];
+    return growthRoutes.map((route) => ({
+      url: `https://growth.ghoulhouse.fi${route}`,
+      changeFrequency: 'monthly' as const,
+      priority: route === '' ? 1 : 0.8,
+    }));
+  }
+
   return [
     { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
     ...INDEXABLE_CLUSTER_SLUGS.map((slug) => ({

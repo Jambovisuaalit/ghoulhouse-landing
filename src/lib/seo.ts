@@ -4,7 +4,13 @@ import { siteConfig } from '@/config/site';
 export const SITE_URL = siteConfig.company.domain;
 export const SITE_HOST = new URL(SITE_URL).hostname;
 
-const MANAGED_HOSTS = new Set(['ghoulhouse.fi', 'www.ghoulhouse.fi']);
+const MANAGED_HOSTS = new Set([
+  'ghoulhouse.fi',
+  'www.ghoulhouse.fi',
+]);
+
+export const GROWTH_HOST = 'growth.ghoulhouse.fi';
+export const GROWTH_URL = `https://${GROWTH_HOST}`;
 
 function normalizeHost(value: string | null | undefined) {
   return (value || '')
@@ -37,7 +43,8 @@ export function indexableRobots(): Metadata['robots'] {
 }
 
 export function isCanonicalHost(value: string | null | undefined) {
-  return normalizeHost(value) === SITE_HOST;
+  const host = normalizeHost(value);
+  return host === SITE_HOST || host === GROWTH_HOST;
 }
 
 export function shouldRedirectToCanonical(
