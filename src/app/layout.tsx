@@ -6,6 +6,7 @@ import { isIndexingEnabled, isProductionDeployment } from '@/lib/seo';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import AnalyticsConsent from '@/components/analytics/AnalyticsConsent';
 import SiteChrome from '@/components/SiteChrome';
+import NonStudioOnly from '@/components/NonStudioOnly';
 import './site.css';
 import './global-chrome.css';
 import './liquid-glass-footer.css';
@@ -141,9 +142,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fi">
       <body className={montserrat.variable}>
-        <GoogleAnalytics />
-        <FunnelAnalytics />
+        <NonStudioOnly><GoogleAnalytics /><FunnelAnalytics /></NonStudioOnly>
         <SiteChrome>{children}</SiteChrome>
+        <NonStudioOnly>
         <AnalyticsConsent />
         <a
           className="ghWhatsAppContact"
@@ -161,6 +162,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        </NonStudioOnly>
       </body>
     </html>
   );
