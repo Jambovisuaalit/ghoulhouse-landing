@@ -40,3 +40,7 @@
 .form :is(input,select,textarea,button) { min-height:44px; }
 
 .price { font-size:clamp(1.5rem,4vw,2.5rem); font-weight:700; }
+
+.brand {display:inline-flex;align-items:center;gap:12px;}
+.brand img {max-width:180px;height:auto;}
+.studio :is(h1,h2) {font-family:var(--font-body),Arial,sans-serif;font-weight:800;letter-spacing:-.05em;}

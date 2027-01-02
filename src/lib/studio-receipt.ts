@@ -1,8 +1,9 @@
+import { hasOSCatalogBinding } from "@/commercial/catalog";
 import { createHmac, timingSafeEqual } from 'node:crypto';
 export const STUDIO_RECEIPT_COOKIE = 'gh_studio_receipt';
 const TTL_MS = 10 * 60 * 1000;
 export function studioProductionReady() {
-  return process.env.VERCEL_ENV === 'production' && process.env.STUDIO_LEADS_ENABLED === 'true' && process.env.STUDIO_INTAKE_APPROVED === 'true' && process.env.STUDIO_PRIVACY_APPROVED === 'true' && (process.env.STUDIO_RECEIPT_SECRET?.length || 0) >= 32;
+  return hasOSCatalogBinding() && process.env.GH_SERVICE_INTAKE_VERIFIED === 'true' && process.env.GH_FIREWALL_VERIFIED === 'true' && process.env.GH_RELEASE_APPROVED === 'true' && process.env.VERCEL_ENV === 'production' && process.env.STUDIO_LEADS_ENABLED === 'true' && process.env.STUDIO_INTAKE_APPROVED === 'true' && process.env.STUDIO_PRIVACY_APPROVED === 'true' && (process.env.STUDIO_RECEIPT_SECRET?.length || 0) >= 32;
 }
 export function createStudioReceipt(id: string, now = Date.now()) {
   const secret = process.env.STUDIO_RECEIPT_SECRET;

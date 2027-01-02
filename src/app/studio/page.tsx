@@ -1,3 +1,6 @@
+import Image from "next/image";
+import BookingNextStep from "@/components/BookingNextStep";
+import { bookingConfig } from "@/commercial/booking";
 import StudioInquiryForm from '@/components/StudioInquiryForm';
 import BookingCTA from '@/components/BookingCTA';
 import { monthlyPrice } from '@/commercial/catalog';
@@ -29,7 +32,7 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
     <div className={styles.studio}>
       <a className={styles.skip} href="#studio-main">Siirry pääsisältöön</a>
       <header className={styles.header}>
-        <a className={styles.brand} href="/studio">GhoulHouse Studio</a>
+        <a className={styles.brand} href="/studio" aria-label="GhoulHouse Studio etusivu"><Image src="/brand/ghoulhouse-horizontal.svg" alt="" width={180} height={46} unoptimized/><span>Studio</span></a>
         <nav aria-label="Studio-navigaatio"><a href="#palvelut">Palvelut</a><a href="#prosessi">Prosessi</a><a href="#yhteys">Yhteys</a></nav>
       </header>
       <main id="studio-main" tabIndex={-1}>
@@ -55,7 +58,7 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
         <p className={styles.eyebrow}>Studio / Palvelukokonaisuus</p>
         <h2 id="studio-core-title">Studio Core</h2>
         <p className={styles.price}>{monthlyPrice('STUDIO_CORE')} € / kk + ALV</p>
-        <p>Vähintään 3 kuukautta. Tarkka toimitussisältö, vastuut ja aikataulu vahvistetaan kirjallisesti ennen aloitusta. Ei tulostakuuta.</p>
+        <p>Vähintään 3 kuukautta. Kuukausittain etukäteen, 7 vrk netto. 8 sisältöä yhteensä kuukaudessa, enintään kaksi kanavaa, sisältösuunnitelma, kanavahallinta, yksi koottu korjauskierros ja kuukausiraportti. Kampanjasivu, jatkuva Google-yritysprofiilin hoito, mainosbudjetti ja erillinen kuvaus eivät sisälly. Ei tulostakuuta.</p>
         <BookingCTA productCode="STUDIO_CORE" label="Keskustellaan Studio Coresta" />
       </section>
       <section id="prosessi" className={styles.section} aria-labelledby="studio-process">
@@ -66,7 +69,7 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
         <h2 id="studio-contact">Tehdään työsi näkyväksi.</h2>
         <p>Ota yhteyttä ja kerro, mitä haluat toteuttaa.</p>
         {(preview || studioProductionReady()) ? (
-          <StudioInquiryForm lead={lead} status={status} preview={preview} />
+          <><StudioInquiryForm lead={lead} status={status} preview={preview} /><BookingNextStep booking={bookingConfig(studioProductionReady())} receipt={status === "received" && lead === "received" ? "received" : status === "preview" && lead === "preview" ? "preview" : null}/></>
         ) : <a className={styles.cta} href="mailto:hello@ghoulhouse.fi">Ota yhteyttä sähköpostilla</a>}
       </section>
       </main>

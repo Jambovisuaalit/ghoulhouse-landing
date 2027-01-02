@@ -7,10 +7,11 @@ import { loadTs } from './helpers/load-ts.mjs';
 
 test('Studio route pins source, denies disabled form, rejects invalid inputs; generic ignores spoofed source', async () => {
   const prior = process.env.STUDIO_LEADS_ENABLED;
-  const envBefore = { VERCEL_ENV: process.env.VERCEL_ENV, STUDIO_INTAKE_APPROVED: process.env.STUDIO_INTAKE_APPROVED, STUDIO_PRIVACY_APPROVED: process.env.STUDIO_PRIVACY_APPROVED, STUDIO_RECEIPT_SECRET: process.env.STUDIO_RECEIPT_SECRET };
-  Object.assign(process.env, { VERCEL_ENV: 'production', STUDIO_INTAKE_APPROVED: 'true', STUDIO_PRIVACY_APPROVED: 'true', STUDIO_RECEIPT_SECRET: 'synthetic-local-fixture-only-not-a-credential' });
+  const envBefore = { VERCEL_ENV: process.env.VERCEL_ENV, STUDIO_INTAKE_APPROVED: process.env.STUDIO_INTAKE_APPROVED, STUDIO_PRIVACY_APPROVED: process.env.STUDIO_PRIVACY_APPROVED, GH_RELEASE_APPROVED:process.env.GH_RELEASE_APPROVED, GH_FIREWALL_VERIFIED:process.env.GH_FIREWALL_VERIFIED, GH_SERVICE_INTAKE_VERIFIED:process.env.GH_SERVICE_INTAKE_VERIFIED, STUDIO_RECEIPT_SECRET: process.env.STUDIO_RECEIPT_SECRET };
+  Object.assign(process.env, { VERCEL_ENV: 'production', STUDIO_INTAKE_APPROVED: 'true', STUDIO_PRIVACY_APPROVED: 'true', GH_RELEASE_APPROVED:'true', GH_FIREWALL_VERIFIED:'true', GH_SERVICE_INTAKE_VERIFIED:'true', STUDIO_RECEIPT_SECRET: 'synthetic-local-fixture-only-not-a-credential' });
   const calls = [];
-  const mocks = {'@/lib/lead-storage': {storeLead: async (...args) => { calls.push(args); return '11111111-1111-4111-8111-111111111111'; }, LeadStorageError: class extends Error {}}};
+  const catalogSource=loadTs('src/commercial/catalog.ts');
+  const mocks = {'@/commercial/catalog':{...catalogSource,hasOSCatalogBinding:()=>true},'@/lib/lead-storage': {storeLead: async (...args) => { calls.push(args); return '11111111-1111-4111-8111-111111111111'; }, LeadStorageError: class extends Error {}}};
   const {POST} = loadTs('src/app/api/leads/route.ts',mocks);
   const base = {company:'TESTI - Studio',name:'QA',email:'qa@example.invalid',service:'websites',intent:'photos',source:'forged',cost_center:'02_Growth'};
   const req=(url,body=base)=>new NextRequest('https://ghoulhouse.fi'+url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});

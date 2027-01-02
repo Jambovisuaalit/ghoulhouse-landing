@@ -106,6 +106,7 @@ async function readBody(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const studio = isStudio(request);
   const preview = process.env.VERCEL_ENV !== 'production';
+  if (!studio && preview) return json({ ok:false,code:'preview_delivery_blocked' },503);
   if (studio && !preview && !studioProductionReady()) return json({ ok: false, code: 'studio_unavailable' }, 503);
   if (isCrossSiteRequest(request)) {
     return json({ ok: false, code: 'cross_site_request' }, 403);
@@ -137,7 +138,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (studio && parsed.body.productCode !== undefined && parsed.body.productCode !== 'STUDIO_CORE') return json({ ok: false, code: 'invalid_product' }, 400);
-  const enriched = studio && parsed.body.productCode === 'STUDIO_CORE' ? { ...parsed.body, message: `[${product('STUDIO_CORE').code}; hintaprojektio ${catalog.revision}, ei OS-julkaisu-ID] ${typeof parsed.body.message === 'string' ? parsed.body.message : ''}` } : parsed.body;
+  const enriched = studio && parsed.body.productCode === 'STUDIO_CORE' && parsed.body.service === 'social' ? { ...parsed.body, message: `[${product('STUDIO_CORE').code}; hintaprojektio ${catalog.revision}, ei OS-julkaisu-ID] ${typeof parsed.body.message === 'string' ? parsed.body.message : ''}` } : parsed.body;
   if (studio && typeof enriched.message === 'string' && enriched.message.length > 1200) return parsed.htmlForm ? leadFailureRedirect(request, 'validation') : json({ ok: false, code: 'validation_error' }, 400);
   const validation = validateLead(studio ? { ...enriched, intent: 'booking' } : parsed.body);
 

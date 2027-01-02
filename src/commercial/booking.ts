@@ -8,9 +8,12 @@ export function googleBookingUrl(value: string | undefined): string | null {
     return schedule || short ? url.href : null;
   } catch { return null; }
 }
-export function bookingConfig() {
-  const url = googleBookingUrl(process.env.GH_CALENDAR_BOOKING_URL);
-  const approved = process.env.GH_CALENDAR_BOOKING_APPROVED === 'true' && process.env.GH_CALENDAR_DURATION_MINUTES === '20';
-  const environmentAllowed = process.env.VERCEL_ENV === 'production' || process.env.GH_CALENDAR_PREVIEW_LINK_APPROVED === 'true';
-  return { url: approved && environmentAllowed ? url : null, durationMinutes: 20 };
+export type BookingPresentation = {url:string|null;durationMinutes:20};
+export function bookingConfig(siteLive=false):BookingPresentation {
+  const url=googleBookingUrl(process.env.GH_CALENDAR_BOOKING_URL);
+  const approved=process.env.GH_CALENDAR_BOOKING_APPROVED==='true' &&
+    process.env.GH_CALENDAR_COMPANY_VERIFIED==='true' &&
+    process.env.GH_CALENDAR_ORGANIZER==='hello@ghoulhouse.fi' &&
+    process.env.GH_CALENDAR_DURATION_MINUTES==='20';
+  return {url: process.env.VERCEL_ENV==='production' && siteLive && approved ? url : null,durationMinutes:20};
 }
