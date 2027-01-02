@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { readAnalyticsConsent, saveAnalyticsConsent, type ConsentState } from '@/lib/analytics-consent';
 
-export default function AnalyticsConsent() {
+export default function AnalyticsConsent({ preview = false }: { preview?: boolean } = {}) {
   const pathname = usePathname();
   const [consent, setConsent] = useState<ConsentState>(null);
   const [open, setOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function AnalyticsConsent() {
   };
 
   // Consent controls require JavaScript; never obstruct the native no-JS page.
-  if (!ready) return null;
+  if (!ready || (preview && pathname === '/studio')) return null;
 
   if (consent && !open) {
     const settings = (
@@ -45,7 +45,7 @@ export default function AnalyticsConsent() {
         <p className="analyticsConsent__eyebrow">YKSITYISYYS / ANALYTIIKKA</p>
         <h2 id="analytics-consent-title">Sallitaanko käytön mittaus?</h2>
         <p>
-          Google Analytics 4 käynnistyy vain luvallasi. Sivusto toimii myös ilman analytiikkaa.
+          {preview ? 'Esikatselussa analytiikka ei käynnisty. Tuotannossa Google Analytics 4 käynnistyy vain luvallasi.' : 'Google Analytics 4 käynnistyy vain luvallasi. Sivusto toimii myös ilman analytiikkaa.'}
           Voit muuttaa valintaasi myöhemmin.
         </p>
         <a href="/tietosuoja">Lue tietosuojaseloste</a>

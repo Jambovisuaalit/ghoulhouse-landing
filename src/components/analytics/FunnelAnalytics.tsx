@@ -14,9 +14,10 @@ const observedSections: Array<{
   { section: 'content-examples', event: 'content_example_view' },
 ];
 
-export default function FunnelAnalytics() {
+export default function FunnelAnalytics({ preview = false }: { preview?: boolean } = {}) {
   const pathname = usePathname();
   useEffect(() => {
+    if (preview) return;
     // Page views belong to Google tag; this component tracks funnel events only.
 
     const handleClick = (event: MouseEvent) => {
@@ -86,7 +87,7 @@ export default function FunnelAnalytics() {
       window.removeEventListener('storage', syncObserver);
       observer.disconnect();
     };
-  }, [pathname]);
+  }, [pathname, preview]);
 
   return null;
 }

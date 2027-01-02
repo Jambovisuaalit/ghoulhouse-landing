@@ -6,6 +6,7 @@ import { isIndexingEnabled, isProductionDeployment } from '@/lib/seo';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import AnalyticsConsent from '@/components/analytics/AnalyticsConsent';
 import SiteChrome from '@/components/SiteChrome';
+import { isStudioPreview } from '@/lib/studio-preview';
 import './site.css';
 import './global-chrome.css';
 import './liquid-glass-footer.css';
@@ -138,13 +139,14 @@ const structuredData = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const preview = isStudioPreview();
   return (
     <html lang="fi">
       <body className={montserrat.variable}>
-        <GoogleAnalytics />
-        <FunnelAnalytics />
+        <GoogleAnalytics preview={preview} />
+        <FunnelAnalytics preview={preview} />
         <SiteChrome>{children}</SiteChrome>
-        <AnalyticsConsent />
+        <AnalyticsConsent preview={preview} />
         <a
           className="ghWhatsAppContact"
           href="https://wa.me/message/AUGDWTOOJ3QLK1"
