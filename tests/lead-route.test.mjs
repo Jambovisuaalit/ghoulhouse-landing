@@ -17,7 +17,10 @@ test('lead POST returns 400 for non-object JSON without touching storage', async
   assert.equal(calls, 0);
 });
 
-test('upstream validation errors remain 400 and native forms return to the correct intent', async () => {
+test('upstream validation errors remain 400 and native forms return to the correct intent', async (t) => {
+  const previous = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = 'production'; // isolated unit test; storage boundary is mocked below
+  t.after(() => { if (previous === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = previous; });
   const { LeadStorageError } = loadTs('src/lib/lead-storage.ts');
   const { POST } = loadTs('src/app/api/leads/route.ts', {
     '@/lib/lead-storage': { LeadStorageError, storeLead: async () => {
@@ -94,5 +97,23 @@ test('body limit counts actual bytes for JSON, native forms and chunked bodies',
     }));
     assert.equal(response.status, size === 50000 ? 201 : 413);
   }
+  assert.equal(calls, 0);
+});
+
+
+test('valid generic Preview request is blocked before storage regardless of inherited flags', async(t) => {
+  const previous = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = 'preview';
+  t.after(() => { if (previous === undefined) delete process.env.VERCEL_ENV; else process.env.VERCEL_ENV = previous; });
+  let calls = 0;
+  const { POST } = loadTs('src/app/api/leads/route.ts', {
+    '@/lib/lead-storage': { storeLead: async () => { calls++; throw Error('Preview must not persist'); }, LeadStorageError: class extends Error {} },
+  });
+  const payload = { intent: 'booking', service: 'social', company: 'TESTI', name: 'QA', contact: 'qa@example.invalid' };
+  const response = await POST(new NextRequest('https://preview.example/api/leads', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
+  }));
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).code, 'preview_delivery_blocked');
   assert.equal(calls, 0);
 });

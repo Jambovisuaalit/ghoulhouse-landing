@@ -19,6 +19,7 @@ export function loadTs(path, mocks = {}) {
         : id.startsWith('.') ? resolve(dirname(file), id) : null;
       if (target) {
         if (!existsSync(target)) target = ['.ts', '.tsx'].map(ext => target + ext).find(existsSync);
+        if (target && target.endsWith('.json')) return JSON.parse(readFileSync(target, 'utf8'));
         if (target && /\.tsx?$/.test(target)) return load(target);
       }
       return require(id);

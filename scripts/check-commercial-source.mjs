@@ -1,0 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+const bytes = readFileSync(new URL('../src/commercial/catalog.json', import.meta.url));
+assert.equal(createHash('sha256').update(bytes).digest('hex'), 'bb4812e9744713d69bbf5bd3e0731a8df93d6e9a701bc578aa39a87199f9d406');
+const data = JSON.parse(bytes);
+assert.deepEqual(data.products.map(p => [p.code, p.monthlyNetCents]), [['STUDIO_CORE',99000],['GROWTH_PILOT',150000],['STUDIO_GROWTH',249000]]);
+assert.equal(data.products[0].minimumMonths,3);
+assert.equal(data.products[1].minimumMonths,null);
+assert.equal(data.osCatalogId,null); assert(data.products.every(p=>p.osProductId===null));
+console.log('PASS: approved owner-price projection hash, three products, no fabricated OS approval');

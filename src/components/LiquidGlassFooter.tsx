@@ -51,7 +51,7 @@ export default function LiquidGlassFooter({ home = false, inquiryHref, inquiryLa
                 <div className="ghLiquidFooterSocial" aria-label="Sosiaalisen median kanavat">
                   {socialLinks.map(({ name, symbol, url }) => (
                     <a key={name} href={url} target="_blank" rel="noopener noreferrer"
-                       aria-label={`GhoulHouse ${name}, avautuu uuteen välilehteen`}>
+                       aria-label={`${symbol} — GhoulHouse ${name}, avautuu uuteen välilehteen`}>
                       {symbol}<span aria-hidden="true"><ArrowUpRight /></span>
                     </a>
                   ))}

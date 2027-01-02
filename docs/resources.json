@@ -82,6 +82,19 @@
       "ownerRole": "GhoulHouse content owner (confirm assignee)"
     },
     {
+      "path": "public/brand/ghoulhouse-horizontal.svg",
+      "sha256": "2cf6116c2f4fe589400e488504af967b7d55b40f6062c357c95cc78e2e418ea6",
+      "bytes": 23960,
+      "kind": "brand",
+      "status": "current",
+      "source": "GhoulHouse_Logopaketti_v1.0.zip / SVG/gh-horizontal.svg (byte-exact master)",
+      "rightsEvidence": null,
+      "approvalEvidence": "GhoulHouse V3 Preview updates approved 2027-01-02; production release not approved",
+      "rightsStatus": "evidence-pending",
+      "usageConstraint": "Approved Preview candidate only; production publication and external reuse require separate approval",
+      "ownerRole": "GhoulHouse content owner"
+    },
+    {
       "path": "public/contact.js",
       "sha256": "c65caf3f04dfe4e5ec1d1c126a9372cba1202a67104a11b646efaa223fd62163",
       "bytes": 6315,
