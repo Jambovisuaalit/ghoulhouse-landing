@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { validateLead } from '@/lib/lead';
 import { storeLead, LeadStorageError } from '@/lib/lead-storage';
 import { confirmationPath } from '@/lib/lead-confirmation';
+import { createStudioReceipt, studioProductionReady, STUDIO_RECEIPT_COOKIE } from '@/lib/studio-receipt';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -22,11 +23,15 @@ function json(
 }
 
 function redirect(request: NextRequest, destination: string) {
+  if (isStudio(request)) return new NextResponse(null, { status: 303, headers: { location: destination, 'cache-control': 'no-store' } });
   return NextResponse.redirect(new URL(destination, request.url), 303);
 }
 
 /** All lead errors return to the existing contact section. */
+function isStudio(request: NextRequest) { return request.nextUrl.pathname === '/api/studio/leads'; }
+
 function leadFailureRedirect(request: NextRequest, code: string, intent?: unknown, service?: unknown) {
+  if (isStudio(request)) return redirect(request, `/studio?lead=${encodeURIComponent(code)}#yhteys`);
   const params = new URLSearchParams({ lead: code });
   if (intent === 'photos') params.set('intent', 'photos');
   if (service === 'websites' || service === 'social' || service === 'seo') params.set('service', service);
@@ -98,6 +103,9 @@ async function readBody(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const studio = isStudio(request);
+  const preview = process.env.VERCEL_ENV !== 'production';
+  if (studio && !preview && !studioProductionReady()) return json({ ok: false, code: 'studio_unavailable' }, 503);
   if (isCrossSiteRequest(request)) {
     return json({ ok: false, code: 'cross_site_request' }, 403);
   }
@@ -124,10 +132,10 @@ export async function POST(request: NextRequest) {
   }
 
   if (typeof parsed.body.fax === 'string' && parsed.body.fax.trim()) {
-    return parsed.htmlForm ? redirect(request, '/kiitos') : json({ ok: true }, 201);
+    return parsed.htmlForm ? redirect(request, studio ? '/studio?lead=preview#yhteys' : '/kiitos') : json({ ok: true, ...(studio ? { mode: 'preview' } : {}) }, 201);
   }
 
-  const validation = validateLead(parsed.body);
+  const validation = validateLead(studio ? { ...parsed.body, intent: 'booking' } : parsed.body);
 
   if (!validation.ok || !validation.data) {
     if (parsed.htmlForm) {
@@ -144,17 +152,27 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (studio && preview) {
+    const response = parsed.htmlForm ? redirect(request, '/studio?lead=preview#yhteys') : json({ ok: true, mode: 'preview' }, 202);
+    response.cookies.set(STUDIO_RECEIPT_COOKIE, 'preview', { httpOnly: true, secure: process.env.NODE_ENV === 'production' && request.nextUrl.protocol === 'https:', sameSite: 'strict', path: '/studio', maxAge: 600 });
+    return response;
+  }
+
   try {
-    await storeLead(
+    const receiptId = await storeLead(
       validation.data,
       getClientRateKey(request),
-      request.headers.get('x-vercel-oidc-token')
+      request.headers.get('x-vercel-oidc-token'),
+      studio ? 'ghoulhouse_studio' : undefined
     );
 
-    if (parsed.htmlForm) {
-      return redirect(request, confirmationPath(validation.data.intent, validation.data.service));
+    if (studio) {
+      const receipt = createStudioReceipt(receiptId);
+      const response = parsed.htmlForm ? redirect(request, '/studio?lead=received#yhteys') : json({ ok: true, mode: 'received' }, 201);
+      response.cookies.set(STUDIO_RECEIPT_COOKIE, receipt, { httpOnly: true, secure: true, sameSite: 'strict', path: '/studio', maxAge: 600 });
+      return response;
     }
-
+    if (parsed.htmlForm) return redirect(request, confirmationPath(validation.data.intent, validation.data.service));
     return json({ ok: true }, 201);
   } catch (error) {
     if (error instanceof LeadStorageError) {
